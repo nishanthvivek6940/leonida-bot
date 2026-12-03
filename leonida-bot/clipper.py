@@ -423,15 +423,15 @@ def _ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_ass(words, out_path):
+def build_ass(words, out_path, size=136, margin=480, outline=7):
     """Chunked pop-in captions: white bold, longest word yellow."""
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n"
         "[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour,"
         " Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, BorderStyle\n"
-        "Style: Cap,Anton,136,&H00FFFFFF,&H00000000,&H80000000,"
-        "-1,7,3,2,60,60,480,1\n\n"
+        f"Style: Cap,Anton,{size},&H00FFFFFF,&H00000000,&H80000000,"
+        f"-1,{outline},3,2,60,60,{margin},1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Text\n"
     )
     lines = []
@@ -583,6 +583,8 @@ def make_captions(src, clip, cfg):
         if not words:
             return None
         ass = SHORTS / f"{clip['id']}.ass"
+        if clip.get("_layout") == "meme":                 # small, under the video, in the black space
+            return build_ass(words, ass, size=78, margin=500, outline=4)
         return build_ass(words, ass)
     except Exception as e:
         log(f"captions skipped ({e})")
@@ -642,6 +644,44 @@ def spike(values, around=None, window=15):
     if around is not None:
         vals = values[max(0, around - window): around + window] or values
     return max(vals) / mean
+
+
+def laugh_times(src):
+    """Where someone is laughing: voice that pulses 'ha-ha-ha' 3.5-7 times a second, loud enough
+    to matter. Returns a list of (start, end) seconds."""
+    try:
+        import numpy as np
+        r = subprocess.run([ffmpeg_path(), "-v", "error", "-i", str(src), "-ac", "1", "-ar", "8000",
+                            "-af", "highpass=f=250,lowpass=f=3500", "-f", "s16le", "-"],
+                           capture_output=True, timeout=120)
+        x = np.frombuffer(r.stdout, np.int16).astype(np.float32)
+    except Exception:
+        return []
+    if len(x) < 8000 * 2:
+        return []
+    hop = 80                                              # 10 ms
+    n = len(x) // hop
+    env = np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(1))
+    loud = float(np.median(env)) or 1.0
+    spans, win, step = [], 100, 25                        # 1 s windows, every 0.25 s
+    for i in range(0, n - win, step):
+        seg = env[i:i + win]
+        if seg.mean() < loud * 0.9:
+            continue
+        z = seg - seg.mean()
+        denom = float((z * z).sum()) or 1.0
+        ac = [float((z[:-lag] * z[lag:]).sum()) / denom for lag in range(14, 29)]   # 3.5-7 pulses/sec
+        best = max(ac)
+        lag = 14 + int(np.argmax(ac))
+        again = float((z[:-2 * lag] * z[2 * lag:]).sum()) / denom if 2 * lag < win else 0.0   # rhythm repeats
+        depth = (np.percentile(seg, 90) - np.percentile(seg, 10)) / (seg.mean() + 1e-6)
+        if best >= 0.55 and again >= 0.35 and depth >= 0.8:
+            t = i / 100
+            if spans and t - spans[-1][1] <= 0.3:
+                spans[-1][1] = t + 1.0
+            else:
+                spans.append([t, t + 1.0])
+    return [(round(a, 2), round(b, 2)) for a, b in spans if b - a >= 1.2]
 
 
 def window_range(rms, window):
@@ -808,17 +848,31 @@ def tighten_clip(src, clip, cfg):
     # teaser: flash the payoff first ("how did we get here"), only if the payoff is far enough in
     teaser = None
     kept_before_peak = sum(min(b, peak) - a for a, b in keep if a < peak)
-    if cfg.get("teaser", True) and kept_before_peak >= cfg.get("teaser_min_buildup", 4):
+    replay_on = cfg.get("replay", True)
+    if cfg.get("teaser", not replay_on) and kept_before_peak >= cfg.get("teaser_min_buildup", 4):
         t0 = max(0.0, peak - 0.25)
         teaser = (round(t0, 2), round(min(dur, t0 + cfg.get("teaser_seconds", 1.2)), 2))
 
-    if not teaser and len(keep) == 1 and keep[0][0] < 0.3 and keep[0][1] > dur - 0.3:
+    # instant replay: show the punchline once more, a bit slowed down, right after the clip ends
+    replay = None
+    if replay_on and any(a <= peak <= b for a, b in keep):
+        slow = cfg.get("replay_speed", 0.8)
+        r0 = max(0.0, peak - cfg.get("replay_before", 0.8))
+        r1 = min(dur, peak + cfg.get("replay_after", 1.8))
+        if r1 - r0 >= 1.0:
+            replay = (round(r0, 2), round(r1, 2), slow)
+
+    if not teaser and not replay and len(keep) == 1 and keep[0][0] < 0.3 and keep[0][1] > dur - 0.3:
         return src                                    # nothing worth cutting
-    pieces = ([teaser] if teaser else []) + keep
+    pieces = ([(*teaser, 1.0)] if teaser else []) + [(a, b, 1.0) for a, b in keep] + ([replay] if replay else [])
     parts, labels = [], []
-    for k, (a, b) in enumerate(pieces):
-        parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{k}];"
-                     f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{k}]")
+    for k, (a, b, sp) in enumerate(pieces):
+        if sp == 1.0:
+            parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{k}];"
+                         f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{k}]")
+        else:                                         # slowed-down replay
+            parts.append(f"[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{sp}[v{k}];"
+                         f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,atempo={sp}[a{k}]")
         labels.append(f"[v{k}][a{k}]")
     fc = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(pieces)}:v=1:a=1[v][a]"
     out = DOWNLOADS / f"{clip['id']}_cut.mp4"
@@ -826,8 +880,9 @@ def tighten_clip(src, clip, cfg):
            "-map", "[v]", "-map", "[a]",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(out)]
     subprocess.run(cmd, check=True, timeout=600)
-    new_len = sum(b - a for a, b in pieces)
-    log(f"  story cut: {dur:.0f}s -> {new_len:.0f}s ({len(keep)} pieces{', teaser opening' if teaser else ''})")
+    new_len = sum((b - a) / sp for a, b, sp in pieces)
+    log(f"  story cut: {dur:.0f}s -> {new_len:.0f}s ({len(keep)} pieces"
+        f"{', teaser opening' if teaser else ''}{', punchline replay' if replay else ''})")
     return out
 
 
@@ -1032,6 +1087,11 @@ def score_moment(raw, clip, cfg):
     dur = len(rms) * 0.1 or 1
     density = len(words) / dur                             # words per second
     group = max(0.0, density - 2.5)
+    # 8. real laughter (streamer or friends cracking up) = the strongest sign it's funny
+    laughs = laugh_times(raw)
+    clip["_laughs"] = laughs
+    laugh_secs = sum(b - a for a, b in laughs)
+    laugh = min(laugh_secs, 5.0)
     # 5. a quotable one-liner near the payoff
     clip["_quote"] = best_quote(words, peak_i * 0.1 if peak_i is not None else None) if clip["_cam"] else ""
     quote = 3.0 if clip["_quote"] else 0.0
@@ -1045,8 +1105,10 @@ def score_moment(raw, clip, cfg):
         talking = min(talking, 0.0)                    # no cam: those words might all be the game
 
     moment = (1.5 * min(funny, 8) + 2.0 * min(fail, 5) + 1.5 * min(hype, 8) + 2 * min(excite, 4)
-              + 1.5 * min(reaction, 4) + 1.0 * min(chaos, 4) + 1.0 * min(group, 3) + quote + talking)
-    if (funny == 0 and hype == 0 and fail == 0 and excite < 0.5 and reaction < 0.5) or (heard and talking < 0 and reaction < 1):
+              + 1.5 * min(reaction, 4) + 1.0 * min(chaos, 4) + 1.0 * min(group, 3) + quote + talking
+              + 2.0 * laugh)
+    if ((funny == 0 and hype == 0 and fail == 0 and excite < 0.5 and reaction < 0.5 and laugh < 1)
+            or (heard and talking < 0 and reaction < 1 and laugh < 1)):
         category = "boring"
     elif hype > funny + fail:
         category = "achievement"
@@ -1066,7 +1128,7 @@ def score_moment(raw, clip, cfg):
     else:
         score = moment + ladder + cam_bonus + crowd
     clip["_why"] = ((f"AI: funny {ai[0]:.0f}/10, makes sense alone {ai[1]:.0f}/10 - {ai[2]} | " if ai else "")
-                    + f"talk {talking:+.1f} ({len(words)} words), react {reaction:.1f}, chaos {chaos:.1f}, fail {fail}, funny {funny}, "
+                    + f"laughing {laugh_secs:.1f}s, talk {talking:+.1f} ({len(words)} words), react {reaction:.1f}, chaos {chaos:.1f}, fail {fail}, funny {funny}, "
                     f"hype {hype}, loud {excite:.1f}" + (f', quote "{clip["_quote"]}"' if clip["_quote"] else ""))
     return round(score, 1), category
 
@@ -1131,20 +1193,24 @@ def make_hook(clip):
     return pick_hook(clip)[0]
 
 
-def build_top_ass(clip, out_path, split=False, hook=True):
-    """Streamer name (small) + hook line (big, wraps to 2 lines) in the top blurred area."""
+def build_top_ass(clip, out_path, split=False, hook=True, meme=False):
+    """Streamer name + hook text. meme layout: hook above the video, small grey @name at the bottom."""
     import re
     def esc(t):
         return t.replace("\\", "").replace("{", "(").replace("}", ")")
     show_hook = hook
     name = re.sub(r"[^A-Za-z0-9_ ]", "", clip.get("broadcaster_name", "")).upper()
     hook = esc(make_hook(clip))
+    if meme:
+        name_style = "Style: Name,Anton,46,&H00B4B4B4,&H00000000,&H00000000,0,0,0,2,60,60,150,1\n"
+    else:
+        name_style = "Style: Name,Anton,68,&H0000DFFF,&H00000000,&H80000000,-1,5,2,2,60,60,340,1\n"
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
         "[V4+ Styles]\n"
         "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour,"
         " Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, BorderStyle\n"
-        "Style: Name,Anton,68,&H0000DFFF,&H00000000,&H80000000,-1,5,2,2,60,60,340,1\n"
+        + name_style +
         "Style: Hook,Anton,120,&H00FFFFFF,&H00000000,&H80000000,-1,7,3,8,70,70,190,1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Text\n"
     )
@@ -1152,7 +1218,9 @@ def build_top_ass(clip, out_path, split=False, hook=True):
     if name:
         lines.append(f"Dialogue: 0,0:00:00.00,9:59:59.00,Name,@{esc(name)}")
     pop = r"{\fscx70\fscy70\t(0,120,\fscx105\fscy105)\t(120,200,\fscx100\fscy100)}"
-    if split:   # sit the hook right on the line between face-cam and gameplay
+    if meme:    # text sits just above the video, in the black space
+        pop = r"{\an2\pos(540,620)\fs86}" + pop
+    elif split:   # sit the hook right on the line between face-cam and gameplay
         pop = r"{\an5\pos(540,672)\fs92}" + pop
     if show_hook:
         lines.append(f"Dialogue: 0,0:00:00.00,9:59:59.00,Hook,{pop}{hook}")
@@ -1321,11 +1389,20 @@ def make_vertical(src, clip, cfg):
     import re
     out = SHORTS / f"{clip['id']}_short.mp4"
 
-    if "_cam" in clip:                                   # already found while scoring
+    layout = cfg.get("layout", "meme")
+    if layout == "meme":
+        # clean meme-page look: the whole clip in the middle of a black screen, text above, subtitles below
+        vf = "[0:v]scale=1080:-2,setsar=1,pad=1080:1920:0:(oh-ih)/2:black,fps=30[v1]"
+        clip["_layout"], clip["_split"] = "meme", False
+        log("  layout: meme (whole clip, black background)")
+        cam = None
+    elif "_cam" in clip:                                 # already found while scoring
         cam = clip["_cam"]
     else:
-        cam = find_facecam(src) if cfg.get("layout", "split") == "split" else None
-    if cam:
+        cam = find_facecam(src) if layout == "split" else None
+    if layout == "meme":
+        pass
+    elif cam:
         # streamer's face on top, gameplay underneath (reaction + moment at the same time)
         x, y, w, h, W, H = cam
         gw = int(H * 1080 / 1248) // 2 * 2
@@ -1344,7 +1421,8 @@ def make_vertical(src, clip, cfg):
             "[bg][fg]overlay=(W-w)/2:(H-h)/2,fps=30[v1]"
         )
         log("  layout: blur (no face-cam found)")
-    clip["_split"] = bool(cam)
+    if layout != "meme":
+        clip["_split"] = bool(cam)
     last_v = "[v1]"
 
     peaks = find_peaks(src, cfg.get("max_booms", 3)) if cfg.get("effects", False) else []
@@ -1378,7 +1456,7 @@ def make_vertical(src, clip, cfg):
                 log(f"  (couldn't draw the AI caption: {e})")
                 hook_png = None
     top = build_top_ass(clip, SHORTS / f"{clip['id']}_top.ass", split=clip.get("_split", False),
-                        hook=not hook_png)
+                        hook=not hook_png, meme=clip.get("_layout") == "meme")
     vf += f";{last_v}ass='{top}':fontsdir='{FONTS}'[vtop]"
     last_v = "[vtop]"
 
@@ -1404,7 +1482,10 @@ def make_vertical(src, clip, cfg):
 
     if hook_png:                               # the AI meme caption, on the face-cam/game line (or top)
         cmd += ["-loop", "1", "-i", str(hook_png)]
-        hy = int(672 - ph / 2) if clip.get("_split") else 150
+        if clip.get("_layout") == "meme":
+            hy = max(40, int(636 - ph))                  # just above the video
+        else:
+            hy = int(672 - ph / 2) if clip.get("_split") else 150
         vf += f";{last_v}[{n_in}:v]overlay=(W-w)/2:{hy}:shortest=1[vhook]"
         last_v = "[vhook]"
         n_in += 1
@@ -1479,28 +1560,34 @@ def frames_b64(src, times, width=640):
 _HISTORY = {}
 
 
-def ai_budget_ok(cfg):
-    """GitHub's free AI allows ~150 requests a day; stay safely under it."""
+def ai_budget_ok(cfg, key="ai_calls", limit=None):
+    """GitHub's free AI has daily limits (~150/day small models, ~50/day big ones); stay under them."""
     now = datetime.now(timezone.utc)
-    calls = [t for t in _HISTORY.get("ai_calls", []) if now - datetime.fromisoformat(t) < timedelta(hours=24)]
-    _HISTORY["ai_calls"] = calls
-    return len(calls) < cfg.get("ai_daily_limit", 120)
+    calls = [t for t in _HISTORY.get(key, []) if now - datetime.fromisoformat(t) < timedelta(hours=24)]
+    _HISTORY[key] = calls
+    return len(calls) < (limit if limit is not None else cfg.get("ai_daily_limit", 120))
 
 
-def ai_json(system, info, images, cfg, temperature=0.7):
-    """Ask GitHub's free AI and get a JSON answer back (tries 2 models, then text only)."""
+def ai_json(system, info, images, cfg, temperature=0.7, smart=False):
+    """Ask GitHub's free AI and get a JSON answer back. smart=True tries the bigger model first
+    (better at getting jokes, fewer free uses a day), then falls back to the small one."""
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise RuntimeError("no GITHUB_TOKEN")
     if not ai_budget_ok(cfg):
         raise RuntimeError("daily free AI limit reached - using normal scoring until it resets")
     _HISTORY.setdefault("ai_calls", []).append(datetime.now(timezone.utc).isoformat())
+    big = cfg.get("ai_judge_model", "openai/gpt-4.1")
+    use_big = smart and ai_budget_ok(cfg, "ai_big_calls", cfg.get("ai_big_daily_limit", 40))
     content = [{"type": "text", "text": info}] + [
         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}", "detail": "low"}} for b in images]
     txt, last = None, ""
-    for model, msg in [(cfg.get("ai_model", "openai/gpt-4o-mini"), content),
-                       ("openai/gpt-4.1-mini", content),
-                       ("openai/gpt-4o-mini", [content[0]])]:
+    small = cfg.get("ai_model", "openai/gpt-4o-mini")
+    tries = ([(big, content)] if use_big else []) + [(small, content), ("openai/gpt-4.1-mini", content),
+                                                      (small, [content[0]])]
+    for model, msg in tries:
+        if model == big and use_big:
+            _HISTORY.setdefault("ai_big_calls", []).append(datetime.now(timezone.utc).isoformat())
         body = {"model": model, "temperature": temperature,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": msg}]}
         r = requests.post(AI_URL, json=body, timeout=60, headers={
@@ -1550,11 +1637,21 @@ def ai_judge(raw, clip, cfg):
     said = clip.get("_said") or ""
     info = (f"Streamer: {clip.get('broadcaster_name')}\nTwitch clip title (written by a viewer): {clip.get('title', '')}\n"
             f"Clip length: {dur:.0f}s. Loudest moment at {clip.get('_peak_t') or 0:.1f}s.\n"
+            + (f"Laughter detected at: {', '.join(f'{a:.1f}-{b:.1f}s' for a, b in clip.get('_laughs', []))}\n"
+               if clip.get("_laughs") else "Laughter detected: none\n") +
             f"Frames are at these seconds, in order: {', '.join(str(t) for t in times)}\n"
             f"Streamer's own words: {said[:400] or '(nothing / silent)'}\n"
             f"Everything heard (incl. game characters), with times:\n{timed or '(nothing)'}")
     try:
-        d = ai_json(AI_JUDGE, info, images, cfg, temperature=0.2)
+        taste = _HISTORY.get("taste", [])
+        yes = [t for t in taste if t["v"] == "yes"][-8:]
+        no = [t for t in taste if t["v"] == "no"][-8:]
+        if yes or no:
+            fmt = lambda t: f"- {t.get('s', '')} ({t.get('g') or 'stream'}): {t.get('t', '')} | {t.get('why', '')}"
+            info += ("\n\nThe page owner's taste (learn from it, judge like HIM):\n"
+                     + ("He POSTED these (funny to him):\n" + "\n".join(map(fmt, yes)) + "\n" if yes else "")
+                     + ("He SKIPPED these (not funny to him):\n" + "\n".join(map(fmt, no)) if no else ""))
+        d = ai_json(AI_JUDGE, info, images, cfg, temperature=0.2, smart=True)
         funny = max(0.0, min(10.0, float(d.get("funny", 0))))
         alone = max(0.0, min(10.0, float(d.get("standalone", 0))))
         try:
@@ -2083,6 +2180,13 @@ def handle_reviews(history, cfg):
             log(f"  (couldn't read Discord for {cid_}: {str(e)[:80]})")
             continue
         age_h = (now - datetime.fromisoformat(item["sent"])).total_seconds() / 3600
+        if ans in ("yes", "no") and not item.get("learned"):   # remember your taste for the AI judge
+            cl = item["clip"]
+            history.setdefault("taste", []).append({
+                "v": ans, "t": (cl.get("_title_text") or cl.get("title") or "")[:90], "s": cl.get("broadcaster_name"),
+                "g": cl.get("_game"), "why": ((cl.get("_ai") or [None, None, ""])[2] or "")[:80]})
+            history["taste"] = history["taste"][-60:]
+            item["learned"] = True
         if ans in ("no", "gone") or (ans is None and age_h > cfg.get("review_expire_hours", 36)):
             log(f"review: {'skipped' if ans == 'no' else 'expired'} {item['clip']['broadcaster_name']} - {item['clip']['title'][:40]}")
             history.setdefault("skipped_clip_ids", []).append(cid_)
