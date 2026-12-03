@@ -701,17 +701,24 @@ def let_it_finish(end, rms, dur, cfg, motion=None, face=None):
     return dur                                           # never went fully dead: play the whole thing
 
 
-def plan_cuts(rms, peak, cfg, words=None, motion=None, face=None):
+def plan_cuts(rms, peak, cfg, words=None, motion=None, face=None, bounds=None):
     """Which parts of the clip to keep: short build-up, the payoff, the reaction; no boring bits.
     Boring = dead quiet, OR fairly quiet while nothing much moves on screen. Speech is never cut."""
     dur = len(rms) * 0.1
     pre = cfg.get("max_buildup_seconds", 10)
     post = cfg.get("after_payoff_seconds", 6)
-    start, end = max(0.0, peak - pre), min(dur, peak + post)
-    start, end = snap_to_speech(start, end, words, dur, cfg)
-    end = let_it_finish(end, rms, dur, cfg, motion, face)
-    start, end = snap_to_speech(start, end, words, dur, cfg)
-    longest = cfg.get("max_short_seconds", 35)           # funny shorts are short
+    if bounds:                                           # the AI watched it and told us where the joke is
+        start = max(0.0, bounds[0] - cfg.get("lead_in_seconds", 0.8))
+        end = min(dur, bounds[1] + cfg.get("tail_seconds", 1.5))
+        start, end = snap_to_speech(start, end, words, dur, cfg)
+        end = min(let_it_finish(end, rms, dur, cfg, motion, face), end + 4)   # a bit more if still going
+        start, end = snap_to_speech(start, end, words, dur, cfg)
+    else:
+        start, end = max(0.0, peak - pre), min(dur, peak + post)
+        start, end = snap_to_speech(start, end, words, dur, cfg)
+        end = let_it_finish(end, rms, dur, cfg, motion, face)
+        start, end = snap_to_speech(start, end, words, dur, cfg)
+    longest = cfg.get("max_short_seconds", 45 if bounds else 35)   # funny shorts are short
     if end - start > longest:
         start = max(start, min(peak - 3, end - longest))  # trim build-up first, keep the payoff + reaction
         end = min(end, start + longest)
@@ -774,7 +781,13 @@ def tighten_clip(src, clip, cfg):
     if clip.get("_cam"):                                 # the streamer's face-cam movement
         x, y, w, h, _, _ = clip["_cam"]
         face = motion_profile(src, (x, y, w, h))
-    keep = plan_cuts(rms, peak, cfg, words, motion, face)
+    bounds = clip.get("_bounds")
+    if bounds:
+        rng = range(int(bounds[0] * 10), min(len(rms), int(bounds[1] * 10)))
+        if len(rng) > 5:
+            peak = max(rng, key=lambda i: rms[i]) * 0.1    # the payoff = loudest point inside the joke
+        log(f"  AI says the funny part is {bounds[0]:.1f}s-{bounds[1]:.1f}s")
+    keep = plan_cuts(rms, peak, cfg, words, motion, face, bounds)
     dur = len(rms) * 0.1
 
     # teaser: flash the payoff first ("how did we get here"), only if the payoff is far enough in
@@ -969,6 +982,8 @@ def score_moment(raw, clip, cfg):
     clip["_cam"] = find_facecam(raw) if cfg.get("layout", "split") == "split" else None
     clip["_face"] = _LAST_FACE if clip["_cam"] else None
     all_words = len(words)
+    clip["_heard_all"] = " ".join(w for w, _, _ in words)
+    clip["_timed_words"] = [tuple(w) for w in words]
     words = streamer_words_only(words, raw, clip, cfg, quiet=True)
     if all_words > len(words):
         log(f"  ({all_words - len(words)} of {all_words} words were the game talking, ignored)")
@@ -985,6 +1000,8 @@ def score_moment(raw, clip, cfg):
         mean = sum(rms) / len(rms) or 1
         rng = window_range(rms, clip.get("_window"))         # judge the original clip part
         peak_i = max(rng, key=lambda i: rms[i])
+        clip["_peak_t"] = peak_i * 0.1
+        clip["_dur"] = len(rms) * 0.1
         excite = max(0.0, rms[peak_i] / mean - 1.5)           # 1. yelling / screaming
         excite += sum(1 for v in rms if v > mean * 2.2) / 10   # how long it stays loud
 
@@ -1023,8 +1040,18 @@ def score_moment(raw, clip, cfg):
     ladder = {0: 4, 1: 1.5}.get(clip.get("_tier", 2), 0)        # 6. ranked + live streamers get a head start
     ladder += max(0, 2 - clip.get("_rank", 999) * 0.1)
     cam_bonus = cfg.get("facecam_bonus", 4) if clip["_cam"] else 0
-    score = moment + ladder + cam_bonus + math.log10(max(clip.get("_vph", clip["view_count"]), 1))
-    clip["_why"] = (f"talk {talking:+.1f} ({len(words)} words), react {reaction:.1f}, chaos {chaos:.1f}, fail {fail}, funny {funny}, "
+    crowd = 3 * math.log10(max(clip.get("_vph", clip["view_count"]), 1))   # people rewatching = people laughing
+    ai = ai_judge(raw, clip, cfg)
+    clip["_ai"] = ai
+    if ai:                                         # the AI actually watched it: trust it most
+        funny_ai, alone, why_ai = ai
+        score = 0.5 * moment + ladder + cam_bonus + crowd + 3 * funny_ai + 1.5 * alone
+        if funny_ai < cfg.get("ai_min_funny", 6):
+            category = "boring"
+    else:
+        score = moment + ladder + cam_bonus + crowd
+    clip["_why"] = ((f"AI: funny {ai[0]:.0f}/10, makes sense alone {ai[1]:.0f}/10 - {ai[2]} | " if ai else "")
+                    + f"talk {talking:+.1f} ({len(words)} words), react {reaction:.1f}, chaos {chaos:.1f}, fail {fail}, funny {funny}, "
                     f"hype {hype}, loud {excite:.1f}" + (f', quote "{clip["_quote"]}"' if clip["_quote"] else ""))
     return round(score, 1), category
 
@@ -1418,54 +1445,129 @@ Reply with JSON only: {"hook": "...", "title": "..."} where title is a YouTube t
 that starts with the hook and naturally includes the streamer name and "GTA 6"."""
 
 
+def frames_b64(src, times, width=640):
+    """A few still frames from the clip as small JPEGs (for the AI to look at)."""
+    import base64, tempfile, shutil
+    out, tmp = [], Path(tempfile.mkdtemp())
+    try:
+        for k, t in enumerate(times):
+            jpg = tmp / f"f{k}.jpg"
+            subprocess.run([ffmpeg_path(), "-v", "error", "-y", "-ss", f"{max(0.0, t):.2f}", "-i", str(src),
+                            "-frames:v", "1", "-vf", f"scale={width}:-2", "-q:v", "5", str(jpg)], timeout=60)
+            if jpg.exists():
+                out.append(base64.b64encode(jpg.read_bytes()).decode())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out
+
+
+_HISTORY = {}
+
+
+def ai_budget_ok(cfg):
+    """GitHub's free AI allows ~150 requests a day; stay safely under it."""
+    now = datetime.now(timezone.utc)
+    calls = [t for t in _HISTORY.get("ai_calls", []) if now - datetime.fromisoformat(t) < timedelta(hours=24)]
+    _HISTORY["ai_calls"] = calls
+    return len(calls) < cfg.get("ai_daily_limit", 120)
+
+
+def ai_json(system, info, images, cfg, temperature=0.7):
+    """Ask GitHub's free AI and get a JSON answer back (tries 2 models, then text only)."""
+    token = os.environ.get("GITHUB_TOKEN")
+    if not token:
+        raise RuntimeError("no GITHUB_TOKEN")
+    if not ai_budget_ok(cfg):
+        raise RuntimeError("daily free AI limit reached - using normal scoring until it resets")
+    _HISTORY.setdefault("ai_calls", []).append(datetime.now(timezone.utc).isoformat())
+    content = [{"type": "text", "text": info}] + [
+        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}", "detail": "low"}} for b in images]
+    txt, last = None, ""
+    for model, msg in [(cfg.get("ai_model", "openai/gpt-4o-mini"), content),
+                       ("openai/gpt-4.1-mini", content),
+                       ("openai/gpt-4o-mini", [content[0]])]:
+        body = {"model": model, "temperature": temperature,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": msg}]}
+        r = requests.post(AI_URL, json=body, timeout=60, headers={
+            "Authorization": f"Bearer {token}", "Content-Type": "application/json", "Accept": "application/json"})
+        try:
+            txt = r.json()["choices"][0]["message"]["content"]
+            break
+        except Exception:
+            last = f"{model}: HTTP {r.status_code} {r.headers.get('content-type', '')} {r.text[:150]!r}"
+    if txt is None:
+        raise RuntimeError(last)
+    m = re.search(r"\{.*\}", txt, re.S)
+    if not m:
+        raise RuntimeError(f"no JSON in answer: {txt[:120]!r}")
+    return json.loads(m.group(0))
+
+
+AI_JUDGE = """You judge Twitch stream clips for a meme clip page (YouTube Shorts / Instagram Reels).
+You get 4 frames (in order, around the big moment) and what is said in the clip.
+Score honestly, most clips are NOT funny:
+- funny (0-10): would a random person scrolling actually laugh? Funny = something absurd/unexpected,
+  a fail, karma, a perfect one-liner, a huge genuine reaction. NOT funny = normal gameplay, cutscenes,
+  talking to chat, menus, loading, the streamer just watching, inside jokes.
+- standalone (0-10): does it make sense with zero context about the stream?
+- start / end (seconds): where the funny part BEGINS (the setup a viewer needs, as late as possible)
+  and where it is FULLY over (punchline + the reaction finished). Use the frame times and the timed lines.
+Reply with JSON only: {"funny": n, "standalone": n, "start": s, "end": s, "why": "max 12 words"}"""
+
+
+def ai_judge(raw, clip, cfg):
+    """The AI watches the moment and rates how funny it really is. Returns (funny, standalone, why) or None."""
+    if not cfg.get("ai_judge", True) or not os.environ.get("GITHUB_TOKEN"):
+        return None
+    dur = clip.get("_dur") or 30.0
+    n = min(12, max(6, int(dur / 3)))
+    times = [round(dur * (k + 0.5) / n, 1) for k in range(n)]
+    images = frames_b64(raw, times, width=448)
+    lines, cur = [], []
+    for w in clip.get("_timed_words", []):               # everything heard, with times
+        if cur and w[1] - cur[-1][2] > 0.6:
+            lines.append(cur)
+            cur = []
+        cur.append(w)
+    if cur:
+        lines.append(cur)
+    timed = "\n".join(f"[{ln[0][1]:.1f}-{ln[-1][2]:.1f}s] " + " ".join(x[0] for x in ln) for ln in lines)[:1500]
+    said = clip.get("_said") or ""
+    info = (f"Streamer: {clip.get('broadcaster_name')}\nTwitch clip title (written by a viewer): {clip.get('title', '')}\n"
+            f"Clip length: {dur:.0f}s. Loudest moment at {clip.get('_peak_t') or 0:.1f}s.\n"
+            f"Frames are at these seconds, in order: {', '.join(str(t) for t in times)}\n"
+            f"Streamer's own words: {said[:400] or '(nothing / silent)'}\n"
+            f"Everything heard (incl. game characters), with times:\n{timed or '(nothing)'}")
+    try:
+        d = ai_json(AI_JUDGE, info, images, cfg, temperature=0.2)
+        funny = max(0.0, min(10.0, float(d.get("funny", 0))))
+        alone = max(0.0, min(10.0, float(d.get("standalone", 0))))
+        try:
+            a, b = float(d.get("start")), float(d.get("end"))
+            if 0 <= a < b <= dur + 1 and b - a >= 3:
+                clip["_bounds"] = (a, min(b, dur))
+        except Exception:
+            pass
+        return funny, alone, str(d.get("why", ""))[:80]
+    except Exception as e:
+        log(f"  (AI judge failed: {str(e)[:200]})")
+        return None
+
+
 def ai_meme_caption(src, clip, cfg):
     """Ask a free AI model (GitHub Models) for a POV-style meme caption. Returns (hook, title) or None."""
-    import base64, tempfile
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token or not cfg.get("ai_captions", True):
+    if not os.environ.get("GITHUB_TOKEN") or not cfg.get("ai_captions", True):
         return None
-    # 3 frames: before, at, and after the big moment
     rms = rms_profile(src)
     dur = len(rms) * 0.1 or 10
     peak = find_peak(src) or dur / 2
-    images = []
-    tmp = Path(tempfile.mkdtemp())
-    try:
-        for k, t in enumerate([max(0.2, peak - 3), peak + 0.3, min(dur - 0.2, peak + 3)]):
-            jpg = tmp / f"f{k}.jpg"
-            subprocess.run([ffmpeg_path(), "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(src),
-                            "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "5", str(jpg)], timeout=60)
-            if jpg.exists():
-                images.append(base64.b64encode(jpg.read_bytes()).decode())
-    finally:
-        import shutil
-        shutil.rmtree(tmp, ignore_errors=True)
-    said = clip.get("_said", "").strip() or "(nothing clear / mostly silent)"
+    images = frames_b64(src, [max(0.2, peak - 3), peak + 0.3, min(dur - 0.2, peak + 3)])
+    said = (clip.get("_said") or "").strip() or "(nothing clear / mostly silent)"
     info = (f"Streamer: {clip.get('broadcaster_name')}\nTwitch clip title: {clip.get('title', '')}\n"
-            f"What the streamer says: {said[:600]}\nThe 3 frames are before / during / after the moment.")
-    content = [{"type": "text", "text": info}] + [
-        {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b}", "detail": "low"}} for b in images]
-    body = {"model": cfg.get("ai_model", "openai/gpt-4o-mini"), "temperature": 0.9,
-            "messages": [{"role": "system", "content": AI_STYLE}, {"role": "user", "content": content}]}
+            f"What the streamer says: {said[:600]}\nThe 3 frames are before / during / after the moment."
+            + (f"\nWhy it's funny (from the judge): {clip['_ai'][2]}" if clip.get("_ai") else ""))
     try:
-        txt, last = None, ""
-        tries = [(cfg.get("ai_model", "openai/gpt-4o-mini"), content),
-                 ("openai/gpt-4.1-mini", content),
-                 ("openai/gpt-4o-mini", [content[0]])]            # last try: text only, no pictures
-        for model, msg in tries:
-            body["model"], body["messages"][1]["content"] = model, msg
-            r = requests.post(AI_URL, json=body, timeout=60, headers={
-                "Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                "Accept": "application/json"})
-            try:
-                txt = r.json()["choices"][0]["message"]["content"]
-                break
-            except Exception:
-                last = f"{model}: HTTP {r.status_code} {r.headers.get('content-type', '')} {r.text[:150]!r}"
-        if txt is None:
-            raise RuntimeError(last)
-        m = re.search(r"\{.*\}", txt, re.S)
-        data = json.loads(m.group(0)) if m else {}
+        data = ai_json(AI_STYLE, info, images, cfg, temperature=0.9)
         hook = clean_word(str(data.get("hook", "")).strip().strip('"'))
         title = clean_word(str(data.get("title", "")).strip().strip('"')) or hook
         if not 2 <= len(hook.split()) <= 14:
@@ -1697,9 +1799,9 @@ SEXY_WORDS = ["strip club", "stripper", "strip", "lap dance", "lapdance", "naked
 def instagram_safe(clip, cfg):
     """Instagram strikes accounts for nudity AND sexual scenes even when blurred, so anything
     with nudity or a sexual-sounding title/speech skips Instagram (it still goes to YouTube)."""
-    if clip.get("_nude", 0) > cfg.get("ig_nudity_limit", 0.0):
+    if (clip.get("_nude") or 0) > cfg.get("ig_nudity_limit", 0.0):
         return False, "nudity in the clip"
-    text = (clip.get("title", "") + " " + clip.get("_said", "") + " " + clip.get("_title_text", "")).lower()
+    text = " ".join(str(clip.get(k) or "") for k in ("title", "_said", "_title_text")).lower()
     hit = next((w for w in SEXY_WORDS if re.search(rf"\b{re.escape(w)}", text)), None)
     if hit:
         return False, f'sexual word "{hit}"'
@@ -1764,6 +1866,228 @@ def reel_caption(clip, cfg):
     )
 
 
+# ---------------- Discord review (you tap ✅ / ❌, the bot posts the ✅ ones) ----------------
+
+DISCORD_API = "https://discord.com/api/v10"
+YES, NO = "✅", "❌"
+
+
+def review_enabled(cfg):
+    return cfg.get("review", True) and os.environ.get("DISCORD_BOT_TOKEN") and os.environ.get("DISCORD_CHANNEL_ID")
+
+
+def _dc(method, path, **kw):
+    """Call Discord's API as your bot (waits politely if Discord says 'slow down')."""
+    import time
+    headers = {"Authorization": f"Bot {os.environ['DISCORD_BOT_TOKEN']}"}
+    for _ in range(4):
+        r = requests.request(method, DISCORD_API + path, headers=headers, timeout=120, **kw)
+        if r.status_code == 429:
+            time.sleep(float(r.json().get("retry_after", 2)) + 0.5)
+            continue
+        return r
+    return r
+
+
+def _gh(method, url, **kw):
+    """GitHub API with the run's own token (used to park finished shorts until you approve them)."""
+    headers = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
+    headers.update(kw.pop("headers", {}))
+    return requests.request(method, url, headers=headers, timeout=300, **kw)
+
+
+def _queue_release():
+    """A hidden 'review-queue' release on your repo where full-quality shorts wait for your tap."""
+    repo = os.environ["GITHUB_REPOSITORY"]
+    r = _gh("GET", f"https://api.github.com/repos/{repo}/releases/tags/review-queue")
+    if r.status_code == 200:
+        return r.json()
+    r = _gh("POST", f"https://api.github.com/repos/{repo}/releases",
+            json={"tag_name": "review-queue", "name": "Shorts waiting for review",
+                  "body": "Parked by the bot until you approve them on Discord. Don't delete.", "prerelease": True})
+    r.raise_for_status()
+    return r.json()
+
+
+def park_short(short, clip_id):
+    rel = _queue_release()
+    up = rel["upload_url"].split("{")[0]
+    data = Path(short).read_bytes()
+    r = _gh("POST", f"{up}?name={clip_id}.mp4", data=data, headers={"Content-Type": "video/mp4"})
+    r.raise_for_status()
+    return r.json()["id"]
+
+
+def fetch_parked(asset_id, out):
+    repo = os.environ["GITHUB_REPOSITORY"]
+    r = _gh("GET", f"https://api.github.com/repos/{repo}/releases/assets/{asset_id}",
+            headers={"Accept": "application/octet-stream"})
+    r.raise_for_status()
+    Path(out).write_bytes(r.content)
+    return out
+
+
+def unpark(asset_id):
+    repo = os.environ["GITHUB_REPOSITORY"]
+    try:
+        _gh("DELETE", f"https://api.github.com/repos/{repo}/releases/assets/{asset_id}")
+    except Exception:
+        pass
+
+
+def discord_preview(short, out, limit_mb=8.0):
+    """A smaller copy that fits Discord's upload limit (the full-quality one is what gets posted)."""
+    rms = rms_profile(short)
+    dur = max(1.0, len(rms) * 0.1)
+    kbps = int(limit_mb * 8 * 1024 / dur) - 96
+    subprocess.run([ffmpeg_path(), "-y", "-loglevel", "error", "-i", str(short), "-vf", "scale=720:-2",
+                    "-c:v", "libx264", "-preset", "veryfast", "-b:v", f"{max(300, kbps)}k",
+                    "-maxrate", f"{max(300, kbps)}k", "-bufsize", f"{max(600, kbps * 2)}k",
+                    "-c:a", "aac", "-b:a", "96k", str(out)], check=True, timeout=300)
+    return out
+
+
+def send_for_review(short, clip, cfg):
+    """Post the short in your Discord channel with ✅ ❌ under it. Returns the message id."""
+    t = post_text(clip, cfg)
+    ok_ig, why = instagram_safe(clip, cfg)
+    ig = "YouTube + Instagram" if ok_ig else f"YouTube only ({why})"
+    text = (f"**{t['title']}**\n{clip['broadcaster_name']} · {clip['view_count']:,} Twitch views · "
+            f"score {clip.get('_score', '?')}\n"
+            + (f"AI: funny {clip['_ai'][0]:.0f}/10 - {clip['_ai'][2]}\n" if clip.get("_ai") else "")
+            + f"Would go to: {ig}\n"
+            f"Tap {YES} to post it, {NO} to skip it.\n`id: {clip['id']}`")
+    prev = discord_preview(short, Path(short).with_name(f"{clip['id']}_preview.mp4"))
+    cid = os.environ["DISCORD_CHANNEL_ID"]
+    with open(prev, "rb") as f:
+        r = _dc("POST", f"/channels/{cid}/messages", data={"payload_json": json.dumps({"content": text})},
+                files={"files[0]": (f"{clip['id']}.mp4", f, "video/mp4")})
+    Path(prev).unlink(missing_ok=True)
+    r.raise_for_status()
+    mid = r.json()["id"]
+    for e in (YES, NO):
+        _dc("PUT", f"/channels/{cid}/messages/{mid}/reactions/{requests.utils.quote(e)}/@me")
+    return mid
+
+
+def review_answer(mid):
+    """'yes', 'no', 'gone' (message deleted) or None (no tap yet)."""
+    r = _dc("GET", f"/channels/{os.environ['DISCORD_CHANNEL_ID']}/messages/{mid}")
+    if r.status_code == 404:
+        return "gone"
+    r.raise_for_status()
+    votes = {x["emoji"].get("name"): x.get("count", 0) - (1 if x.get("me") else 0) for x in r.json().get("reactions", [])}
+    if votes.get(NO, 0) > 0:
+        return "no"
+    if votes.get(YES, 0) > 0:
+        return "yes"
+    return None
+
+
+def note_on_review(mid, extra):
+    cid = os.environ["DISCORD_CHANNEL_ID"]
+    r = _dc("GET", f"/channels/{cid}/messages/{mid}")
+    if r.status_code == 200:
+        _dc("PATCH", f"/channels/{cid}/messages/{mid}", json={"content": r.json().get("content", "") + "\n" + extra})
+
+
+KEEP_FIELDS = ["id", "broadcaster_name", "broadcaster_id", "title", "view_count", "url", "_hook", "_title_text",
+               "_nude", "_said", "_score", "_category", "_ai"]
+
+
+# ---------------- Posting ----------------
+
+def youtube_blocked(history, cfg):
+    """Reason we can't upload right now (daily limit / pause), or None."""
+    now = datetime.now(timezone.utc)
+    until = history.get("yt_cooldown_until")
+    if until and datetime.fromisoformat(until) > now:
+        return f"YouTube's daily upload limit was hit - paused until {until[:16]} UTC"
+    recent = [t for t in history.get("upload_times", []) if now - datetime.fromisoformat(t) < timedelta(hours=24)]
+    cap = cfg.get("max_uploads_per_day", 10)
+    if len(recent) >= cap:
+        return f"already posted {len(recent)} shorts in the last 24h (limit {cap})"
+    return None
+
+
+def post_everywhere(yt, short, clip, cfg, history):
+    """Upload to YouTube, then Instagram if it's clean. Returns True, or False if YouTube's limit hit."""
+    try:
+        vid = upload_short(yt, short, clip, cfg)
+    except Exception as e:
+        if "uploadLimitExceeded" in str(e) or "exceeded the number of videos" in str(e):
+            pause = cfg.get("limit_pause_hours", 12)
+            history["yt_cooldown_until"] = (datetime.now(timezone.utc) + timedelta(hours=pause)).isoformat()
+            save_history(history)
+            log(f"YouTube says the channel hit its daily upload limit - pausing uploads for {pause}h")
+            return False
+        raise
+    log(f"uploaded: https://youtube.com/shorts/{vid}")
+    clip["_yt"] = f"https://youtube.com/shorts/{vid}"
+    history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
+    history["posted_clip_ids"].append(clip["id"])        # mark it NOW, so nothing can ever post it twice
+    save_history(history)
+    ok_ig, why = instagram_safe(clip, cfg)
+    if instagram_enabled(cfg) and not ok_ig:
+        log(f"instagram: skipped this one ({why}) - Instagram strikes sexual content even blurred")
+    elif instagram_enabled(cfg):
+        try:
+            rid = post_reel(short, reel_caption(clip, cfg))
+            log(f"instagram reel posted: {rid}")
+        except Exception as e:                      # Instagram trouble never blocks YouTube
+            detail = getattr(getattr(e, "response", None), "text", "")[:300]
+            log(f"instagram failed: {e} {detail}")
+    return True
+
+
+def handle_reviews(history, cfg):
+    """Post what you ✅'d, drop what you ❌'d, forget anything left untouched too long."""
+    pending = history.setdefault("pending", {})
+    if not pending:
+        return
+    yt, now = None, datetime.now(timezone.utc)
+    for cid_, item in list(pending.items()):
+        try:
+            ans = review_answer(item["discord_id"])
+        except Exception as e:
+            log(f"  (couldn't read Discord for {cid_}: {str(e)[:80]})")
+            continue
+        age_h = (now - datetime.fromisoformat(item["sent"])).total_seconds() / 3600
+        if ans in ("no", "gone") or (ans is None and age_h > cfg.get("review_expire_hours", 36)):
+            log(f"review: {'skipped' if ans == 'no' else 'expired'} {item['clip']['broadcaster_name']} - {item['clip']['title'][:40]}")
+            history.setdefault("skipped_clip_ids", []).append(cid_)
+            unpark(item["asset_id"])
+            if ans != "gone":
+                note_on_review(item["discord_id"], "❌ skipped" if ans == "no" else "⌛ expired")
+            del pending[cid_]
+            save_history(history)
+            continue
+        if ans != "yes":
+            continue
+        why = youtube_blocked(history, cfg)
+        if why:
+            log(f"review: approved {cid_} but {why} - will post it next run")
+            continue
+        try:
+            yt = yt or youtube_service()
+            short = fetch_parked(item["asset_id"], SHORTS / f"{cid_}_approved.mp4")
+            clip = item["clip"]
+            log(f"review: you approved {clip['broadcaster_name']} - {clip['title'][:40]}, posting")
+            if not post_everywhere(yt, short, clip, cfg, history):
+                continue
+            note_on_review(item["discord_id"], f"✅ posted: {clip.get('_yt', '')}")
+            unpark(item["asset_id"])
+            del pending[cid_]
+            save_history(history)
+            Path(short).unlink(missing_ok=True)
+        except Exception as e:
+            log(f"review: ERROR posting {cid_}: {e}")
+            if cid_ in history["posted_clip_ids"]:          # YouTube got it: never retry this one
+                unpark(item["asset_id"])
+                pending.pop(cid_, None)
+                save_history(history)
+
+
 # ---------------- Main ----------------
 
 def main():
@@ -1773,36 +2097,40 @@ def main():
 
     cfg = load_config()
     history = load_history()
+    global _HISTORY
+    _HISTORY = history                              # so the AI can count its daily uses
     DOWNLOADS.mkdir(exist_ok=True)
     SHORTS.mkdir(exist_ok=True)
 
     log("=== run started ===")
-    if not args.dry_run:
-        now = datetime.now(timezone.utc)
-        until = history.get("yt_cooldown_until")
-        if until and datetime.fromisoformat(until) > now:
-            log(f"YouTube's daily upload limit was hit - pausing until {until[:16]} UTC (saves GitHub minutes)")
+    review = bool(review_enabled(cfg)) and not args.dry_run
+    if review:
+        log("review mode: shorts go to your Discord first; only the ones you ✅ get posted")
+        handle_reviews(history, cfg)
+        if len(history.get("pending", {})) >= cfg.get("max_waiting", 6):
+            log(f"{len(history['pending'])} shorts already waiting for your tap on Discord - not making more yet")
+            log("=== run finished ===")
             return
-        recent = [t for t in history.get("upload_times", [])
-                  if now - datetime.fromisoformat(t) < timedelta(hours=24)]
-        cap = cfg.get("max_uploads_per_day", 10)
-        if len(recent) >= cap:
-            log(f"already posted {len(recent)} shorts in the last 24h (limit {cap}) - skipping this run")
+    elif not args.dry_run:
+        why = youtube_blocked(history, cfg)
+        if why:
+            log(f"{why} - skipping this run (saves GitHub minutes)")
             return
+
     token = twitch_token(cfg)
     clips = fetch_clips(cfg, token)
-    done = set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
+    done = (set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
+            | set(history.get("pending", {})))
     fallback = cfg.get("fallback_lookback_hours", 12)
     if not [c for c in clips if c["id"] not in done] and fallback > cfg.get("lookback_hours", 6):
         log(f"nothing fresh: looking back {fallback}h instead")
         clips = fetch_clips({**cfg, "lookback_hours": fallback}, token)
     log(f"found {len(clips)} candidate clips")
 
-    done = set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
     new_clips = [c for c in clips if c["id"] not in done]
     if len(new_clips) < len(clips):
-        log(f"  skipping {len(clips) - len(new_clips)} already posted / skipped")
-    max_uploads = cfg.get("max_uploads_per_run", 2)
+        log(f"  skipping {len(clips) - len(new_clips)} already posted / skipped / waiting")
+    max_uploads = cfg.get("review_per_run", 2) if review else cfg.get("max_uploads_per_run", 2)
     per_streamer = cfg.get("max_per_streamer", 1)
 
     # 1) shortlist from the top of the hierarchy (a couple per streamer so we can choose their best)
@@ -1813,10 +2141,11 @@ def main():
             continue
         shortlist.append(c)
         count[bid] = count.get(bid, 0) + 1
-        if len(shortlist) >= cfg.get("candidates_per_run", 4):
+        if len(shortlist) >= cfg.get("candidates_per_run", 6):
             break
     if not shortlist:
         log("nothing new to post")
+        log("=== run finished ===")
         return
 
     # 2) score each one: funny / achievement / boring
@@ -1828,7 +2157,7 @@ def main():
             nude = nudity_fraction(raw, cfg) if mode in ("blur", "skip") else 0.0
             c["_nude"] = nude
             too_much = nude > 0.05 if mode == "skip" else nude >= cfg.get("nudity_skip_fraction", 1.01)
-            if too_much:                                  # mostly nude (strip club etc.) = skip; a quick moment gets blurred later
+            if too_much:
                 log(f"  skip (nudity in {nude:.0%} of clip) {c['broadcaster_name']} - {c['title'][:50]}")
                 history.setdefault("skipped_clip_ids", []).append(c["id"])
                 save_history(history)
@@ -1849,8 +2178,8 @@ def main():
         bid = c.get("broadcaster_id")
         if used.get(bid, 0) >= per_streamer:
             continue
-        if c["_category"] == "boring" and not cfg.get("allow_boring", False) and picked:
-            continue
+        if c["_category"] == "boring" and not cfg.get("allow_boring", False) and (picked or review):
+            continue                                # review mode: never bother you with boring clips
         picked.append(c)
         used[bid] = used.get(bid, 0) + 1
         if len(picked) >= max_uploads:
@@ -1858,11 +2187,15 @@ def main():
     for c in scored:                               # delete downloads we didn't pick
         if c not in picked:
             (DOWNLOADS / f"{c['id']}.mp4").unlink(missing_ok=True)
+            if review and c["_category"] == "boring":
+                history.setdefault("skipped_clip_ids", []).append(c["id"])   # don't re-check it every hour
+    save_history(history)
     if not picked:
         log("nothing worth posting this run")
+        log("=== run finished ===")
         return
 
-    yt = None if args.dry_run else youtube_service()
+    yt = None if (args.dry_run or review) else youtube_service()
 
     for clip in picked:
         try:
@@ -1878,32 +2211,18 @@ def main():
             short = make_vertical(clean, clip, cfg)
             if args.dry_run:
                 log(f"dry run — short built at {short}")
-            else:
-                try:
-                    vid = upload_short(yt, short, clip, cfg)
-                except Exception as e:
-                    if "uploadLimitExceeded" in str(e) or "exceeded the number of videos" in str(e):
-                        pause = cfg.get("limit_pause_hours", 12)
-                        history["yt_cooldown_until"] = (datetime.now(timezone.utc) + timedelta(hours=pause)).isoformat()
-                        save_history(history)
-                        log(f"YouTube says the channel hit its daily upload limit - pausing uploads for {pause}h")
-                        break
-                    raise
-                log(f"uploaded: https://youtube.com/shorts/{vid}")
-                history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
-                ok_ig, why = instagram_safe(clip, cfg)
-                if instagram_enabled(cfg) and not ok_ig:
-                    log(f"instagram: skipped this one ({why}) - Instagram strikes sexual content even blurred")
-                elif instagram_enabled(cfg):
-                    try:
-                        rid = post_reel(short, reel_caption(clip, cfg))
-                        log(f"instagram reel posted: {rid}")
-                    except Exception as e:      # Instagram trouble never blocks YouTube
-                        detail = getattr(getattr(e, "response", None), "text", "")[:300]
-                        log(f"instagram failed: {e} {detail}")
-                # only real uploads count as posted — test runs can reuse clips
-                history["posted_clip_ids"].append(clip["id"])
+            elif review:
+                pick_hook(clip)                            # lock in the hook/title shown on Discord
+                asset = park_short(short, clip["id"])
+                mid = send_for_review(short, clip, cfg)
+                history.setdefault("pending", {})[clip["id"]] = {
+                    "discord_id": mid, "asset_id": asset, "sent": datetime.now(timezone.utc).isoformat(),
+                    "clip": {k: clip.get(k) for k in KEEP_FIELDS}}
                 save_history(history)
+                log(f"sent to Discord for review: {clip['broadcaster_name']} - {clip['title'][:40]}")
+            else:
+                if not post_everywhere(yt, short, clip, cfg, history):
+                    break
             raw.unlink(missing_ok=True)  # keep disk clean, keep the short
             for f in {tight, clean} - {raw}:
                 Path(f).unlink(missing_ok=True)
