@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-GTA 6 Stream Clipper Bot
-Finds top Twitch clips of GTA 6 (or any game / specific streamers),
+Clipnidia Stream Clipper Bot
+Finds the funniest Twitch clips from your streamers (any game, or one game if set),
 converts them to vertical YouTube Shorts, and uploads them.
 
 Run once:      python3 clipper.py
@@ -114,9 +114,9 @@ def fetch_clips(cfg, token):
         list_ids = {u["id"] for u in users}
         order = {b.lower(): i for i, b in enumerate(broadcasters)}
         rank = {u["id"]: order.get(u["login"].lower(), 999) for u in users}
-        if game_id and users:
+        if users:
             live = twitch_get(cfg, token, "streams", [("user_id", u["id"]) for u in users])
-            live_ids = {st["user_id"] for st in live if st.get("game_id") == game_id}
+            live_ids = {st["user_id"] for st in live if not game_id or st.get("game_id") == game_id}
             if live_ids:
                 on = sorted((rank[i], st["user_name"]) for st in live for i in [st["user_id"]] if i in live_ids)
                 log("ranked streamers live now: " + ", ".join(f"#{r + 1} {n}" for r, n in on))
@@ -150,13 +150,28 @@ def fetch_clips(cfg, token):
         # keep only clips of this game, even from the streamer list
         clips = [c for c in clips if c.get("game_id") == game_id]
 
+    # remember which game each clip is from (for hashtags / titles)
+    gids = sorted({c.get("game_id") for c in clips if c.get("game_id")})
+    names = {}
+    for i in range(0, len(gids), 100):
+        try:
+            for g in twitch_get(cfg, token, "games", [("id", x) for x in gids[i:i + 100]]):
+                names[g["id"]] = g["name"]
+        except Exception:
+            pass
+    for c in clips:
+        c["_game"] = names.get(c.get("game_id"), "")
+    skip_games = {g.lower() for g in cfg.get("skip_games", [])}
+    if skip_games:
+        clips = [c for c in clips if c["_game"].lower() not in skip_games]
+
     # dedupe by id, filter by views, sort best first
     seen, unique = set(), []
     for c in clips:
         if c["id"] not in seen:
             seen.add(c["id"])
             unique.append(c)
-    log(f"clips from Twitch ({cfg.get('game_name')}, last {cfg.get('lookback_hours', 6)}h): {len(unique)}")
+    log(f"clips from Twitch ({cfg.get('game_name') or 'your streamers, any game'}, last {cfg.get('lookback_hours', 6)}h): {len(unique)}")
     # judge by SPEED, not total: a 20-minute-old clip can't have 1000 views yet.
     # need = min_views scaled by age (full amount once the clip is `ramp_hours` old), never below the floor
     now = datetime.now(timezone.utc)
@@ -1430,7 +1445,7 @@ def make_vertical(src, clip, cfg):
 # ---------------- AI meme captions (free, GitHub Models) ----------------
 
 AI_URL = "https://models.github.ai/inference/chat/completions"
-AI_STYLE = """You write the on-screen caption for viral GTA 6 streamer clips on Instagram Reels / YouTube Shorts.
+AI_STYLE = """You write the on-screen caption for viral Twitch streamer clips (any game or IRL) on Instagram Reels / YouTube Shorts.
 Style = meme clip pages: a short POV or relatable joke ABOUT what happens, not a plain description.
 Examples of the vibe:
 - "Pov: Bro After 22 Hours Non-Stop."
@@ -1442,7 +1457,7 @@ Rules: 3-10 words, sentence case, 1-2 emojis from 😭 💀 ☠️ 😂 🔥 �
 no quotes around it, nothing hateful, no slurs, swear words censored (f***). Use the streamer's name only
 if it makes the joke better. Base it on what you SEE in the frames and what the streamer SAYS.
 Reply with JSON only: {"hook": "...", "title": "..."} where title is a YouTube title (max 70 chars)
-that starts with the hook and naturally includes the streamer name and "GTA 6"."""
+that starts with the hook and naturally includes the streamer name (and the game if it helps)."""
 
 
 def frames_b64(src, times, width=640):
@@ -1563,7 +1578,8 @@ def ai_meme_caption(src, clip, cfg):
     peak = find_peak(src) or dur / 2
     images = frames_b64(src, [max(0.2, peak - 3), peak + 0.3, min(dur - 0.2, peak + 3)])
     said = (clip.get("_said") or "").strip() or "(nothing clear / mostly silent)"
-    info = (f"Streamer: {clip.get('broadcaster_name')}\nTwitch clip title: {clip.get('title', '')}\n"
+    info = (f"Streamer: {clip.get('broadcaster_name')}\nGame/category: {clip.get('_game') or 'unknown'}\n"
+            f"Twitch clip title: {clip.get('title', '')}\n"
             f"What the streamer says: {said[:600]}\nThe 3 frames are before / during / after the moment."
             + (f"\nWhy it's funny (from the judge): {clip['_ai'][2]}" if clip.get("_ai") else ""))
     try:
@@ -1682,13 +1698,19 @@ KEYWORD_LINES = [
     "{streamer} live on Twitch, {game}",
     "Best {game} moment from {streamer}'s stream",
 ]
+KEYWORD_LINES_ANY = [
+    "{streamer} funny moment on stream",
+    "{streamer} live on Twitch",
+    "Funniest moment from {streamer}'s stream",
+    "{streamer} stream highlights",
+]
 
 COMMENT_HOOKS = [
     "Would you have survived this? 😂",
     "Rate this moment 1-10 👇",
     "Tag a friend who plays like this 💀",
     "What would you have done here? 👀",
-    "Who's the funniest {game} streamer so far? 👇",
+    "Who's the funniest streamer right now? 👇",
     "Funniest part? Comment the timestamp 😭",
 ]
 
@@ -1699,15 +1721,22 @@ CREDIT_LINES = [
 ]
 
 
-def game_labels(cfg):
-    """('GTA 6', '#gta6') from the configured Twitch category."""
-    name = cfg.get("game_name", "")
+GAME_SHORT = {"grand theft auto vi": ("GTA 6", "#gta6"), "grand theft auto v": ("GTA 5", "#gta5"),
+              "just chatting": ("", "#justchatting"), "irl": ("IRL", "#irl"),
+              "minecraft": ("Minecraft", "#minecraft"), "fortnite": ("Fortnite", "#fortnite"),
+              "call of duty: warzone": ("Warzone", "#warzone"), "ea sports fc 26": ("FC 26", "#fc26"),
+              "nba 2k26": ("NBA 2K26", "#nba2k26"), "counter-strike": ("CS2", "#cs2")}
+
+
+def game_labels(cfg, clip=None):
+    """('GTA 6', '#gta6') from the clip's own game (or the configured one)."""
+    name = (clip or {}).get("_game") or cfg.get("game_name", "")
+    if name.lower() in GAME_SHORT:
+        return GAME_SHORT[name.lower()]
     if name.endswith(" VI"):
         return "GTA 6", "#gta6"
-    if name.endswith(" V"):
-        return "GTA 5", "#gta5"
     short = re.sub(r"[^A-Za-z0-9]", "", name)
-    return name, "#" + short.lower() if short else "#gaming"
+    return name, ("#" + short.lower() if short else "#streamerclips")
 
 
 # how people actually type these names when searching (Twitch display names have no spaces)
@@ -1724,7 +1753,7 @@ def post_text(clip, cfg):
     handle = re.sub(r"[^A-Za-z0-9_]", "", raw_name).lower()
     names = {**NICE_NAMES, **{k.lower(): v for k, v in cfg.get("streamer_names", {}).items()}}
     streamer = names.get(handle, raw_name)
-    game, game_tag = game_labels(cfg)
+    game, game_tag = game_labels(cfg, clip)
     _, text = pick_hook(clip)
     if streamer != raw_name:      # "KaiCenat was..." -> "Kai Cenat was..."
         text = re.sub(rf"\b{re.escape(raw_name.rstrip('_'))}_?\b", streamer, text, flags=re.IGNORECASE)
@@ -1732,8 +1761,8 @@ def post_text(clip, cfg):
 
     # searchable suffix: "| Kai Cenat GTA 6", without repeating what the hook already says
     has_name = streamer.lower() in text.lower() or raw_name.lower() in text.lower()
-    has_game = "gta" in text.lower()
-    suffix = " ".join(x for x in ([] if has_name else [streamer]) + ([] if has_game else [game]))
+    has_game = not game or game.lower() in text.lower() or ("gta" in text.lower() and "GTA" in game)
+    suffix = " ".join(x for x in ([] if has_name else [streamer]) + ([] if has_game else [game]) if x)
     title = f"{text} {emoji}".strip() + (f" | {suffix}" if suffix else "")
     if len(title) > 100:
         title = title[:97].rsplit(" ", 1)[0] + "..."
@@ -1741,10 +1770,10 @@ def post_text(clip, cfg):
     return {
         "streamer": streamer, "handle": handle, "game": game, "game_tag": game_tag,
         "title": title, "text": text, "emoji": emoji,
-        "keyword": random.choice(KEYWORD_LINES).format(streamer=streamer, game=game),
+        "keyword": random.choice(KEYWORD_LINES if game else KEYWORD_LINES_ANY).format(streamer=streamer, game=game),
         "comment": random.choice(COMMENT_HOOKS).format(game=game),
         "url": f"https://twitch.tv/{handle}" if handle else "https://twitch.tv",
-        "clips_tag": game_tag + "clips",            # e.g. #gta6clips
+        "clips_tag": (game_tag + "clips") if game else "#twitchclips",   # e.g. #gta6clips
     }
 
 
@@ -1754,16 +1783,16 @@ def upload_short(yt, video_path, clip, cfg):
     t = post_text(clip, cfg)
     # first 3 hashtags show above the title on YouTube, so most important first
     tags = [t["game_tag"]] + ([f"#{t['handle']}"] if t["handle"] else []) + [t["clips_tag"], "#shorts"]
-    tags.append(random.choice(["#gaming", "#twitch", "#funnymoments", "#gta"]))
+    tags.append(random.choice(["#gaming", "#twitch", "#funnymoments", "#streamer"]))
     description = (
         f"{t['keyword']}\n{t['comment']}\n\n"
         f"🎥 Streamer: {t['streamer']} | {t['url']}\n"
-        f"New {t['game']} clips every day.\n\n"
+        f"New streamer clips every day.\n\n"
         f"{' '.join(tags)}\n\n{random.choice(CREDIT_LINES)}"
     )
     g, st = t["game"].lower(), t["streamer"].lower()
-    search_tags = [f"{st} {g}", f"{g} funny moments", f"{g} clips", f"{g} gameplay",
-                   g, st, "twitch clips", "gta funny moments"]
+    search_tags = [st, f"{st} funny moments", f"{st} clips", "twitch clips", "streamer funny moments",
+                   "funny stream moments"] + ([f"{st} {g}", f"{g} funny moments", g] if g else [])
 
     body = {
         "snippet": {
@@ -1855,12 +1884,13 @@ def post_reel(video_path, caption):
 def reel_caption(clip, cfg):
     t = post_text(clip, cfg)
     me = cfg.get("channel_handle", "@clipnidia")
-    tags = " ".join([t["game_tag"], t["clips_tag"]] + ([f"#{t['handle']}"] if t["handle"] else []) + ["#gaming", "#reels"])
+    tags = " ".join(dict.fromkeys([t["game_tag"], t["clips_tag"]] + ([f"#{t['handle']}"] if t["handle"] else [])
+                                  + ["#streamer", "#reels"]))
     return (
         f"{t['text']} {t['emoji']}".strip() + "\n"
         f"{t['keyword']} 🎮\n\n"
         f"{t['comment']}\n"
-        f"Follow {me} for daily {t['game']} clips\n\n"
+        f"Follow {me} for daily streamer clips\n\n"
         f"🎥 twitch.tv/{t['handle']}\n"
         f"All credit to the streamer. DM for removal.\n\n{tags}"
     )
@@ -1992,7 +2022,7 @@ def note_on_review(mid, extra):
 
 
 KEEP_FIELDS = ["id", "broadcaster_name", "broadcaster_id", "title", "view_count", "url", "_hook", "_title_text",
-               "_nude", "_said", "_score", "_category", "_ai"]
+               "_nude", "_said", "_score", "_category", "_ai", "_game"]
 
 
 # ---------------- Posting ----------------
