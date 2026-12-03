@@ -149,6 +149,60 @@
   "ai_calls": [
     "2026-12-03T21:14:47.282163+00:00",
     "2026-12-03T21:16:03.398105+00:00",
-    "2026-12-03T21:17:01.513635+00:00"
+    "2026-12-03T21:17:01.513635+00:00",
+    "2026-12-03T21:35:07.706095+00:00",
+    "2026-12-03T21:36:43.619700+00:00",
+    "2026-12-03T21:37:55.376907+00:00",
+    "2026-12-03T21:39:37.214410+00:00",
+    "2026-12-03T21:42:00.763739+00:00"
+  ],
+  "pending": {
+    "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c": {
+      "discord_id": "1578163946735796288",
+      "asset_id": 829177472,
+      "sent": "2026-12-03T21:40:07.319948+00:00",
+      "clip": {
+        "id": "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
+        "broadcaster_name": "caseoh_",
+        "broadcaster_id": "267160288",
+        "title": ".",
+        "view_count": 2820,
+        "url": "https://www.twitch.tv/caseoh_/clip/DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
+        "_hook": "\"OH MY GOD\"",
+        "_title_text": "caseoh_: \"Oh my god\"",
+        "_nude": 0.0,
+        "_said": "Jonas with the five. Is this just a thing he doesn't find hard in his annoying head? That's not fair in the post though. I think so too. A lot of people are in a moment. Gawd Lee. Dean Street, we're just passing Dean Street on the left. So we're heading north again on Bucky Road just passing Dean Street. Dean Street. Oh my god. I touched your on the phone on that right? Gotta be on the phone. Dean Street Street. So there's just handing out licenses to people. That's what I said the other day, bro. There needs to be a higher barrier to entry to get a license. I'm dead serious. It's too easy to get one. I legitimately fell out of bed and got mine.",
+        "_score": 43.7,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "Just Chatting"
+      }
+    },
+    "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo": {
+      "discord_id": "1578164552816922647",
+      "asset_id": 829187277,
+      "sent": "2026-12-03T21:42:33.716096+00:00",
+      "clip": {
+        "id": "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo",
+        "broadcaster_name": "Lacy",
+        "broadcaster_id": "494543675",
+        "title": "a",
+        "view_count": 3035,
+        "url": "https://www.twitch.tv/lacy/clip/KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo",
+        "_hook": "LACY ACTUALLY DID IT",
+        "_title_text": "Lacy actually did it",
+        "_nude": 0.0,
+        "_said": "",
+        "_score": 30.2,
+        "_category": "achievement",
+        "_ai": null,
+        "_game": "Just Chatting"
+      }
+    }
+  },
+  "ai_big_calls": [
+    "2026-12-03T21:35:07.706149+00:00",
+    "2026-12-03T21:36:43.619758+00:00",
+    "2026-12-03T21:37:55.376959+00:00"
   ]
 }
