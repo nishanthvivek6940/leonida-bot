@@ -81,12 +81,12 @@
     "AltruisticCrackyEchidnaANELE-Ycfmd1FteqED-ajQ",
     "ClearSpunkyJamYouWHY-KqvYnFHRsAlN6nld",
     "CleanHelpfulPeanutDancingBanana-Pg-rif1eFuYeFt87",
-    "AntsyPlacidMangetoutMrDestructoid-UAGBi8h9ou6Oe9Sb"
+    "AntsyPlacidMangetoutMrDestructoid-UAGBi8h9ou6Oe9Sb",
+    "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
+    "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-20T21:06:40.075483+00:00",
-    "2026-11-20T22:11:32.367930+00:00",
     "2026-11-20T23:12:16.845166+00:00",
     "2026-11-21T00:01:36.260970+00:00",
     "2026-11-21T01:33:21.813784+00:00",
@@ -144,7 +144,9 @@
     "2026-11-30T22:22:12.769051+00:00",
     "2026-12-01T02:12:51.643464+00:00",
     "2026-12-01T13:26:39.513623+00:00",
-    "2026-12-03T17:24:49.345426+00:00"
+    "2026-12-03T17:24:49.345426+00:00",
+    "2026-12-03T22:21:50.116533+00:00",
+    "2026-12-03T22:21:53.830723+00:00"
   ],
   "ai_calls": [
     "2026-12-03T21:14:47.282163+00:00",
@@ -154,47 +156,28 @@
     "2026-12-03T21:36:43.619700+00:00",
     "2026-12-03T21:37:55.376907+00:00",
     "2026-12-03T21:39:37.214410+00:00",
-    "2026-12-03T21:42:00.763739+00:00"
+    "2026-12-03T21:42:00.763739+00:00",
+    "2026-12-03T22:23:21.679930+00:00",
+    "2026-12-03T22:24:05.573734+00:00"
   ],
   "pending": {
-    "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c": {
-      "discord_id": "1578163946735796288",
-      "asset_id": 829177472,
-      "sent": "2026-12-03T21:40:07.319948+00:00",
+    "WimpySpookyCockroachBrokeBack-xRb7gmFCLc1CtfC0": {
+      "discord_id": "1578175091504849050",
+      "asset_id": 829339007,
+      "sent": "2026-12-03T22:24:24.730478+00:00",
       "clip": {
-        "id": "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
-        "broadcaster_name": "caseoh_",
-        "broadcaster_id": "267160288",
-        "title": ".",
-        "view_count": 2820,
-        "url": "https://www.twitch.tv/caseoh_/clip/DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
-        "_hook": "\"OH MY GOD\"",
-        "_title_text": "caseoh_: \"Oh my god\"",
-        "_nude": 0.0,
-        "_said": "Jonas with the five. Is this just a thing he doesn't find hard in his annoying head? That's not fair in the post though. I think so too. A lot of people are in a moment. Gawd Lee. Dean Street, we're just passing Dean Street on the left. So we're heading north again on Bucky Road just passing Dean Street. Dean Street. Oh my god. I touched your on the phone on that right? Gotta be on the phone. Dean Street Street. So there's just handing out licenses to people. That's what I said the other day, bro. There needs to be a higher barrier to entry to get a license. I'm dead serious. It's too easy to get one. I legitimately fell out of bed and got mine.",
-        "_score": 43.7,
-        "_category": "funny",
-        "_ai": null,
-        "_game": "Just Chatting"
-      }
-    },
-    "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo": {
-      "discord_id": "1578164552816922647",
-      "asset_id": 829187277,
-      "sent": "2026-12-03T21:42:33.716096+00:00",
-      "clip": {
-        "id": "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo",
-        "broadcaster_name": "Lacy",
-        "broadcaster_id": "494543675",
-        "title": "a",
-        "view_count": 3035,
-        "url": "https://www.twitch.tv/lacy/clip/KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo",
-        "_hook": "LACY ACTUALLY DID IT",
-        "_title_text": "Lacy actually did it",
+        "id": "WimpySpookyCockroachBrokeBack-xRb7gmFCLc1CtfC0",
+        "broadcaster_name": "HasanAbi",
+        "broadcaster_id": "207813352",
+        "title": "The most annoying chatters are the AI obsessed ones",
+        "view_count": 1299,
+        "url": "https://www.twitch.tv/hasanabi/clip/WimpySpookyCockroachBrokeBack-xRb7gmFCLc1CtfC0",
+        "_hook": "THE MOST ANNOYING CHATTERS ARE THE AI OBSESSED ONES",
+        "_title_text": "The most annoying chatters are the AI obsessed ones",
         "_nude": 0.0,
         "_said": "",
-        "_score": 30.2,
-        "_category": "achievement",
+        "_score": 29.8,
+        "_category": "funny",
         "_ai": null,
         "_game": "Just Chatting"
       }
@@ -203,6 +186,23 @@
   "ai_big_calls": [
     "2026-12-03T21:35:07.706149+00:00",
     "2026-12-03T21:36:43.619758+00:00",
-    "2026-12-03T21:37:55.376959+00:00"
+    "2026-12-03T21:37:55.376959+00:00",
+    "2026-12-03T22:23:21.679990+00:00"
+  ],
+  "taste": [
+    {
+      "v": "yes",
+      "t": "caseoh_: \"Oh my god\"",
+      "s": "caseoh_",
+      "g": "Just Chatting",
+      "why": ""
+    },
+    {
+      "v": "yes",
+      "t": "Lacy actually did it",
+      "s": "Lacy",
+      "g": "Just Chatting",
+      "why": ""
+    }
   ]
 }
