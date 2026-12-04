@@ -84,12 +84,12 @@
     "AntsyPlacidMangetoutMrDestructoid-UAGBi8h9ou6Oe9Sb",
     "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
     "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo",
-    "PluckySuperRutabagaOSfrog-VWC6T1_TQLVYwmgu"
+    "PluckySuperRutabagaOSfrog-VWC6T1_TQLVYwmgu",
+    "PeacefulLongWoodcockDuDudu-MBoomh0r9ykhUeCt",
+    "CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-21T00:01:36.260970+00:00",
-    "2026-11-21T01:33:21.813784+00:00",
     "2026-11-21T03:07:54.131975+00:00",
     "2026-11-21T04:18:10.220606+00:00",
     "2026-11-21T05:20:39.480250+00:00",
@@ -147,7 +147,9 @@
     "2026-12-03T17:24:49.345426+00:00",
     "2026-12-03T22:21:50.116533+00:00",
     "2026-12-03T22:21:53.830723+00:00",
-    "2026-12-04T10:22:46.332158+00:00"
+    "2026-12-04T10:22:46.332158+00:00",
+    "2026-12-04T14:34:16.104382+00:00",
+    "2026-12-04T14:34:19.687524+00:00"
   ],
   "ai_calls": [
     "2026-12-03T21:14:47.282163+00:00",
@@ -181,50 +183,7 @@
     "2026-12-04T10:25:20.786890+00:00",
     "2026-12-04T10:27:19.688503+00:00"
   ],
-  "pending": {
-    "PeacefulLongWoodcockDuDudu-MBoomh0r9ykhUeCt": {
-      "discord_id": "1578332070940381255",
-      "asset_id": 831277574,
-      "sent": "2026-12-04T08:48:11.439563+00:00",
-      "clip": {
-        "id": "PeacefulLongWoodcockDuDudu-MBoomh0r9ykhUeCt",
-        "broadcaster_name": "stableronaldo",
-        "broadcaster_id": "246450563",
-        "title": "gg\ud83e\udd23\ud83e\udd23\ud83e\udd23",
-        "view_count": 1000,
-        "url": "https://www.twitch.tv/stableronaldo/clip/PeacefulLongWoodcockDuDudu-MBoomh0r9ykhUeCt",
-        "_hook": "\"WHAT THE F*** AM I PLAYING TODAY\"",
-        "_title_text": "stableronaldo: \"What the f*** am I playing today\"",
-        "_nude": 0.0,
-        "_said": "This is not TJR, Rody and Rapid, Stable Ronaldo and Lays, Alissa and Frantic, Jason the Ween and Shark, Happy Happy Gal Muzz, Peter Bot and Train Rex, Raw Dog Moon and Sphinx, Arki Ri, Yugi Kanata, Silky Rise, Cuffam Vino, J -Shock Bucky, Braden Curve, Noah plays Axe, Jeremiah Ritual, Somerset, Nina, Primate Page, Victor V. What the fuck am I playing today? What the actual fuck am I playing? is there a world where me and Lays win this? Like generally, like is there a world where me and Lays win this?",
-        "_score": 32.7,
-        "_category": "funny",
-        "_ai": null,
-        "_game": "Just Chatting"
-      }
-    },
-    "CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0": {
-      "discord_id": "1578357152924565534",
-      "asset_id": 831635377,
-      "sent": "2026-12-04T10:27:52.072531+00:00",
-      "clip": {
-        "id": "CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0",
-        "broadcaster_name": "caseoh_",
-        "broadcaster_id": "267160288",
-        "title": "w",
-        "view_count": 1004,
-        "url": "https://www.twitch.tv/caseoh_/clip/CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0",
-        "_hook": "\"THERE'S MY TOP 100\"",
-        "_title_text": "caseoh_: \"There's my top 100\"",
-        "_nude": 0.0,
-        "_said": "oh there's another blink 182. There's Mr. Bojangles seeing back home I'm going to have a look at that. Yeah there it went. There's you went. There's my top 100. There goes my top 100. Crillion time. What's the top artists? I don't even know how the four that you saw in the whole thing. Honestly it was probably the four lock in. Phase one of you wanted a rap's channel open back up. Yeah he could. Crillion. Crillion. Crillion. Crillion.",
-        "_score": 38.6,
-        "_category": "funny",
-        "_ai": null,
-        "_game": "Just Chatting"
-      }
-    }
-  },
+  "pending": {},
   "ai_big_calls": [
     "2026-12-03T21:35:07.706149+00:00",
     "2026-12-03T21:36:43.619758+00:00",
@@ -311,6 +270,20 @@
       "t": "caseoh_: \"What was your name again\"",
       "s": "caseoh_",
       "g": "ROBLOX",
+      "why": ""
+    },
+    {
+      "v": "yes",
+      "t": "stableronaldo: \"What the f*** am I playing today\"",
+      "s": "stableronaldo",
+      "g": "Just Chatting",
+      "why": ""
+    },
+    {
+      "v": "yes",
+      "t": "caseoh_: \"There's my top 100\"",
+      "s": "caseoh_",
+      "g": "Just Chatting",
       "why": ""
     }
   ],
