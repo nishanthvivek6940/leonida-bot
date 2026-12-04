@@ -181,9 +181,57 @@
     "2026-12-04T08:46:01.229589+00:00",
     "2026-12-04T08:47:49.027568+00:00",
     "2026-12-04T10:25:20.786890+00:00",
-    "2026-12-04T10:27:19.688503+00:00"
+    "2026-12-04T10:27:19.688503+00:00",
+    "2026-12-04T21:07:27.626628+00:00",
+    "2026-12-04T21:09:49.312569+00:00",
+    "2026-12-04T21:11:04.863427+00:00",
+    "2026-12-04T21:11:34.228840+00:00",
+    "2026-12-04T21:12:43.843600+00:00"
   ],
-  "pending": {},
+  "pending": {
+    "EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG": {
+      "discord_id": "1578519202472403057",
+      "asset_id": 833984410,
+      "sent": "2026-12-04T21:11:48.038278+00:00",
+      "clip": {
+        "id": "EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG",
+        "broadcaster_name": "caseoh_",
+        "broadcaster_id": "267160288",
+        "title": "AAAAHHHH",
+        "view_count": 1233,
+        "url": "https://www.twitch.tv/caseoh_/clip/EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG",
+        "_hook": "THIS WENT HORRIBLY WRONG",
+        "_title_text": "This went horribly wrong",
+        "_nude": 0.0,
+        "_said": "",
+        "_score": 29.5,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "ROBLOX"
+      }
+    },
+    "SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc": {
+      "discord_id": "1578519550163685386",
+      "asset_id": 833988551,
+      "sent": "2026-12-04T21:13:09.405382+00:00",
+      "clip": {
+        "id": "SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc",
+        "broadcaster_name": "Agent00",
+        "broadcaster_id": "90222258",
+        "title": "end seg",
+        "view_count": 1050,
+        "url": "https://www.twitch.tv/agent00/clip/SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc",
+        "_hook": "WATCH TILL THE END",
+        "_title_text": "Watch till the end",
+        "_nude": 0.0,
+        "_said": "",
+        "_score": 24.0,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "Music"
+      }
+    }
+  },
   "ai_big_calls": [
     "2026-12-03T21:35:07.706149+00:00",
     "2026-12-03T21:36:43.619758+00:00",
@@ -199,7 +247,10 @@
     "2026-12-04T04:37:33.339920+00:00",
     "2026-12-04T08:43:34.735782+00:00",
     "2026-12-04T08:44:56.965870+00:00",
-    "2026-12-04T10:25:20.786960+00:00"
+    "2026-12-04T10:25:20.786960+00:00",
+    "2026-12-04T21:07:27.626690+00:00",
+    "2026-12-04T21:09:49.312625+00:00",
+    "2026-12-04T21:11:04.863483+00:00"
   ],
   "taste": [
     {
