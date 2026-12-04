@@ -83,11 +83,11 @@
     "CleanHelpfulPeanutDancingBanana-Pg-rif1eFuYeFt87",
     "AntsyPlacidMangetoutMrDestructoid-UAGBi8h9ou6Oe9Sb",
     "DarkRudeGoldfishHumbleLife-7rb4ULLUHmozWn2c",
-    "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo"
+    "KitschyDeterminedChinchillaPrimeMe-MImyVPAx1dOFigvo",
+    "PluckySuperRutabagaOSfrog-VWC6T1_TQLVYwmgu"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-20T23:12:16.845166+00:00",
     "2026-11-21T00:01:36.260970+00:00",
     "2026-11-21T01:33:21.813784+00:00",
     "2026-11-21T03:07:54.131975+00:00",
@@ -146,7 +146,8 @@
     "2026-12-01T13:26:39.513623+00:00",
     "2026-12-03T17:24:49.345426+00:00",
     "2026-12-03T22:21:50.116533+00:00",
-    "2026-12-03T22:21:53.830723+00:00"
+    "2026-12-03T22:21:53.830723+00:00",
+    "2026-12-04T10:22:46.332158+00:00"
   ],
   "ai_calls": [
     "2026-12-03T21:14:47.282163+00:00",
@@ -176,30 +177,11 @@
     "2026-12-04T08:43:34.735710+00:00",
     "2026-12-04T08:44:56.965797+00:00",
     "2026-12-04T08:46:01.229589+00:00",
-    "2026-12-04T08:47:49.027568+00:00"
+    "2026-12-04T08:47:49.027568+00:00",
+    "2026-12-04T10:25:20.786890+00:00",
+    "2026-12-04T10:27:19.688503+00:00"
   ],
   "pending": {
-    "PluckySuperRutabagaOSfrog-VWC6T1_TQLVYwmgu": {
-      "discord_id": "1578331602923167825",
-      "asset_id": 831270483,
-      "sent": "2026-12-04T08:46:20.149385+00:00",
-      "clip": {
-        "id": "PluckySuperRutabagaOSfrog-VWC6T1_TQLVYwmgu",
-        "broadcaster_name": "caseoh_",
-        "broadcaster_id": "267160288",
-        "title": "LMFAO",
-        "view_count": 1220,
-        "url": "https://www.twitch.tv/caseoh_/clip/PluckySuperRutabagaOSfrog-VWC6T1_TQLVYwmgu",
-        "_hook": "\"WHAT WAS YOUR NAME AGAIN\"",
-        "_title_text": "caseoh_: \"What was your name again\"",
-        "_nude": 0.0,
-        "_said": "I need your name, explain our friend group. Who insists I'm about to start an esports team inside Niskubar? Who was that? What was your name again? How did the toast win? How am I fibbed with a 92? Who? A broad. I got a 92. Oh, that was it. Man, give me back in there. You got me messed up. They go give me fear for a 92. You don't lost your mind. Come on. Nah, can I skip this one?",
-        "_score": 47.6,
-        "_category": "funny",
-        "_ai": null,
-        "_game": "ROBLOX"
-      }
-    },
     "PeacefulLongWoodcockDuDudu-MBoomh0r9ykhUeCt": {
       "discord_id": "1578332070940381255",
       "asset_id": 831277574,
@@ -220,6 +202,27 @@
         "_ai": null,
         "_game": "Just Chatting"
       }
+    },
+    "CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0": {
+      "discord_id": "1578357152924565534",
+      "asset_id": 831635377,
+      "sent": "2026-12-04T10:27:52.072531+00:00",
+      "clip": {
+        "id": "CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0",
+        "broadcaster_name": "caseoh_",
+        "broadcaster_id": "267160288",
+        "title": "w",
+        "view_count": 1004,
+        "url": "https://www.twitch.tv/caseoh_/clip/CrackyBlindingMageJebaited-dnov0YiHhvmlWeu0",
+        "_hook": "\"THERE'S MY TOP 100\"",
+        "_title_text": "caseoh_: \"There's my top 100\"",
+        "_nude": 0.0,
+        "_said": "oh there's another blink 182. There's Mr. Bojangles seeing back home I'm going to have a look at that. Yeah there it went. There's you went. There's my top 100. There goes my top 100. Crillion time. What's the top artists? I don't even know how the four that you saw in the whole thing. Honestly it was probably the four lock in. Phase one of you wanted a rap's channel open back up. Yeah he could. Crillion. Crillion. Crillion. Crillion.",
+        "_score": 38.6,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "Just Chatting"
+      }
     }
   },
   "ai_big_calls": [
@@ -236,7 +239,8 @@
     "2026-12-04T04:36:08.821289+00:00",
     "2026-12-04T04:37:33.339920+00:00",
     "2026-12-04T08:43:34.735782+00:00",
-    "2026-12-04T08:44:56.965870+00:00"
+    "2026-12-04T08:44:56.965870+00:00",
+    "2026-12-04T10:25:20.786960+00:00"
   ],
   "taste": [
     {
@@ -300,6 +304,13 @@
       "t": "Props from ron",
       "s": "stableronaldo",
       "g": "Fortnite",
+      "why": ""
+    },
+    {
+      "v": "yes",
+      "t": "caseoh_: \"What was your name again\"",
+      "s": "caseoh_",
+      "g": "ROBLOX",
       "why": ""
     }
   ],
