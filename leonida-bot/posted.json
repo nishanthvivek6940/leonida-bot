@@ -152,18 +152,6 @@
     "2026-12-04T14:34:19.687524+00:00"
   ],
   "ai_calls": [
-    "2026-12-03T22:23:21.679930+00:00",
-    "2026-12-03T22:24:05.573734+00:00",
-    "2026-12-04T00:19:53.311787+00:00",
-    "2026-12-04T00:21:48.587065+00:00",
-    "2026-12-04T00:22:59.489585+00:00",
-    "2026-12-04T00:25:45.807344+00:00",
-    "2026-12-04T00:27:52.468225+00:00",
-    "2026-12-04T02:38:38.565396+00:00",
-    "2026-12-04T02:40:05.901877+00:00",
-    "2026-12-04T02:41:09.936069+00:00",
-    "2026-12-04T02:42:27.701990+00:00",
-    "2026-12-04T02:43:44.849084+00:00",
     "2026-12-04T04:36:08.821214+00:00",
     "2026-12-04T04:37:33.339857+00:00",
     "2026-12-04T04:38:46.952608+00:00",
@@ -182,7 +170,11 @@
     "2026-12-04T22:08:21.251820+00:00",
     "2026-12-04T22:09:41.384239+00:00",
     "2026-12-04T22:11:04.425440+00:00",
-    "2026-12-04T22:12:50.165828+00:00"
+    "2026-12-04T22:12:50.165828+00:00",
+    "2026-12-05T03:19:35.609612+00:00",
+    "2026-12-05T03:20:26.832658+00:00",
+    "2026-12-05T03:20:56.024763+00:00",
+    "2026-12-05T03:22:04.791522+00:00"
   ],
   "pending": {
     "EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG": {
@@ -268,16 +260,51 @@
         "_ai": null,
         "_game": "Just Chatting"
       }
+    },
+    "BenevolentUnusualKoalaPartyTime-34jEQ6OtZK5O8aQv": {
+      "discord_id": "1578612152615305398",
+      "asset_id": 835055325,
+      "sent": "2026-12-05T03:21:08.751632+00:00",
+      "clip": {
+        "id": "BenevolentUnusualKoalaPartyTime-34jEQ6OtZK5O8aQv",
+        "broadcaster_name": "HasanAbi",
+        "broadcaster_id": "207813352",
+        "title": "WTFFFF",
+        "view_count": 1074,
+        "url": "https://www.twitch.tv/hasanabi/clip/BenevolentUnusualKoalaPartyTime-34jEQ6OtZK5O8aQv",
+        "_hook": "HASANABI CAN'T BELIEVE WHAT JUST HAPPENED",
+        "_title_text": "HasanAbi can't believe what just happened",
+        "_nude": 0.0,
+        "_said": "",
+        "_score": 40.6,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "Just Chatting"
+      }
+    },
+    "CalmVenomousFalconGOWSkull-ZVbmKYMJFWG6PXXw": {
+      "discord_id": "1578612467163070494",
+      "asset_id": 835058046,
+      "sent": "2026-12-05T03:22:22.817093+00:00",
+      "clip": {
+        "id": "CalmVenomousFalconGOWSkull-ZVbmKYMJFWG6PXXw",
+        "broadcaster_name": "caseoh_",
+        "broadcaster_id": "267160288",
+        "title": "almost quit",
+        "view_count": 1134,
+        "url": "https://www.twitch.tv/caseoh_/clip/CalmVenomousFalconGOWSkull-ZVbmKYMJFWG6PXXw",
+        "_hook": "\"THERE'S NO WAY YOU GAVE ME A TOOL\"",
+        "_title_text": "caseoh_: \"There's no way you gave me a tool\"",
+        "_nude": 0.0,
+        "_said": "I even did the explosion effect! There's no way you gave me a tool! It's getting it up, bump! Oh my god. It's getting it up, bumpin' down! Oh! That was a pretty good one. A 54? That was actually kind of crazy. What? No, no, he got it. Yeah, I'm not gonna lie.",
+        "_score": 36.8,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "ROBLOX"
+      }
     }
   },
   "ai_big_calls": [
-    "2026-12-03T22:23:21.679990+00:00",
-    "2026-12-04T00:19:53.311825+00:00",
-    "2026-12-04T00:21:48.587121+00:00",
-    "2026-12-04T00:22:59.489647+00:00",
-    "2026-12-04T02:38:38.565494+00:00",
-    "2026-12-04T02:40:05.901944+00:00",
-    "2026-12-04T02:41:09.936138+00:00",
     "2026-12-04T04:36:08.821289+00:00",
     "2026-12-04T04:37:33.339920+00:00",
     "2026-12-04T08:43:34.735782+00:00",
@@ -287,7 +314,9 @@
     "2026-12-04T21:09:49.312625+00:00",
     "2026-12-04T21:11:04.863483+00:00",
     "2026-12-04T22:08:21.251888+00:00",
-    "2026-12-04T22:09:41.384317+00:00"
+    "2026-12-04T22:09:41.384317+00:00",
+    "2026-12-05T03:19:35.609694+00:00",
+    "2026-12-05T03:20:26.832728+00:00"
   ],
   "taste": [
     {
