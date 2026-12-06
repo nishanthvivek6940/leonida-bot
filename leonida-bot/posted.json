@@ -152,73 +152,16 @@
     "2026-12-04T14:34:19.687524+00:00"
   ],
   "ai_calls": [
-    "2026-12-04T04:36:08.821214+00:00",
-    "2026-12-04T04:37:33.339857+00:00",
-    "2026-12-04T04:38:46.952608+00:00",
-    "2026-12-04T04:40:59.090669+00:00",
-    "2026-12-04T08:43:34.735710+00:00",
-    "2026-12-04T08:44:56.965797+00:00",
-    "2026-12-04T08:46:01.229589+00:00",
-    "2026-12-04T08:47:49.027568+00:00",
-    "2026-12-04T10:25:20.786890+00:00",
-    "2026-12-04T10:27:19.688503+00:00",
-    "2026-12-04T21:07:27.626628+00:00",
-    "2026-12-04T21:09:49.312569+00:00",
-    "2026-12-04T21:11:04.863427+00:00",
-    "2026-12-04T21:11:34.228840+00:00",
-    "2026-12-04T21:12:43.843600+00:00",
-    "2026-12-04T22:08:21.251820+00:00",
-    "2026-12-04T22:09:41.384239+00:00",
-    "2026-12-04T22:11:04.425440+00:00",
-    "2026-12-04T22:12:50.165828+00:00",
-    "2026-12-05T03:19:35.609612+00:00",
-    "2026-12-05T03:20:26.832658+00:00",
-    "2026-12-05T03:20:56.024763+00:00",
-    "2026-12-05T03:22:04.791522+00:00"
+    "2026-12-06T10:09:31.258716+00:00",
+    "2026-12-06T10:11:18.040374+00:00",
+    "2026-12-06T10:12:41.933244+00:00",
+    "2026-12-06T10:14:30.915526+00:00",
+    "2026-12-06T10:16:08.136701+00:00",
+    "2026-12-06T10:16:51.568286+00:00",
+    "2026-12-06T10:17:29.542901+00:00",
+    "2026-12-06T10:18:44.167379+00:00"
   ],
   "pending": {
-    "EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG": {
-      "discord_id": "1578519202472403057",
-      "asset_id": 833984410,
-      "sent": "2026-12-04T21:11:48.038278+00:00",
-      "clip": {
-        "id": "EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG",
-        "broadcaster_name": "caseoh_",
-        "broadcaster_id": "267160288",
-        "title": "AAAAHHHH",
-        "view_count": 1233,
-        "url": "https://www.twitch.tv/caseoh_/clip/EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG",
-        "_hook": "THIS WENT HORRIBLY WRONG",
-        "_title_text": "This went horribly wrong",
-        "_nude": 0.0,
-        "_said": "",
-        "_score": 29.5,
-        "_category": "funny",
-        "_ai": null,
-        "_game": "ROBLOX"
-      }
-    },
-    "SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc": {
-      "discord_id": "1578519550163685386",
-      "asset_id": 833988551,
-      "sent": "2026-12-04T21:13:09.405382+00:00",
-      "clip": {
-        "id": "SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc",
-        "broadcaster_name": "Agent00",
-        "broadcaster_id": "90222258",
-        "title": "end seg",
-        "view_count": 1050,
-        "url": "https://www.twitch.tv/agent00/clip/SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc",
-        "_hook": "WATCH TILL THE END",
-        "_title_text": "Watch till the end",
-        "_nude": 0.0,
-        "_said": "",
-        "_score": 24.0,
-        "_category": "funny",
-        "_ai": null,
-        "_game": "Music"
-      }
-    },
     "SteamyUninterestedFiddleheadsThisIsSparta-Mvp4gO29E6JZfr-q": {
       "discord_id": "1578534230017843321",
       "asset_id": 834178980,
@@ -302,21 +245,57 @@
         "_ai": null,
         "_game": "ROBLOX"
       }
+    },
+    "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
+      "discord_id": "1579079398252875786",
+      "asset_id": 840437557,
+      "sent": "2026-12-06T10:17:48.464829+00:00",
+      "clip": {
+        "id": "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL",
+        "broadcaster_name": "HasanAbi",
+        "broadcaster_id": "207813352",
+        "title": "Hasan let's out his inner-slime",
+        "view_count": 1265,
+        "url": "https://www.twitch.tv/hasanabi/clip/SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL",
+        "_hook": "HASAN LET'S OUT HIS INNER-SLIME",
+        "_title_text": "Hasan let's out his inner-slime",
+        "_nude": 0.0,
+        "_said": "What do you mean? Thank you for the views, I guess. It's like poops coming. I can smell the poop. I'm right behind your butt. And all I can smell is poop. Anyways, little update about the new CEO of Twitch. When the fighter jet goes down near the Strait of Hormuz, ABC's Lama Hassan has more now from London. Good morning, Lama. Yeah, good morning to you, Rian. And so many questions this morning about what exactly happened to that F -16 fighter jet? Sources telling ABC News that pilot was flying on a mission over the Strait of Hormuz that critical waterway for glue.",
+        "_score": 42.5,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "Just Chatting"
+      }
+    },
+    "StormyVenomousPuppyImGlitch-8VnA48CiGTwRPvIL": {
+      "discord_id": "1579079714369306634",
+      "asset_id": 840441163,
+      "sent": "2026-12-06T10:19:02.935904+00:00",
+      "clip": {
+        "id": "StormyVenomousPuppyImGlitch-8VnA48CiGTwRPvIL",
+        "broadcaster_name": "xQc",
+        "broadcaster_id": "71092938",
+        "title": "Wholesome dad momento",
+        "view_count": 1507,
+        "url": "https://www.twitch.tv/xqc/clip/StormyVenomousPuppyImGlitch-8VnA48CiGTwRPvIL",
+        "_hook": "WHOLESOME DAD MOMENTO",
+        "_title_text": "Wholesome dad momento",
+        "_nude": 0.0,
+        "_said": "We hide this at your birthday. Maybe that's why I still have it. I really need my birthday here. And I'm lost. Your girlfriend's downstairs. Go to your room. Hey, Chad. Have a nice day. This is a credit taken. Ransom clears this and these are all great songs. Blind lights is way up there. Number one. But Ransom.",
+        "_score": 40.2,
+        "_category": "funny",
+        "_ai": null,
+        "_game": "Just Chatting"
+      }
     }
   },
   "ai_big_calls": [
-    "2026-12-04T04:36:08.821289+00:00",
-    "2026-12-04T04:37:33.339920+00:00",
-    "2026-12-04T08:43:34.735782+00:00",
-    "2026-12-04T08:44:56.965870+00:00",
-    "2026-12-04T10:25:20.786960+00:00",
-    "2026-12-04T21:07:27.626690+00:00",
-    "2026-12-04T21:09:49.312625+00:00",
-    "2026-12-04T21:11:04.863483+00:00",
-    "2026-12-04T22:08:21.251888+00:00",
-    "2026-12-04T22:09:41.384317+00:00",
-    "2026-12-05T03:19:35.609694+00:00",
-    "2026-12-05T03:20:26.832728+00:00"
+    "2026-12-06T10:09:31.258770+00:00",
+    "2026-12-06T10:11:18.040431+00:00",
+    "2026-12-06T10:12:41.933303+00:00",
+    "2026-12-06T10:14:30.915568+00:00",
+    "2026-12-06T10:16:08.136745+00:00",
+    "2026-12-06T10:16:51.568369+00:00"
   ],
   "taste": [
     {
@@ -411,6 +390,9 @@
     "HardRelatedMarrowVoHiYo-038Bt8snhcmL7_JY",
     "BumblingGorgeousKangarooCharlietheUnicorn-8qmAsVcOyoSEQ8Y0",
     "FreezingObliviousTapirKeyboardCat-PjXLN3G8sXAD0etD",
-    "TrustworthyBombasticLlamaRlyTho-88pX9buTLoefxZMn"
+    "TrustworthyBombasticLlamaRlyTho-88pX9buTLoefxZMn",
+    "EnthusiasticSassyPoultryDansGame-UEXfo8yhWr1X1JoG",
+    "SmellyCaringBunnyWholeWheat-DiRqyEEY4Y6Nu7Sc",
+    "PreciousHealthyTermiteJebaited--8OaWlLvcQ4kw3Tf"
   ]
 }
