@@ -2312,8 +2312,8 @@ def main():
         bid = c.get("broadcaster_id")
         if used.get(bid, 0) >= per_streamer:
             continue
-        if c["_category"] == "boring" and not cfg.get("allow_boring", False) and (picked or review):
-            continue                                # review mode: never bother you with boring clips
+        if c["_category"] == "boring" and not cfg.get("allow_boring", False) and (picked or review or c.get("_ai")):
+            continue                                # never post a clip the AI judged not funny (or bother you with it)
         picked.append(c)
         used[bid] = used.get(bid, 0) + 1
         if len(picked) >= max_uploads:
@@ -2321,7 +2321,7 @@ def main():
     for c in scored:                               # delete downloads we didn't pick
         if c not in picked:
             (DOWNLOADS / f"{c['id']}.mp4").unlink(missing_ok=True)
-            if review and c["_category"] == "boring":
+            if (review or c.get("_ai")) and c["_category"] == "boring":
                 history.setdefault("skipped_clip_ids", []).append(c["id"])   # don't re-check it every hour
     save_history(history)
     if not picked:
