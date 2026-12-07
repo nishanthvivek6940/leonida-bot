@@ -63,6 +63,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}      # lets the bot use GitHub's free AI + park shorts
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
           DISCORD_CHANNEL_ID: ${{ secrets.DISCORD_CHANNEL_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # Gemini watches clips with sound
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python -u clipper.py --dry-run
