@@ -14,6 +14,7 @@ import os
 import random
 import re
 import subprocess
+import time
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -1605,6 +1606,87 @@ def ai_json(system, info, images, cfg, temperature=0.7, smart=False):
     return json.loads(m.group(0))
 
 
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta"
+_GEMINI_MODEL = []
+
+
+def gemini_model(key, cfg):
+    """Find a Gemini 'flash' model this key can use (names change over time, so ask Google)."""
+    if cfg.get("gemini_model"):
+        return cfg["gemini_model"]
+    if _GEMINI_MODEL:
+        return _GEMINI_MODEL[0]
+    r = requests.get(f"{GEMINI_URL}/models", params={"key": key, "pageSize": 200}, timeout=30)
+    names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+             if "generateContent" in m.get("supportedGenerationMethods", [])]
+    flash = [n for n in names if "flash" in n and not any(x in n for x in ("lite", "image", "tts", "live",
+                                                                             "audio", "thinking", "exp"))]
+    if not flash:
+        flash = [n for n in names if "flash" in n]
+    if not flash:
+        raise RuntimeError("no Gemini flash model found for this key")
+    def ver(n):
+        m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
+        return (float(m.group(1)) if m else 0, "preview" not in n, "latest" in n)
+    best = max(flash, key=ver)
+    _GEMINI_MODEL.append(best)
+    log(f"  Gemini model: {best}")
+    return best
+
+
+def gemini_judge(raw, info, cfg):
+    """Gemini actually WATCHES the clip with sound. Returns the judge's JSON dict, or raises."""
+    import base64, tempfile
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or not cfg.get("gemini_judge", True):
+        raise RuntimeError("no GEMINI_API_KEY")
+    if not ai_budget_ok(cfg, "gemini_calls", cfg.get("gemini_daily_limit", 200)):
+        raise RuntimeError("Gemini daily limit reached")
+    if time.time() < _HISTORY.get("gemini_pause_until", 0):
+        raise RuntimeError("Gemini rate-limited, cooling down")
+    small = Path(tempfile.mkdtemp()) / "judge.mp4"
+    subprocess.run([ffmpeg_path(), "-v", "error", "-y", "-i", str(raw), "-vf", "scale=-2:360,fps=15",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "32", "-c:a", "aac", "-b:a", "64k",
+                    "-ac", "1", str(small)], timeout=180)
+    data = small.read_bytes()
+    if len(data) > 15 * 1024 * 1024:
+        raise RuntimeError(f"clip too big for Gemini ({len(data) // 1048576}MB)")
+    model = gemini_model(key, cfg)
+    _HISTORY.setdefault("gemini_calls", []).append(datetime.now(timezone.utc).isoformat())
+    body = {
+        "system_instruction": {"parts": [{"text": AI_JUDGE_VIDEO}]},
+        "contents": [{"role": "user", "parts": [
+            {"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(data).decode()}},
+            {"text": info}]}],
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
+    r = requests.post(f"{GEMINI_URL}/models/{model}:generateContent", params={"key": key},
+                      json=body, timeout=180)
+    if r.status_code == 429:
+        _HISTORY["gemini_pause_until"] = time.time() + 3600
+        raise RuntimeError("Gemini free limit hit (429) - pausing it for an hour")
+    try:
+        txt = "".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"])
+    except Exception:
+        raise RuntimeError(f"Gemini HTTP {r.status_code} {r.text[:150]!r}")
+    m = re.search(r"\{.*\}", txt, re.S)
+    if not m:
+        raise RuntimeError(f"no JSON from Gemini: {txt[:120]!r}")
+    return json.loads(m.group(0))
+
+
+AI_JUDGE_VIDEO = """You judge Twitch stream clips for a meme clip page (YouTube Shorts / Instagram Reels).
+You get the whole clip as a VIDEO WITH SOUND, plus some notes. Watch AND listen: tone of voice,
+yelling, timing, laughter, what happens on screen. Video time = clip seconds.
+Score honestly, most clips are NOT funny:
+- funny (0-10): would a random person scrolling actually laugh? Funny = something absurd/unexpected,
+  a fail, karma, a perfect one-liner, a huge genuine reaction, great comedic timing. NOT funny = normal
+  gameplay, cutscenes, talking to chat, menus, loading, the streamer just watching, inside jokes.
+- standalone (0-10): does it make sense with zero context about the stream?
+- start / end (seconds): where the funny part BEGINS (the setup a viewer needs, as late as possible)
+  and where it is FULLY over (punchline + the reaction finished, never cut a laugh or a sentence).
+Reply with JSON only: {"funny": n, "standalone": n, "start": s, "end": s, "why": "max 12 words"}"""
+
+
 AI_JUDGE = """You judge Twitch stream clips for a meme clip page (YouTube Shorts / Instagram Reels).
 You get 4 frames (in order, around the big moment) and what is said in the clip.
 Score honestly, most clips are NOT funny:
@@ -1619,7 +1701,7 @@ Reply with JSON only: {"funny": n, "standalone": n, "start": s, "end": s, "why":
 
 def ai_judge(raw, clip, cfg):
     """The AI watches the moment and rates how funny it really is. Returns (funny, standalone, why) or None."""
-    if not cfg.get("ai_judge", True) or not os.environ.get("GITHUB_TOKEN"):
+    if not cfg.get("ai_judge", True) or not (os.environ.get("GITHUB_TOKEN") or os.environ.get("GEMINI_API_KEY")):
         return None
     dur = clip.get("_dur") or 30.0
     n = min(12, max(6, int(dur / 3)))
@@ -1651,7 +1733,15 @@ def ai_judge(raw, clip, cfg):
             info += ("\n\nThe page owner's taste (learn from it, judge like HIM):\n"
                      + ("He POSTED these (funny to him):\n" + "\n".join(map(fmt, yes)) + "\n" if yes else "")
                      + ("He SKIPPED these (not funny to him):\n" + "\n".join(map(fmt, no)) if no else ""))
-        d = ai_json(AI_JUDGE, info, images, cfg, temperature=0.2, smart=True)
+        d = None
+        if os.environ.get("GEMINI_API_KEY") and cfg.get("gemini_judge", True):
+            try:
+                d = gemini_judge(raw, info, cfg)
+                log("  (judged by Gemini - watched the video with sound)")
+            except Exception as e:
+                log(f"  (Gemini failed, using GPT instead: {str(e)[:160]})")
+        if d is None:
+            d = ai_json(AI_JUDGE, info, images, cfg, temperature=0.2, smart=True)
         funny = max(0.0, min(10.0, float(d.get("funny", 0))))
         alone = max(0.0, min(10.0, float(d.get("standalone", 0))))
         try:
