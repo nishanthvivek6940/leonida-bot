@@ -439,13 +439,11 @@
     "SoftHedonisticVelociraptorFloof-0zi9y1OeeKVdAyRl",
     "TsundereBoringSharkLitFam-zAuT17cAO8tbnjGh",
     "ObliviousAthleticDragonKappaWealth-pbWQitKAtN4nncuE",
-    "NastyGentleCakeDxAbomb-Y4gDKvqpj9v0-wOW"
+    "NastyGentleCakeDxAbomb-Y4gDKvqpj9v0-wOW",
+    "BlitheLazyAirGuitarCoolCat-UrgfBD8QC9KCelvL",
+    "LightCallousDugongOptimizePrime-izGe6q3wv4hOgwsN"
   ],
   "gemini_calls": [
-    "2026-12-08T21:09:01.824714+00:00",
-    "2026-12-08T21:12:19.265845+00:00",
-    "2026-12-08T21:15:19.843019+00:00",
-    "2026-12-08T21:17:17.621636+00:00",
     "2026-12-08T22:14:21.738248+00:00",
     "2026-12-08T23:18:14.691091+00:00",
     "2026-12-09T02:32:31.562205+00:00",
@@ -459,7 +457,9 @@
     "2026-12-09T11:58:18.067581+00:00",
     "2026-12-09T14:01:22.600918+00:00",
     "2026-12-09T14:03:30.861010+00:00",
-    "2026-12-09T15:58:43.219401+00:00"
+    "2026-12-09T15:58:43.219401+00:00",
+    "2026-12-09T21:26:02.349897+00:00",
+    "2026-12-09T21:29:28.344201+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596
 }
