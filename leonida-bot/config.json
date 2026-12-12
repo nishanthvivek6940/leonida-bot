@@ -1,8 +1,29 @@
 {
   "twitch_client_id": "set in GitHub Secrets",
   "twitch_client_secret": "set in GitHub Secrets",
-
-  "streamers": ["kaicenat", "ishowspeed", "caseoh_", "zackrawrr", "hasanabi", "plaqueboymax", "duke", "jynxzi", "xqc", "rayasianboy", "thetylilshow", "stableronaldo", "yourragegaming", "lacy", "agent00", "jasontheween", "emiru", "mizkif", "lirik", "timthetatman", "summit1g"],
+  "streamers": [
+    "kaicenat",
+    "ishowspeed",
+    "caseoh_",
+    "zackrawrr",
+    "hasanabi",
+    "plaqueboymax",
+    "duke",
+    "jynxzi",
+    "xqc",
+    "rayasianboy",
+    "thetylilshow",
+    "stableronaldo",
+    "yourragegaming",
+    "lacy",
+    "agent00",
+    "jasontheween",
+    "emiru",
+    "mizkif",
+    "lirik",
+    "timthetatman",
+    "summit1g"
+  ],
   "max_per_streamer": 1,
   "review": false,
   "min_short_seconds": 12,
@@ -14,5 +35,23 @@
   "max_uploads_per_run": 1,
   "max_clip_seconds": 60,
   "privacy": "public",
-  "hashtags": ["#twitch", "#streamer", "#shorts", "#funny", "#twitchclips"]
+  "hashtags": [
+    "#caseoh",
+    "#shorts",
+    "#caseohclips",
+    "#twitchclips",
+    "#funnymoments"
+  ],
+  "mode": "compilation",
+  "layout": "split",
+  "focus_streamers": [
+    "caseoh_"
+  ],
+  "compilation_size": 5,
+  "compilation_min_parts": 3,
+  "compilation_part_seconds": 15,
+  "compilation_lookback_hours": 168,
+  "compilation_min_views": 500,
+  "max_uploads_per_day": 3,
+  "min_hours_between_posts": 6
 }

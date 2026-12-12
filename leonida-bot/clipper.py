@@ -2224,6 +2224,12 @@ def youtube_blocked(history, cfg):
     cap = cfg.get("max_uploads_per_day", 10)
     if len(recent) >= cap:
         return f"already posted {len(recent)} shorts in the last 24h (limit {cap})"
+    gap = cfg.get("min_hours_between_posts", 0)
+    if gap and recent:
+        last = max(datetime.fromisoformat(t) for t in recent)
+        wait = last + timedelta(hours=gap)
+        if wait > now:
+            return f"last short went up less than {gap}h ago - next one after {wait.isoformat()[:16]} UTC"
     return None
 
 
@@ -2243,6 +2249,7 @@ def post_everywhere(yt, short, clip, cfg, history):
     clip["_yt"] = f"https://youtube.com/shorts/{vid}"
     history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
     history["posted_clip_ids"].append(clip["id"])        # mark it NOW, so nothing can ever post it twice
+    remember_moments(history, [clip])
     save_history(history)
     ok_ig, why = instagram_safe(clip, cfg)
     if instagram_enabled(cfg) and not ok_ig:
@@ -2312,6 +2319,268 @@ def handle_reviews(history, cfg):
                 save_history(history)
 
 
+# ---------------- Ranked compilations ("Top 5 CaseOh moments this week") ----------------
+
+def moment_key(clip):
+    """Same stream + roughly the same second = the same moment, even if two people clipped it."""
+    vid, off = clip.get("video_id"), clip.get("vod_offset")
+    if vid and off is not None:
+        return f"{vid}:{int(off) // 30}"          # 30-second buckets
+    return None
+
+
+def already_used_moment(clip, used):
+    key = moment_key(clip)
+    if not key:
+        return False
+    vid, bucket = key.split(":")
+    b = int(bucket)
+    return any(f"{vid}:{x}" in used for x in (b - 1, b, b + 1))
+
+
+def dedupe_moments(clips, history):
+    """Drop clips of a moment we already posted, and extra clips of the same moment in this batch."""
+    used = set(history.get("posted_moments", []))
+    out = []
+    for c in clips:
+        if already_used_moment(c, used):
+            continue
+        key = moment_key(c)
+        if key:
+            used.add(key)
+        out.append(c)
+    return out
+
+
+def remember_moments(history, clips):
+    keys = [k for k in (moment_key(c) for c in clips) if k]
+    history["posted_moments"] = (history.get("posted_moments", []) + keys)[-2000:]
+
+
+def nice_name(login, cfg):
+    names = {**NICE_NAMES, **{k.lower(): v for k, v in cfg.get("streamer_names", {}).items()}}
+    return names.get(login.lower(), login.rstrip("_"))
+
+
+def fetch_streamer_clips(cfg, token, login):
+    """This streamer's most viewed clips from the last week (Twitch returns them most-viewed first)."""
+    users = twitch_get(cfg, token, "users", {"login": login.lower()})
+    if not users:
+        log(f"  {login}: not found on Twitch")
+        return []
+    hours = cfg.get("compilation_lookback_hours", 168)
+    started = (datetime.now(timezone.utc) - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    clips = twitch_get(cfg, token, "clips", {"broadcaster_id": users[0]["id"], "started_at": started, "first": 100})
+    max_len = cfg.get("max_clip_seconds", 60)
+    lang = cfg.get("language", "en")
+    clips = [c for c in clips
+             if c.get("view_count", 0) >= cfg.get("compilation_min_views", 500)
+             and 5 <= c.get("duration", 0) <= max_len
+             and (not lang or c.get("language", "").startswith(lang))]
+    clips.sort(key=lambda c: c.get("view_count", 0), reverse=True)
+    return clips
+
+
+def has_audio(path):
+    r = subprocess.run([ffmpeg_path(), "-hide_banner", "-i", str(path)], capture_output=True, text=True)
+    return "Audio:" in r.stderr
+
+
+def banner_ass(text, out_path):
+    """Title bar across the very top for the whole compilation."""
+    text = text.replace("\\", "").replace("{", "(").replace("}", ")")
+    out_path.write_text(
+        "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 0\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour,"
+        " Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, BorderStyle\n"
+        "Style: Banner,Anton,78,&H0000DFFF,&H80000000,&H80000000,-1,14,0,8,40,40,40,3\n\n"
+        "[Events]\nFormat: Layer, Start, End, Style, Text\n"
+        f"Dialogue: 0,0:00:00.00,9:59:59.00,Banner,{text}\n"
+    )
+    return out_path
+
+
+def join_parts(parts, banner, out, part_seconds):
+    """Stack the ranked parts one after another, each cut to part_seconds, with the banner on top."""
+    cmd = [ffmpeg_path(), "-y", "-loglevel", "error"]
+    for p in parts:
+        cmd += ["-i", str(p)]
+    fc, labels = [], []
+    for i, p in enumerate(parts):
+        fc.append(f"[{i}:v]trim=0:{part_seconds},setpts=PTS-STARTPTS,scale=1080:1920,setsar=1,fps=30[v{i}]")
+        if has_audio(p):
+            fc.append(f"[{i}:a]atrim=0:{part_seconds},asetpts=PTS-STARTPTS,"
+                      f"aresample=44100,aformat=channel_layouts=stereo[a{i}]")
+        else:                                    # silent part: give it silence so the join still works
+            fc.append(f"anullsrc=r=44100:cl=stereo,atrim=0:{part_seconds}[a{i}]")
+        labels.append(f"[v{i}][a{i}]")
+    fc.append("".join(labels) + f"concat=n={len(parts)}:v=1:a=1[vc][a]")
+    fc.append(f"[vc]ass='{banner}':fontsdir='{FONTS}'[v]")
+    cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+            "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
+            "-movflags", "+faststart", str(out)]
+    subprocess.run(cmd, check=True, timeout=1200)
+    return out
+
+
+def build_compilation(picked, name, cfg, history):
+    """picked = clips, most viewed first. Returns (video path, parts used best-last)."""
+    n_want = len(picked)
+    ranked = list(reversed(picked))             # count down: #5 first, #1 (most viewed) last
+    part_cfg = {**cfg, "replay": False, "teaser": False, "effects": False}
+    parts, used = [], []
+    for pos, clip in enumerate(ranked):
+        rank = n_want - pos
+        try:
+            log(f"part #{rank}: {clip['title'][:50]} ({clip['view_count']} views)")
+            raw = download_clip(clip, part_cfg)
+            mode = cfg.get("nudity", "blur")
+            nude = nudity_fraction(raw, cfg) if mode in ("blur", "skip") else 0.0
+            clip["_nude"] = nude
+            if mode == "skip" and nude > 0.05:
+                log(f"  skip (nudity in {nude:.0%} of clip)")
+                history.setdefault("skipped_clip_ids", []).append(clip["id"])
+                continue
+            tight = tighten_clip(raw, clip, part_cfg)
+            clean = tight
+            if mode == "blur":
+                try:
+                    clean = censor_clip(tight, clip, part_cfg)
+                except ImportError:
+                    pass
+            clip["_rank_label"] = rank
+            parts.append((clip, clean))
+        except Exception as e:
+            log(f"  skip part {clip['id']}: {e}")
+    if len(parts) < cfg.get("compilation_min_parts", 3):
+        return None, []
+    # renumber in case a part was skipped, then render each part with its rank as the big on-screen text
+    total = len(parts)
+    rendered = []
+    for i, (clip, clean) in enumerate(parts):
+        rank = total - i
+        clip["_hook"] = f"#{rank}"
+        clip["_title_text"] = clip.get("title", "")
+        rendered.append(make_vertical(clean, clip, part_cfg))
+    title = f"TOP {total} {name.upper()} MOMENTS THIS WEEK"
+    banner = banner_ass(title, SHORTS / "banner.ass")
+    out = SHORTS / f"top{total}_{re.sub(r'[^a-z0-9]', '', name.lower())}_{datetime.now(timezone.utc):%Y%m%d%H%M}.mp4"
+    try:
+        join_parts(rendered, banner, out, cfg.get("compilation_part_seconds", 15))
+    finally:
+        banner.unlink(missing_ok=True)
+        for p in rendered:
+            Path(p).unlink(missing_ok=True)
+    return out, [c for c, _ in parts]
+
+
+def compilation_text(name, login, clips, cfg):
+    n = len(clips)
+    tag = "#" + re.sub(r"[^a-z0-9]", "", login.lower())
+    emoji = random.choice(["😭", "💀", "😂", "🤣"])
+    title = f"Top {n} {name} Moments This Week {emoji} {tag} #shorts"
+    if len(title) > 100:
+        title = f"Top {n} {name} Moments This Week {tag} #shorts"[:100]
+    # clips come in countdown order (#n first, #1 last), the same order they play in the video
+    lines = [f"#{n - i} {(c.get('title') or '').strip()[:80]}" for i, c in enumerate(clips)]
+    hashtags = [tag, "#shorts", f"{tag}clips", "#twitchclips", "#funnymoments"]
+    return {
+        "title": title,
+        "tags": [name.lower(), f"{name.lower()} funny moments", f"{name.lower()} clips",
+                 f"best of {name.lower()}", "twitch clips", "streamer funny moments"],
+        "description": (
+            f"The {n} funniest {name} moments from this week's streams, ranked.\n"
+            f"Which one was the best? 👇\n\n" + "\n".join(lines) + "\n\n"
+            f"🎥 Streamer: {name} | https://twitch.tv/{login.lower()}\n"
+            f"New ranked {name} clips every day.\n\n{' '.join(hashtags)}\n\n{random.choice(CREDIT_LINES)}"
+        ),
+        "reel": (
+            f"Top {n} {name} moments this week {emoji}\nWhich one was the best? 👇\n"
+            f"Follow {cfg.get('channel_handle', '@clipnidia')} for daily {name} clips\n\n"
+            f"🎥 twitch.tv/{login.lower()}\nAll credit to the streamer. DM for removal.\n\n"
+            f"{tag} {tag}clips #streamer #reels"
+        ),
+    }
+
+
+def upload_compilation(yt, video_path, text, cfg):
+    from googleapiclient.http import MediaFileUpload
+    body = {
+        "snippet": {"title": text["title"], "description": text["description"],
+                    "tags": text["tags"], "categoryId": "20"},
+        "status": {"privacyStatus": cfg.get("privacy", "public"), "selfDeclaredMadeForKids": False},
+    }
+    media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    return resp["id"]
+
+
+def run_compilation(cfg, history, dry_run):
+    """One ranked compilation per run, for the next focus streamer who has enough fresh moments."""
+    token = twitch_token(cfg)
+    done = set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
+    want = cfg.get("compilation_size", 5)
+    need = cfg.get("compilation_min_parts", 3)
+    focus = cfg.get("focus_streamers") or cfg.get("streamers", [])[:1]
+    start = history.get("focus_turn", 0) % max(1, len(focus))
+    for k in range(len(focus)):
+        login = focus[(start + k) % len(focus)]
+        name = nice_name(login, cfg)
+        clips = [c for c in fetch_streamer_clips(cfg, token, login) if c["id"] not in done]
+        clips = dedupe_moments(clips, history)
+        log(f"{name}: {len(clips)} fresh moments this week")
+        if len(clips) < need:
+            continue
+        picked = clips[: want + 2]               # a couple spare in case a download fails
+        video, used = build_compilation(picked[:want], name, cfg, history)
+        if not video and len(picked) > want:
+            video, used = build_compilation(picked[2:want + 2], name, cfg, history)
+        if not video:
+            log(f"{name}: couldn't build enough parts this run")
+            continue
+        history["focus_turn"] = (start + k + 1) % max(1, len(focus))
+        text = compilation_text(name, login, used, cfg)
+        if dry_run:
+            log(f"dry run - compilation built at {video}")
+            log(f"  title: {text['title']}")
+            return
+        yt = youtube_service()
+        try:
+            vid = upload_compilation(yt, video, text, cfg)
+        except Exception as e:
+            if "uploadLimitExceeded" in str(e) or "exceeded the number of videos" in str(e):
+                pause = cfg.get("limit_pause_hours", 12)
+                history["yt_cooldown_until"] = (datetime.now(timezone.utc) + timedelta(hours=pause)).isoformat()
+                save_history(history)
+                log(f"YouTube says the channel hit its daily upload limit - pausing uploads for {pause}h")
+                return
+            raise
+        log(f"uploaded: https://youtube.com/shorts/{vid}")
+        history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
+        history["posted_clip_ids"] += [c["id"] for c in used]
+        remember_moments(history, used)
+        save_history(history)
+        if instagram_enabled(cfg):
+            unsafe = next((why for ok, why in (instagram_safe(c, cfg) for c in used) if not ok), None)
+            if unsafe:
+                log(f"instagram: skipped ({unsafe})")
+            else:
+                try:
+                    log(f"instagram reel posted: {post_reel(video, text['reel'])}")
+                except Exception as e:
+                    detail = getattr(getattr(e, "response", None), "text", "")[:300]
+                    log(f"instagram failed: {e} {detail}")
+        for c in used:
+            (DOWNLOADS / f"{c['id']}.mp4").unlink(missing_ok=True)
+            (DOWNLOADS / f"{c['id']}_cut.mp4").unlink(missing_ok=True)
+        return
+    log("no focus streamer has enough fresh moments right now")
+
+
 # ---------------- Main ----------------
 
 def main():
@@ -2341,6 +2610,11 @@ def main():
             log(f"{why} - skipping this run (saves GitHub minutes)")
             return
 
+    if cfg.get("mode") == "compilation" and not review:
+        run_compilation(cfg, history, args.dry_run)
+        log("=== run finished ===")
+        return
+
     token = twitch_token(cfg)
     clips = fetch_clips(cfg, token)
     done = (set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
@@ -2351,7 +2625,7 @@ def main():
         clips = fetch_clips({**cfg, "lookback_hours": fallback}, token)
     log(f"found {len(clips)} candidate clips")
 
-    new_clips = [c for c in clips if c["id"] not in done]
+    new_clips = dedupe_moments([c for c in clips if c["id"] not in done], history)
     if len(new_clips) < len(clips):
         log(f"  skipping {len(clips) - len(new_clips)} already posted / skipped / waiting")
     max_uploads = cfg.get("review_per_run", 2) if review else cfg.get("max_uploads_per_run", 2)
