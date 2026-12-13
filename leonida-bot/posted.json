@@ -128,11 +128,15 @@
     "SquareClearDiamondNotLikeThis-el3NGEzJQiuZxNYW",
     "TameTalentedSpiderOSsloth-VCTUC_llWS8pZZLT",
     "SuaveBlazingPandaShazBotstix-fdv-kj_RW9nJLux7",
-    "YummyYawningHamFeelsBadMan-U7GWXINQbJyNvqvy"
+    "YummyYawningHamFeelsBadMan-U7GWXINQbJyNvqvy",
+    "NaiveImportantDumplingsRiPepperonis-UwOogaeK2JmSN0NZ",
+    "MiniatureInventivePuddingM4xHeh-oHMAEMvXIL_gbryU",
+    "RichMistyChickenDerp-MFNA_ZIDPczZRQ6r",
+    "PiliableWrongLarkFutureMan-F-Z2AoulAdkplwnj",
+    "RelentlessCalmRaccoonSuperVinlin-TuRbnifPDMP26a2d"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-26T00:06:45.268006+00:00",
     "2026-11-26T01:40:30.932348+00:00",
     "2026-11-26T03:17:46.394725+00:00",
     "2026-11-26T19:23:59.387827+00:00",
@@ -191,7 +195,8 @@
     "2026-12-12T05:49:41.700125+00:00",
     "2026-12-12T08:08:38.452243+00:00",
     "2026-12-12T09:49:36.971075+00:00",
-    "2026-12-12T13:46:31.413442+00:00"
+    "2026-12-12T13:46:31.413442+00:00",
+    "2026-12-13T21:56:31.391249+00:00"
   ],
   "ai_calls": [
     "2026-12-11T15:00:33.622222+00:00",
@@ -536,5 +541,13 @@
     "LightCallousDugongOptimizePrime-izGe6q3wv4hOgwsN"
   ],
   "gemini_calls": [],
-  "gemini_pause_until": 1796714501.7047596
+  "gemini_pause_until": 1796714501.7047596,
+  "focus_turn": 0,
+  "posted_moments": [
+    "2951684585:151",
+    "2955323009:364",
+    "2953496345:451",
+    "2955323009:470",
+    "2955323009:171"
+  ]
 }
