@@ -158,11 +158,11 @@
     "HelplessAbrasiveBillDerp-1Ir3UzCr2U-VWaOJ",
     "TangentialHeartlessCheeseJKanStyle-JBE7728Wcgwg0QSx",
     "CoyHumbleBeaverSMOrc-qr6Qo7X4tVZj-q7E",
-    "FrailIncredulousJayRiPepperonis-QUSxK385Gw1Edgfd"
+    "FrailIncredulousJayRiPepperonis-QUSxK385Gw1Edgfd",
+    "PluckyResourcefulTapirAliens-60QEU_YTsNBuwCwp"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-28T10:10:30.867776+00:00",
     "2026-11-28T23:03:42.652744+00:00",
     "2026-11-29T23:05:24.269152+00:00",
     "2026-11-30T22:22:12.769051+00:00",
@@ -221,7 +221,8 @@
     "2026-12-15T07:58:32.344616+00:00",
     "2026-12-16T04:02:30.507530+00:00",
     "2026-12-16T15:44:07.264015+00:00",
-    "2026-12-16T23:23:58.964227+00:00"
+    "2026-12-16T23:23:58.964227+00:00",
+    "2026-12-17T17:49:56.246285+00:00"
   ],
   "ai_calls": [
     "2026-12-17T11:01:47.533478+00:00",
@@ -230,7 +231,8 @@
     "2026-12-17T11:06:49.102713+00:00",
     "2026-12-17T11:08:20.491861+00:00",
     "2026-12-17T11:10:20.256231+00:00",
-    "2026-12-17T11:11:39.084184+00:00"
+    "2026-12-17T11:11:39.084184+00:00",
+    "2026-12-17T17:49:41.643036+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -487,7 +489,13 @@
     "ObliviousAthleticDragonKappaWealth-pbWQitKAtN4nncuE",
     "NastyGentleCakeDxAbomb-Y4gDKvqpj9v0-wOW",
     "BlitheLazyAirGuitarCoolCat-UrgfBD8QC9KCelvL",
-    "LightCallousDugongOptimizePrime-izGe6q3wv4hOgwsN"
+    "LightCallousDugongOptimizePrime-izGe6q3wv4hOgwsN",
+    "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH",
+    "SpineySpoopyPepperoniSuperVinlin-UprNhD_sh8wo0vu3",
+    "CaringOutstandingDonkeyKeepo-JBL8P9uKVGIXkx5T",
+    "KawaiiTastyLeopardGingerPower-nX6Iee1UQn7SwsQv",
+    "RespectfulArbitraryWerewolfKappaClaus-spiEHVUNppoYm0eU",
+    "FlirtyCrunchyEggplantUWot-PjrB3Km04rZ2lpGG"
   ],
   "gemini_calls": [
     "2026-12-17T11:01:47.449184+00:00",
@@ -496,7 +504,14 @@
     "2026-12-17T11:06:48.987258+00:00",
     "2026-12-17T11:08:20.408799+00:00",
     "2026-12-17T11:10:20.100367+00:00",
-    "2026-12-17T11:11:38.971662+00:00"
+    "2026-12-17T11:11:38.971662+00:00",
+    "2026-12-17T17:34:08.289577+00:00",
+    "2026-12-17T17:36:21.846821+00:00",
+    "2026-12-17T17:38:00.601280+00:00",
+    "2026-12-17T17:39:34.049384+00:00",
+    "2026-12-17T17:41:07.277353+00:00",
+    "2026-12-17T17:44:22.574870+00:00",
+    "2026-12-17T17:47:50.645754+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -530,6 +545,79 @@
     "2955323009:66",
     "2958269581:466",
     "2959157269:102",
-    "2960051141:246"
-  ]
+    "2960051141:246",
+    "2960051141:248"
+  ],
+  "judged": {
+    "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 34.0,
+        "end": 56.0,
+        "why": "Drawn-out indie game cutscene with minimal streamer reaction."
+      }
+    },
+    "KawaiiTastyLeopardGingerPower-nX6Iee1UQn7SwsQv": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 36.0,
+        "end": 48.7,
+        "why": "Funny character glitch, but streamer is watching a tiny windowed clip"
+      }
+    },
+    "SpineySpoopyPepperoniSuperVinlin-UprNhD_sh8wo0vu3": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 6,
+        "start": 13.8,
+        "end": 26.5,
+        "why": "Mild commentary about real photos in game, lacks a strong comedic punchline."
+      }
+    },
+    "FlirtyCrunchyEggplantUWot-PjrB3Km04rZ2lpGG": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 17.5,
+        "end": 26.0,
+        "why": "Just slow dialogue in game with streamer asking chat how to pronounce name."
+      }
+    },
+    "PluckyResourcefulTapirAliens-60QEU_YTsNBuwCwp": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 23.0,
+        "end": 42.1,
+        "why": "CaseOh goes on an absurd rant about farting on customer McChickens."
+      }
+    },
+    "CaringOutstandingDonkeyKeepo-JBL8P9uKVGIXkx5T": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 16.5,
+        "end": 24.5,
+        "why": "Mild observation about character's mouth, mostly slow dialogue gameplay."
+      }
+    },
+    "RespectfulArbitraryWerewolfKappaClaus-spiEHVUNppoYm0eU": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 1,
+        "end": 81,
+        "why": "Streamer gets terrified playing a spooky game, rambling about fears."
+      }
+    }
+  }
 }
