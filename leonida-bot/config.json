@@ -47,11 +47,17 @@
   "focus_streamers": [
     "caseoh_"
   ],
-  "compilation_size": 5,
+  "compilation_size": 3,
   "compilation_min_parts": 3,
-  "compilation_part_seconds": 15,
+  "compilation_part_seconds": 9,
   "compilation_lookback_hours": 168,
   "compilation_min_views": 500,
   "max_uploads_per_day": 3,
-  "min_hours_between_posts": 6
+  "min_hours_between_posts": 6,
+  "compilation_candidates": 7,
+  "effects": true,
+  "solo_fallback": true,
+  "solo_max_seconds": 20,
+  "caption_words": 2,
+  "chat_signal": true
 }

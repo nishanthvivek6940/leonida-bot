@@ -396,8 +396,26 @@ print(json.dumps(out))
 """
 
 
+_WORDS_CACHE = {}
+
+
 def transcribe_words(src, timeout=240):
-    """Speech-to-text in a separate process with a time limit, so a hang can't stall the bot."""
+    """Speech-to-text in a separate process with a time limit, so a hang can't stall the bot.
+    Remembers the answer per file, so scoring, cutting and captions don't each redo it."""
+    try:
+        st = Path(src).stat()
+        key = (str(src), st.st_mtime, st.st_size)
+    except OSError:
+        key = None
+    if key and key in _WORDS_CACHE:
+        return list(_WORDS_CACHE[key])
+    words = _transcribe_words(src, timeout)
+    if key:
+        _WORDS_CACHE[key] = list(words)
+    return words
+
+
+def _transcribe_words(src, timeout=240):
     r = subprocess.run(
         [sys.executable, "-c", _TRANSCRIBE_SCRIPT, str(src), ffmpeg_path()],
         capture_output=True, text=True, timeout=timeout,
@@ -424,8 +442,9 @@ def _ass_time(t):
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_ass(words, out_path, size=136, margin=480, outline=7):
-    """Chunked pop-in captions: white bold, longest word yellow."""
+def build_ass(words, out_path, size=136, margin=480, outline=7, per_line=None):
+    """Clipper-style captions: 1-2 words at a time, the word being said turns yellow and pops."""
+    per_line = per_line or 2
     header = (
         "[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n"
         "[V4+ Styles]\n"
@@ -435,28 +454,29 @@ def build_ass(words, out_path, size=136, margin=480, outline=7):
         f"-1,{outline},3,2,60,60,{margin},1\n\n"
         "[Events]\nFormat: Layer, Start, End, Style, Text\n"
     )
-    lines = []
-    chunk = []
+    chunks, chunk = [], []
     for i, (w, s, e) in enumerate(words):
         chunk.append((w, s, e))
-        gap_next = i + 1 < len(words) and words[i + 1][1] - e > 0.6
-        if len(chunk) == 3 or gap_next or i == len(words) - 1:
-            cs, ce = chunk[0][1], chunk[-1][2]
-            if ce - cs < 0.25:
-                ce = cs + 0.25
-            longest = max(range(len(chunk)), key=lambda j: len(chunk[j][0]))
+        gap_next = i + 1 < len(words) and words[i + 1][1] - e > 0.5
+        if len(chunk) == per_line or gap_next or i == len(words) - 1:
+            chunks.append(chunk)
+            chunk = []
+    lines = []
+    for chunk in chunks:
+        texts = [clean_word(cw).upper().replace("{", "").replace("}", "").strip() for cw, _, _ in chunk]
+        for j, (_, ws, we) in enumerate(chunk):
+            start = ws
+            end = chunk[j + 1][1] if j + 1 < len(chunk) else max(we, ws + 0.3)
+            if end - start < 0.12:
+                continue
             parts = []
-            for j, (cw, _, _) in enumerate(chunk):
-                txt = clean_word(cw).upper().replace("{", "").replace("}", "")
-                if j == longest and len(chunk) > 1:
-                    parts.append(r"{\c&H00DFFF&}" + txt + r"{\c&HFFFFFF&}")
+            for k, txt in enumerate(texts):
+                if k == j:   # the word being said right now: yellow, a bit bigger, pops in
+                    pop = r"\fscx85\fscy85\t(0,80,\fscx118\fscy118)\t(80,140,\fscx112\fscy112)" if k == 0 else ""
+                    parts.append(r"{\c&H00E5FF&" + pop + r"}" + txt + r"{\c&HFFFFFF&\fscx100\fscy100}")
                 else:
                     parts.append(txt)
-            anim = r"{\fscx80\fscy80\t(0,90,\fscx106\fscy106)\t(90,150,\fscx100\fscy100)}"
-            lines.append(
-                f"Dialogue: 0,{_ass_time(cs)},{_ass_time(ce)},Cap,{anim}{' '.join(parts)}"
-            )
-            chunk = []
+            lines.append(f"Dialogue: 0,{_ass_time(start)},{_ass_time(end)},Cap,{' '.join(parts)}")
     out_path.write_text(header + "\n".join(lines))
     return out_path
 
@@ -585,8 +605,8 @@ def make_captions(src, clip, cfg):
             return None
         ass = SHORTS / f"{clip['id']}.ass"
         if clip.get("_layout") == "meme":                 # small, under the video, in the black space
-            return build_ass(words, ass, size=78, margin=500, outline=4)
-        return build_ass(words, ass)
+            return build_ass(words, ass, size=78, margin=500, outline=4, per_line=3)
+        return build_ass(words, ass, size=cfg.get("caption_size", 128), per_line=cfg.get("caption_words", 2))
     except Exception as e:
         log(f"captions skipped ({e})")
         return None
@@ -884,6 +904,238 @@ def tighten_clip(src, clip, cfg):
     new_len = sum((b - a) / sp for a, b, sp in pieces)
     log(f"  story cut: {dur:.0f}s -> {new_len:.0f}s ({len(keep)} pieces"
         f"{', teaser opening' if teaser else ''}{', punchline replay' if replay else ''})")
+    return out
+
+
+# ---------------- Finding the funny part (humour signals) ----------------
+
+CHAT_LAUGH = {"kekw", "kek", "kekl", "lul", "lulw", "omegalul", "lmao", "lmfao", "lol", "icant", "pepelaugh",
+              "xd", "xdd", "haha", "hahaha", "hahahaha", "dead", "deadge", "crying", "aware", "classic",
+              "😂", "🤣", "💀", "😭"}
+GQL_URL = "https://gql.twitch.tv/gql"
+GQL_CLIENT = "kimne78kx3ncx6brgo4mv6wki5h1ko"     # Twitch's own public web client id (what yt-dlp uses too)
+GQL_COMMENTS = "b70a3591ff0f4e0313d126c6a1502d79a1c02baebb288227c582044aa76adf6a"
+
+
+def _is_chat_laugh(msg):
+    low = msg.lower()
+    if any(e in msg for e in ("😂", "🤣", "💀", "😭")):
+        return True
+    for tok in re.findall(r"[a-z]+", low):
+        if tok in CHAT_LAUGH or re.fullmatch(r"(ha){3,}h?|a?h(ah){2,}|l+m+a+o+|(lo)+l+", tok):
+            return True
+    return False
+
+
+def chat_laughs(clip, cfg):
+    """How hard Twitch chat laughed, second by second, around the clip (KEKW / LUL / OMEGALUL / 💀...).
+    Read from the stream recording's chat replay. Returns {second in our download: laughs}, or {}."""
+    vid, off = clip.get("video_id"), clip.get("vod_offset")
+    if not cfg.get("chat_signal", True) or not vid or off is None:
+        return {}
+    window = clip.get("_window")
+    file_start = int(off) - (window[0] if window else 0)          # stream second where our download starts
+    span = int(round(clip.get("_dur") or (clip.get("duration", 30) + 25)))
+    delay = cfg.get("chat_delay_seconds", 5)                       # chat reacts a few seconds after the moment
+    want_to = file_start + span + delay
+    counts, cursor_off, pages = {}, max(0, file_start), 0
+    try:
+        while cursor_off < want_to and pages < 8:
+            body = [{"operationName": "VideoCommentsByOffsetOrCursor",
+                     "variables": {"videoID": str(vid), "contentOffsetSeconds": int(cursor_off)},
+                     "extensions": {"persistedQuery": {"version": 1, "sha256Hash": GQL_COMMENTS}}}]
+            r = requests.post(GQL_URL, json=body, headers={"Client-Id": GQL_CLIENT}, timeout=20)
+            data = r.json()
+            data = data[0] if isinstance(data, list) else data
+            comments = (((data.get("data") or {}).get("video") or {}).get("comments") or {})
+            edges = comments.get("edges") or []
+            if not edges:
+                if pages == 0:
+                    log(f"  (chat replay not readable: {str(data.get('errors', 'empty'))[:120]})")
+                break
+            last = cursor_off
+            for e in edges:
+                n = e.get("node") or {}
+                t = n.get("contentOffsetSeconds")
+                if t is None:
+                    continue
+                last = max(last, t)
+                msg = "".join(f.get("text") or "" for f in ((n.get("message") or {}).get("fragments") or []))
+                if _is_chat_laugh(msg):
+                    sec = int(t) - delay - file_start
+                    if 0 <= sec <= span:
+                        counts[sec] = counts.get(sec, 0) + 1
+            pages += 1
+            if last <= cursor_off:
+                cursor_off += 5
+            else:
+                cursor_off = last + 1
+    except Exception as e:
+        log(f"  (chat replay failed: {str(e)[:120]})")
+        return {}
+    if counts:
+        top = max(counts.values())
+        log(f"  chat laughed hardest at {max(counts, key=counts.get)}s ({top} laughs that second)")
+    return counts
+
+
+def chat_spike_score(counts):
+    """0 = chat didn't care, up to ~5 = chat exploded at one moment."""
+    if not counts:
+        return 0.0
+    vals = list(counts.values())
+    span = max(counts) - min(counts) + 1
+    mean = sum(vals) / max(span, 1)
+    best = max(sum(counts.get(s + k, 0) for k in range(3)) for s in counts)   # best 3 seconds
+    return round(min(5.0, best / 6.0 + max(0.0, best / 3 / max(mean, 0.3) - 1.5) * 0.5), 2)
+
+
+def funny_curve(rms, words, laughs, face, chat, bounds, window):
+    """For every 0.1 s: how much is going on that's likely funny. Higher = funnier."""
+    n = len(rms)
+    if not n:
+        return []
+    mean = sum(rms) / n or 1.0
+    cur = [min(3.0, v / mean) * 0.6 for v in rms]                           # yelling / loud reaction
+    if face and len(face) > 5:
+        fmean = sum(face) / len(face) or 1e-6
+        for i in range(min(n, len(face))):
+            cur[i] += min(3.0, face[i] / fmean) * 0.4                       # big physical reaction on cam
+    for a, b in laughs or []:                                               # real laughing = strongest sign
+        for i in range(max(0, int(a * 10)), min(n, int(b * 10) + 1)):
+            cur[i] += 2.5
+    cue = set(w.strip() for w in FUNNY_WORDS + FAIL_WORDS + HYPE_WORDS if " " not in w)
+    for w, a, b in words or []:
+        if re.sub(r"[^a-z']", "", w.lower()) in cue:
+            for i in range(max(0, int(a * 10)), min(n, int(b * 10) + 1)):
+                cur[i] += 1.0
+    if chat:
+        top = max(chat.values()) or 1
+        for sec, c in chat.items():
+            for i in range(max(0, sec * 10), min(n, sec * 10 + 10)):
+                cur[i] += 3.0 * c / top                                     # chat lost it here
+    if bounds:                                                              # the AI watched it: funny part is here
+        for i in range(max(0, int(bounds[0] * 10)), min(n, int(bounds[1] * 10) + 1)):
+            cur[i] += 1.5
+    elif window:                                                            # the clipper's own pick
+        for i in range(max(0, int(window[0] * 10)), min(n, int(window[1] * 10) + 1)):
+            cur[i] += 0.5
+    k = 10                                                                  # smooth over ~1 s
+    out, acc = [], 0.0
+    for i in range(n):
+        acc += cur[i]
+        if i >= k:
+            acc -= cur[i - k]
+        out.append(acc / min(i + 1, k))
+    return out
+
+
+def punch_plan(rms, words, curve, laughs, dur, cfg, max_len, bounds=None, min_len=None):
+    """The tightest piece that still lands the joke: a short lead-in, the payoff, the reaction.
+    Returns (keep segments, payoff time in the original file)."""
+    min_len = min_len or cfg.get("punch_min_seconds", 4)
+    n = len(curve)
+    lo, hi = 0, n
+    if bounds:
+        lo, hi = max(0, int(bounds[0] * 10) - 5), min(n, int(bounds[1] * 10) + 10)
+    peak_i = max(range(lo, hi), key=lambda i: curve[i]) if hi > lo else max(range(n), key=lambda i: curve[i])
+    # payoff = loudest instant in the second before the funniest stretch peaks
+    near = range(max(0, peak_i - 12), min(len(rms), peak_i + 3))
+    pay = (max(near, key=lambda i: rms[i]) if near else peak_i) * 0.1
+    # reaction: keep going while they laugh / it stays lively, up to a cap
+    top = curve[peak_i] or 1e-6
+    tail_cap = cfg.get("punch_tail_seconds", 4.0)
+    end = pay + 1.2
+    i = int(end * 10)
+    while i < n and (i * 0.1 - pay) < tail_cap and curve[i] >= top * 0.45:
+        i += 1
+    end = max(end, i * 0.1)
+    for a, b in laughs or []:                                   # never cut a laugh off mid-way
+        if a <= end <= b:
+            end = min(b + 0.3, pay + tail_cap + 1.0)
+    end = min(dur, end)
+    # lead-in: as short as it can be; the AI's start if we have one, else what fits the length
+    lead_max = cfg.get("punch_lead_seconds", 5.0)
+    start = max(0.0, end - max_len, pay - lead_max)
+    if bounds:
+        start = max(start, bounds[0] - 0.3)
+    start = min(start, max(0.0, pay - 1.0))                    # always at least 1 s before the payoff
+    # don't start or end halfway through a word
+    snapped_end = False
+    for w, a, b in words or []:
+        if a < start < b:
+            start = a if end - a <= max_len + 1 else b
+        if not snapped_end and a < end < b and b - end < 1.5:
+            end = min(dur, b + 0.25)
+            snapped_end = True
+    end = min(end, start + max_len + 0.5)                      # hard cap, whatever happened above
+    if end - start < min_len:                                   # too short to follow: add lead-in
+        start = max(0.0, end - min_len)
+    # cut dead air before the payoff: no speech, quiet, nothing happening
+    mean = sum(rms) / len(rms) or 1.0
+    spoken = [False] * len(rms)
+    for w, a, b in words or []:
+        for k in range(max(0, int(a * 10) - 2), min(len(rms), int(b * 10) + 3)):
+            spoken[k] = True
+    keep, cur, i = [], start, int(start * 10)
+    stop = int(max(start, pay - 0.6) * 10)
+    while i < stop:
+        if not spoken[i] and rms[i] < mean * 0.5 and curve[i] < top * 0.3:
+            j = i
+            while j < stop and not spoken[j] and rms[j] < mean * 0.5:
+                j += 1
+            if (j - i) * 0.1 >= cfg.get("punch_dead_air_seconds", 0.5):
+                a, b = i * 0.1 + 0.08, j * 0.1 - 0.08
+                if a > cur:
+                    keep.append((cur, a))
+                cur = b
+            i = j
+        else:
+            i += 1
+    keep.append((cur, end))
+    keep = [(round(a, 2), round(b, 2)) for a, b in keep if b - a >= 0.25]
+    return keep, round(pay, 2)
+
+
+def punch_cut(src, clip, cfg, max_len):
+    """Cut the clip down to just the funny part (max_len seconds or less). Sets clip['_payoff'] to
+    where the payoff lands in the new file, for the zoom + boom. Returns the new file."""
+    rms = rms_profile(src)
+    if len(rms) < 20:
+        return src
+    dur = len(rms) * 0.1
+    try:
+        words = transcribe_words(src, cfg.get("caption_timeout", 240))
+    except Exception:
+        words = []
+    laughs = clip.get("_laughs")
+    if laughs is None:
+        laughs = laugh_times(src)
+    face = []
+    if clip.get("_cam"):
+        x, y, w, h, _, _ = clip["_cam"]
+        face = motion_profile(src, (x, y, w, h))
+    if "_chat" not in clip:
+        clip["_chat"] = chat_laughs(clip, cfg)
+    curve = funny_curve(rms, words, laughs, face, clip.get("_chat"), clip.get("_bounds"), clip.get("_window"))
+    keep, pay = punch_plan(rms, words, curve, laughs, dur, cfg, max_len, clip.get("_bounds"))
+    # where the payoff ends up after the cuts
+    t, payoff = 0.0, None
+    for a, b in keep:
+        if a <= pay <= b:
+            payoff = t + (pay - a)
+        t += b - a
+    clip["_payoff"] = round(payoff, 2) if payoff is not None else None
+    parts = [f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{k}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{k}]"
+             for k, (a, b) in enumerate(keep)]
+    fc = ";".join(parts) + ";" + "".join(f"[v{k}][a{k}]" for k in range(len(keep))) + \
+        f"concat=n={len(keep)}:v=1:a=1[v][a]"
+    out = DOWNLOADS / f"{clip['id']}_cut.mp4"
+    subprocess.run([ffmpeg_path(), "-y", "-loglevel", "error", "-i", str(src), "-filter_complex", fc,
+                    "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                    "-c:a", "aac", "-b:a", "192k", str(out)], check=True, timeout=600)
+    log(f"  punch cut: {dur:.0f}s -> {t:.1f}s ({len(keep)} piece{'s' * (len(keep) > 1)}, "
+        f"payoff at {clip['_payoff']}s)")
     return out
 
 
@@ -1426,7 +1678,10 @@ def make_vertical(src, clip, cfg):
         clip["_split"] = bool(cam)
     last_v = "[v1]"
 
-    peaks = find_peaks(src, cfg.get("max_booms", 3)) if cfg.get("effects", False) else []
+    if cfg.get("effects", False) and clip.get("_payoff") is not None:
+        peaks = [clip["_payoff"]]                  # punch cut already found the payoff
+    else:
+        peaks = find_peaks(src, cfg.get("max_booms", 3)) if cfg.get("effects", False) else []
     peak = peaks[0] if peaks else None
     if peak is not None:
         T = f"{peak:.2f}"
@@ -1617,8 +1872,16 @@ def gemini_model(key, cfg):
     if _GEMINI_MODEL:
         return _GEMINI_MODEL[0]
     r = requests.get(f"{GEMINI_URL}/models", params={"key": key, "pageSize": 200}, timeout=30)
-    names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+    try:
+        listed = r.json().get("models", [])
+    except Exception:
+        listed = []
+    names = [m["name"].split("/")[-1] for m in listed
              if "generateContent" in m.get("supportedGenerationMethods", [])]
+    if not names:
+        log(f"  (Gemini model list failed: HTTP {r.status_code} {r.text[:160]!r} - trying known names)")
+        _GEMINI_MODEL.append(cfg.get("gemini_fallback_model", "gemini-2.5-flash"))
+        return _GEMINI_MODEL[0]
     flash = [n for n in names if "flash" in n and not any(x in n for x in ("lite", "image", "tts", "live",
                                                                              "audio", "thinking", "exp"))]
     if not flash:
@@ -1733,8 +1996,12 @@ def ai_judge(raw, clip, cfg):
             info += ("\n\nThe page owner's taste (learn from it, judge like HIM):\n"
                      + ("He POSTED these (funny to him):\n" + "\n".join(map(fmt, yes)) + "\n" if yes else "")
                      + ("He SKIPPED these (not funny to him):\n" + "\n".join(map(fmt, no)) if no else ""))
-        d = None
-        if os.environ.get("GEMINI_API_KEY") and cfg.get("gemini_judge", True):
+        w0 = round((clip.get("_window") or (0.0,))[0], 1)
+        cached = _HISTORY.get("judged", {}).get(clip.get("id", ""))
+        d = cached["d"] if cached and cached.get("w0") == w0 else None
+        if d is not None:
+            log("  (AI already watched this one - reusing its verdict)")
+        elif os.environ.get("GEMINI_API_KEY") and cfg.get("gemini_judge", True):
             try:
                 d = gemini_judge(raw, info, cfg)
                 log("  (judged by Gemini - watched the video with sound)")
@@ -1742,6 +2009,11 @@ def ai_judge(raw, clip, cfg):
                 log(f"  (Gemini failed, using GPT instead: {str(e)[:160]})")
         if d is None:
             d = ai_json(AI_JUDGE, info, images, cfg, temperature=0.2, smart=True)
+        if not cached and clip.get("id"):
+            judged = _HISTORY.setdefault("judged", {})
+            judged[clip["id"]] = {"w0": w0, "d": {k: d.get(k) for k in ("funny", "standalone", "start", "end", "why")}}
+            for old_id in list(judged)[:-300]:
+                judged.pop(old_id, None)
         funny = max(0.0, min(10.0, float(d.get("funny", 0))))
         alone = max(0.0, min(10.0, float(d.get("standalone", 0))))
         try:
@@ -2341,6 +2613,11 @@ def already_used_moment(clip, used):
 def dedupe_moments(clips, history):
     """Drop clips of a moment we already posted, and extra clips of the same moment in this batch."""
     used = set(history.get("posted_moments", []))
+    seen = {}
+    for c in clips:
+        key = moment_key(c)
+        if key:
+            seen[key] = seen.get(key, 0) + 1
     out = []
     for c in clips:
         if already_used_moment(c, used):
@@ -2348,6 +2625,7 @@ def dedupe_moments(clips, history):
         key = moment_key(c)
         if key:
             used.add(key)
+            c["_clipped_by"] = seen.get(key, 1)            # how many people clipped this same moment
         out.append(c)
     return out
 
@@ -2377,6 +2655,13 @@ def fetch_streamer_clips(cfg, token, login):
              if c.get("view_count", 0) >= cfg.get("compilation_min_views", 500)
              and 5 <= c.get("duration", 0) <= max_len
              and (not lang or c.get("language", "").startswith(lang))]
+    now = datetime.now(timezone.utc)
+    for c in clips:
+        try:
+            made = datetime.strptime(c["created_at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            c["_vph"] = c["view_count"] / max(1.0, (now - made).total_seconds() / 3600)
+        except Exception:
+            pass
     clips.sort(key=lambda c: c.get("view_count", 0), reverse=True)
     return clips
 
@@ -2401,78 +2686,135 @@ def banner_ass(text, out_path):
     return out_path
 
 
+def media_seconds(path):
+    """Length of a video in seconds (0 if unknown)."""
+    r = subprocess.run([ffmpeg_path(), "-hide_banner", "-i", str(path)], capture_output=True, text=True)
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", r.stderr)
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
+
+
 def join_parts(parts, banner, out, part_seconds):
-    """Stack the ranked parts one after another, each cut to part_seconds, with the banner on top."""
+    """Stack the ranked parts one after another (each at most part_seconds), with the banner on top,
+    a white flash + whoosh on every cut between parts."""
     cmd = [ffmpeg_path(), "-y", "-loglevel", "error"]
     for p in parts:
         cmd += ["-i", str(p)]
-    fc, labels = [], []
+    fc, labels, starts, t = [], [], [], 0.0
     for i, p in enumerate(parts):
-        fc.append(f"[{i}:v]trim=0:{part_seconds},setpts=PTS-STARTPTS,scale=1080:1920,setsar=1,fps=30[v{i}]")
+        length = min(part_seconds, media_seconds(p) or part_seconds)
+        starts.append(t)
+        t += length
+        flash = ",drawbox=x=0:y=0:w=iw:h=ih:color=white@0.6:t=fill:enable='lt(t,0.07)'" if i else ""
+        fc.append(f"[{i}:v]trim=0:{length:.2f},setpts=PTS-STARTPTS,scale=1080:1920,setsar=1,fps=30{flash}[v{i}]")
         if has_audio(p):
-            fc.append(f"[{i}:a]atrim=0:{part_seconds},asetpts=PTS-STARTPTS,"
+            fc.append(f"[{i}:a]atrim=0:{length:.2f},asetpts=PTS-STARTPTS,"
                       f"aresample=44100,aformat=channel_layouts=stereo[a{i}]")
         else:                                    # silent part: give it silence so the join still works
-            fc.append(f"anullsrc=r=44100:cl=stereo,atrim=0:{part_seconds}[a{i}]")
+            fc.append(f"anullsrc=r=44100:cl=stereo,atrim=0:{length:.2f}[a{i}]")
         labels.append(f"[v{i}][a{i}]")
-    fc.append("".join(labels) + f"concat=n={len(parts)}:v=1:a=1[vc][a]")
+    fc.append("".join(labels) + f"concat=n={len(parts)}:v=1:a=1[vc][ac]")
     fc.append(f"[vc]ass='{banner}':fontsdir='{FONTS}'[v]")
+    mix = ["[ac]"]
+    for k, st in enumerate(starts[1:]):          # whoosh just before each new part
+        ms = max(0, int((st - 0.18) * 1000))
+        fc.append(f"anoisesrc=d=0.4:c=pink:a=0.6:r=44100,highpass=f=700,lowpass=f=5000,"
+                  f"afade=t=in:d=0.2,afade=t=out:st=0.2:d=0.2,aformat=channel_layouts=stereo,"
+                  f"adelay={ms}|{ms}[w{k}]")
+        mix.append(f"[w{k}]")
+    if len(mix) > 1:
+        fc.append(f"{''.join(mix)}amix=inputs={len(mix)}:duration=first:dropout_transition=0:normalize=0[a]")
+    else:
+        fc.append("[ac]anull[a]")
     cmd += ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
             "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-c:a", "aac", "-b:a", "160k",
             "-movflags", "+faststart", str(out)]
     subprocess.run(cmd, check=True, timeout=1200)
+    log(f"  joined {len(parts)} parts: {t:.1f}s total")
     return out
 
 
-def build_compilation(picked, name, cfg, history):
-    """picked = clips, most viewed first. Returns (video path, parts used best-last)."""
-    n_want = len(picked)
-    ranked = list(reversed(picked))             # count down: #5 first, #1 (most viewed) last
-    part_cfg = {**cfg, "replay": False, "teaser": False, "effects": False}
-    parts, used = [], []
-    for pos, clip in enumerate(ranked):
-        rank = n_want - pos
+def judge_candidates(cands, cfg, history):
+    """Download + score each candidate: laughter, chat going crazy, the AI watching it, reactions.
+    Returns [(clip, raw file)], funniest first."""
+    scored = []
+    for c in cands:
         try:
-            log(f"part #{rank}: {clip['title'][:50]} ({clip['view_count']} views)")
-            raw = download_clip(clip, part_cfg)
+            log(f"judging: {c['title'][:50]} ({c['view_count']} views)")
+            raw = download_clip(c, cfg)
             mode = cfg.get("nudity", "blur")
             nude = nudity_fraction(raw, cfg) if mode in ("blur", "skip") else 0.0
-            clip["_nude"] = nude
+            c["_nude"] = nude
             if mode == "skip" and nude > 0.05:
                 log(f"  skip (nudity in {nude:.0%} of clip)")
-                history.setdefault("skipped_clip_ids", []).append(clip["id"])
+                history.setdefault("skipped_clip_ids", []).append(c["id"])
+                raw.unlink(missing_ok=True)
                 continue
-            tight = tighten_clip(raw, clip, part_cfg)
-            clean = tight
-            if mode == "blur":
+            score, category = score_moment(raw, c, cfg)
+            c["_chat"] = chat_laughs(c, cfg)
+            chat = chat_spike_score(c["_chat"])
+            clipped = min(c.get("_clipped_by", 1) - 1, 3)
+            c["_score"] = round(score + cfg.get("chat_weight", 2.0) * chat + 1.5 * clipped, 1)
+            if category == "boring" and chat >= 2.5 and not c.get("_ai"):
+                category = "funny"                       # chat lost it even if our ears didn't catch it
+            c["_category"] = category
+            log(f"  score {c['_score']} [{category}] chat {chat}, clipped by {clipped + 1} | {c.get('_why', '')[:200]}")
+            scored.append((c, raw))
+        except Exception as e:
+            log(f"  skip {c['id']}: {e}")
+    scored.sort(key=lambda x: -x[0]["_score"])
+    return scored
+
+
+def build_compilation(picked, name, cfg, history):
+    """picked = [(clip, raw)], funniest first. Each part is cut to its funniest few seconds, gets a
+    zoom + boom on the payoff and word-by-word captions; plays #N first, the funniest (#1) last.
+    Returns (video path, clips used in play order)."""
+    part_len = cfg.get("compilation_part_seconds", 9)
+    part_cfg = {**cfg, "replay": False, "teaser": False, "effects": cfg.get("effects", True)}
+    parts = []
+    for clip, raw in reversed(picked):
+        try:
+            cut = punch_cut(raw, clip, part_cfg, part_len)
+            clean = cut
+            if cfg.get("nudity", "blur") == "blur" and clip.get("_nude", 0) > 0:
                 try:
-                    clean = censor_clip(tight, clip, part_cfg)
+                    clean = censor_clip(cut, clip, part_cfg)
                 except ImportError:
                     pass
-            clip["_rank_label"] = rank
             parts.append((clip, clean))
         except Exception as e:
             log(f"  skip part {clip['id']}: {e}")
     if len(parts) < cfg.get("compilation_min_parts", 3):
         return None, []
-    # renumber in case a part was skipped, then render each part with its rank as the big on-screen text
     total = len(parts)
     rendered = []
     for i, (clip, clean) in enumerate(parts):
-        rank = total - i
-        clip["_hook"] = f"#{rank}"
+        clip["_hook"] = f"#{total - i}"
         clip["_title_text"] = clip.get("title", "")
         rendered.append(make_vertical(clean, clip, part_cfg))
     title = f"TOP {total} {name.upper()} MOMENTS THIS WEEK"
     banner = banner_ass(title, SHORTS / "banner.ass")
     out = SHORTS / f"top{total}_{re.sub(r'[^a-z0-9]', '', name.lower())}_{datetime.now(timezone.utc):%Y%m%d%H%M}.mp4"
     try:
-        join_parts(rendered, banner, out, cfg.get("compilation_part_seconds", 15))
+        join_parts(rendered, banner, out, part_len + 1)
     finally:
         banner.unlink(missing_ok=True)
         for p in rendered:
             Path(p).unlink(missing_ok=True)
     return out, [c for c, _ in parts]
+
+
+def build_solo(clip, raw, cfg):
+    """One moment as its own short Short (when there aren't enough funny ones for a top list)."""
+    solo_cfg = {**cfg, "effects": cfg.get("effects", True)}
+    cut = punch_cut(raw, clip, solo_cfg, cfg.get("solo_max_seconds", 20))
+    clean = cut
+    if cfg.get("nudity", "blur") == "blur" and clip.get("_nude", 0) > 0:
+        try:
+            clean = censor_clip(cut, clip, solo_cfg)
+        except ImportError:
+            pass
+    return make_vertical(clean, clip, solo_cfg)
 
 
 def compilation_text(name, login, clips, cfg):
@@ -2520,10 +2862,11 @@ def upload_compilation(yt, video_path, text, cfg):
 
 
 def run_compilation(cfg, history, dry_run):
-    """One ranked compilation per run, for the next focus streamer who has enough fresh moments."""
+    """One Short per run for the next focus streamer: a fast Top 3 of their funniest moments this week,
+    or the single funniest moment on its own if only one or two are actually funny."""
     token = twitch_token(cfg)
     done = set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
-    want = cfg.get("compilation_size", 5)
+    want = cfg.get("compilation_size", 3)
     need = cfg.get("compilation_min_parts", 3)
     focus = cfg.get("focus_streamers") or cfg.get("streamers", [])[:1]
     start = history.get("focus_turn", 0) % max(1, len(focus))
@@ -2533,52 +2876,70 @@ def run_compilation(cfg, history, dry_run):
         clips = [c for c in fetch_streamer_clips(cfg, token, login) if c["id"] not in done]
         clips = dedupe_moments(clips, history)
         log(f"{name}: {len(clips)} fresh moments this week")
-        if len(clips) < need:
+        if not clips:
             continue
-        picked = clips[: want + 2]               # a couple spare in case a download fails
-        video, used = build_compilation(picked[:want], name, cfg, history)
-        if not video and len(picked) > want:
-            video, used = build_compilation(picked[2:want + 2], name, cfg, history)
-        if not video:
-            log(f"{name}: couldn't build enough parts this run")
-            continue
+        # most viewed + fastest growing + clipped by several people = where to look first
+        clips.sort(key=lambda c: -(c.get("view_count", 0) + 24 * c.get("_vph", 0)) * (1 + 0.3 * (c.get("_clipped_by", 1) - 1)))
+        scored = judge_candidates(clips[: cfg.get("compilation_candidates", 7)], cfg, history)
+        funny = [(c, raw) for c, raw in scored if c["_category"] != "boring"]
+        for c, raw in scored:                     # the AI watched it and it isn't funny: don't look again
+            if c["_category"] == "boring":
+                if c.get("_ai"):
+                    history.setdefault("skipped_clip_ids", []).append(c["id"])
+                raw.unlink(missing_ok=True)
+        log(f"{name}: {len(funny)} of {len(scored)} judged funny")
         history["focus_turn"] = (start + k + 1) % max(1, len(focus))
-        text = compilation_text(name, login, used, cfg)
+        video, used, solo = None, [], None
+        if len(funny) >= need:
+            video, used = build_compilation(funny[:want], name, cfg, history)
+        if not video and funny and cfg.get("solo_fallback", True):
+            solo, raw = funny[0]
+            video, used = build_solo(solo, raw, cfg), [solo]
+        if not dry_run:
+            save_history(history)
+        if not video:
+            log(f"{name}: nothing funny enough this run")
+            continue
         if dry_run:
-            log(f"dry run - compilation built at {video}")
-            log(f"  title: {text['title']}")
+            log(f"dry run - built {'solo short' if solo else 'compilation'} at {video} ({media_seconds(video):.1f}s)")
+            if not solo:
+                log(f"  title: {compilation_text(name, login, used, cfg)['title']}")
             return
         yt = youtube_service()
-        try:
-            vid = upload_compilation(yt, video, text, cfg)
-        except Exception as e:
-            if "uploadLimitExceeded" in str(e) or "exceeded the number of videos" in str(e):
-                pause = cfg.get("limit_pause_hours", 12)
-                history["yt_cooldown_until"] = (datetime.now(timezone.utc) + timedelta(hours=pause)).isoformat()
-                save_history(history)
-                log(f"YouTube says the channel hit its daily upload limit - pausing uploads for {pause}h")
-                return
-            raise
-        log(f"uploaded: https://youtube.com/shorts/{vid}")
-        history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
-        history["posted_clip_ids"] += [c["id"] for c in used]
-        remember_moments(history, used)
-        save_history(history)
-        if instagram_enabled(cfg):
-            unsafe = next((why for ok, why in (instagram_safe(c, cfg) for c in used) if not ok), None)
-            if unsafe:
-                log(f"instagram: skipped ({unsafe})")
-            else:
-                try:
-                    log(f"instagram reel posted: {post_reel(video, text['reel'])}")
-                except Exception as e:
-                    detail = getattr(getattr(e, "response", None), "text", "")[:300]
-                    log(f"instagram failed: {e} {detail}")
-        for c in used:
-            (DOWNLOADS / f"{c['id']}.mp4").unlink(missing_ok=True)
-            (DOWNLOADS / f"{c['id']}_cut.mp4").unlink(missing_ok=True)
+        if solo:
+            post_everywhere(yt, video, solo, cfg, history)
+        else:
+            text = compilation_text(name, login, used, cfg)
+            try:
+                vid = upload_compilation(yt, video, text, cfg)
+            except Exception as e:
+                if "uploadLimitExceeded" in str(e) or "exceeded the number of videos" in str(e):
+                    pause = cfg.get("limit_pause_hours", 12)
+                    history["yt_cooldown_until"] = (datetime.now(timezone.utc) + timedelta(hours=pause)).isoformat()
+                    save_history(history)
+                    log(f"YouTube says the channel hit its daily upload limit - pausing uploads for {pause}h")
+                    return
+                raise
+            log(f"uploaded: https://youtube.com/shorts/{vid}")
+            history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
+            history["posted_clip_ids"] += [c["id"] for c in used]
+            remember_moments(history, used)
+            save_history(history)
+            if instagram_enabled(cfg):
+                unsafe = next((why for ok, why in (instagram_safe(c, cfg) for c in used) if not ok), None)
+                if unsafe:
+                    log(f"instagram: skipped ({unsafe})")
+                else:
+                    try:
+                        log(f"instagram reel posted: {post_reel(video, text['reel'])}")
+                    except Exception as e:
+                        detail = getattr(getattr(e, "response", None), "text", "")[:300]
+                        log(f"instagram failed: {e} {detail}")
+        for c, _ in scored:
+            for suffix in ("", "_cut", "_censored"):
+                (DOWNLOADS / f"{c['id']}{suffix}.mp4").unlink(missing_ok=True)
         return
-    log("no focus streamer has enough fresh moments right now")
+    log("no focus streamer has anything funny enough right now")
 
 
 # ---------------- Main ----------------
