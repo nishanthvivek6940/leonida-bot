@@ -1895,7 +1895,9 @@ def gemini_model(key, cfg):
     # backups for when the newest one is overloaded (503) or slow: older flash, then flash-lite
     lite = sorted({n for n in names if "flash-lite" in n and not any(x in n for x in ("image", "tts", "live", "audio"))},
                   key=ver, reverse=True)
-    _GEMINI_MODEL.extend((ranked[:3] + lite[:1])[:4])
+    stable = [n for n in ranked if "preview" not in n]
+    oldest = stable[-1:] if stable and stable[-1] not in ranked[:3] else []   # older models are often less busy
+    _GEMINI_MODEL.extend(ranked[:3] + oldest + lite[:1])
     log(f"  Gemini model: {_GEMINI_MODEL[0]} (backups: {', '.join(_GEMINI_MODEL[1:]) or 'none'})")
     return _GEMINI_MODEL[0]
 
