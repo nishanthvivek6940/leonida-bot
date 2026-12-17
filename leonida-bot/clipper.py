@@ -1061,11 +1061,14 @@ def punch_plan(rms, words, curve, laughs, dur, cfg, max_len, bounds=None, min_le
         start = max(start, bounds[0] - 0.3)
     start = min(start, max(0.0, pay - 1.0))                    # always at least 1 s before the payoff
     # don't start or end halfway through a word
+    snapped_end = False
     for w, a, b in words or []:
         if a < start < b:
             start = a if end - a <= max_len + 1 else b
-        if a < end < b and b - end < 1.5:
+        if not snapped_end and a < end < b and b - end < 1.5:
             end = min(dur, b + 0.25)
+            snapped_end = True
+    end = min(end, start + max_len + 0.5)                      # hard cap, whatever happened above
     if end - start < min_len:                                   # too short to follow: add lead-in
         start = max(0.0, end - min_len)
     # cut dead air before the payoff: no speech, quiet, nothing happening
@@ -1869,8 +1872,16 @@ def gemini_model(key, cfg):
     if _GEMINI_MODEL:
         return _GEMINI_MODEL[0]
     r = requests.get(f"{GEMINI_URL}/models", params={"key": key, "pageSize": 200}, timeout=30)
-    names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+    try:
+        listed = r.json().get("models", [])
+    except Exception:
+        listed = []
+    names = [m["name"].split("/")[-1] for m in listed
              if "generateContent" in m.get("supportedGenerationMethods", [])]
+    if not names:
+        log(f"  (Gemini model list failed: HTTP {r.status_code} {r.text[:160]!r} - trying known names)")
+        _GEMINI_MODEL.append(cfg.get("gemini_fallback_model", "gemini-2.5-flash"))
+        return _GEMINI_MODEL[0]
     flash = [n for n in names if "flash" in n and not any(x in n for x in ("lite", "image", "tts", "live",
                                                                              "audio", "thinking", "exp"))]
     if not flash:
