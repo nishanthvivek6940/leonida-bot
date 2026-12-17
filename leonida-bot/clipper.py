@@ -2236,8 +2236,52 @@ def post_text(clip, cfg):
     }
 
 
-def upload_short(yt, video_path, clip, cfg):
+def yt_safe(text, limit):
+    """YouTube refuses a title or description with < or > in it (Twitch titles often have "<3"),
+    control characters, or too many bytes. Clean it so the upload goes through."""
+    text = str(text or "").replace("<3", "\u2764\ufe0f").replace("<", "").replace(">", "")
+    text = "".join(ch for ch in text if ch in "\n\t" or ord(ch) >= 32)
+    while len(text.encode("utf-8")) > limit:
+        text = text[:-1]
+    return text.strip()
+
+
+def yt_snippet(title, description, tags):
+    clean_tags, total = [], 0
+    for t in tags:
+        t = yt_safe(t, 100).replace(",", " ").strip()
+        if t and total + len(t) + 1 <= 450:
+            clean_tags.append(t)
+            total += len(t) + 1
+    return {"title": yt_safe(title, 100) or "Funny stream moment #shorts",
+            "description": yt_safe(description, 4900), "tags": clean_tags, "categoryId": "20"}
+
+
+def yt_insert(yt, video_path, snippet, cfg):
+    """Upload; if YouTube still rejects the text, try once more with a plain one."""
     from googleapiclient.http import MediaFileUpload
+    from googleapiclient.errors import HttpError, ResumableUploadError
+    status = {"privacyStatus": cfg.get("privacy", "public"), "selfDeclaredMadeForKids": False}
+    for attempt in (0, 1):
+        body = {"snippet": snippet, "status": status}
+        media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True)
+        req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+        try:
+            resp = None
+            while resp is None:
+                _, resp = req.next_chunk()
+            return resp["id"]
+        except (HttpError, ResumableUploadError) as e:
+            msg = str(e)
+            if attempt or not re.search(r"invalid(Description|Title|Tags)", msg):
+                raise
+            log(f"  (YouTube rejected the text, retrying with a plain one: {msg[:160]})")
+            plain = re.sub(r"[^\w\s#|!?.,'@:/-]", "", snippet["title"]).strip() or "Funny stream moment"
+            snippet = {"title": plain[:100], "description": "All credit to the streamer. #shorts",
+                       "tags": [], "categoryId": "20"}
+
+
+def upload_short(yt, video_path, clip, cfg):
 
     t = post_text(clip, cfg)
     # first 3 hashtags show above the title on YouTube, so most important first
@@ -2253,24 +2297,7 @@ def upload_short(yt, video_path, clip, cfg):
     search_tags = [st, f"{st} funny moments", f"{st} clips", "twitch clips", "streamer funny moments",
                    "funny stream moments"] + ([f"{st} {g}", f"{g} funny moments", g] if g else [])
 
-    body = {
-        "snippet": {
-            "title": t["title"],
-            "description": description,
-            "tags": search_tags,
-            "categoryId": "20",
-        },
-        "status": {
-            "privacyStatus": cfg.get("privacy", "public"),
-            "selfDeclaredMadeForKids": False,
-        },
-    }
-    media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True)
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
-    resp = None
-    while resp is None:
-        _, resp = req.next_chunk()
-    return resp["id"]
+    return yt_insert(yt, video_path, yt_snippet(t["title"], description, search_tags), cfg)
 
 
 # ---------------- Instagram Reels ----------------
@@ -2847,18 +2874,7 @@ def compilation_text(name, login, clips, cfg):
 
 
 def upload_compilation(yt, video_path, text, cfg):
-    from googleapiclient.http import MediaFileUpload
-    body = {
-        "snippet": {"title": text["title"], "description": text["description"],
-                    "tags": text["tags"], "categoryId": "20"},
-        "status": {"privacyStatus": cfg.get("privacy", "public"), "selfDeclaredMadeForKids": False},
-    }
-    media = MediaFileUpload(str(video_path), chunksize=-1, resumable=True)
-    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
-    resp = None
-    while resp is None:
-        _, resp = req.next_chunk()
-    return resp["id"]
+    return yt_insert(yt, video_path, yt_snippet(text["title"], text["description"], text["tags"]), cfg)
 
 
 def run_compilation(cfg, history, dry_run):
