@@ -1891,10 +1891,15 @@ def gemini_model(key, cfg):
     def ver(n):
         m = re.search(r"gemini-(\d+(?:\.\d+)?)", n)
         return (float(m.group(1)) if m else 0, "preview" not in n, "latest" in n)
-    best = max(flash, key=ver)
-    _GEMINI_MODEL.append(best)
-    log(f"  Gemini model: {best}")
-    return best
+    ranked = sorted(set(flash), key=ver, reverse=True)
+    # backups for when the newest one is overloaded (503) or slow: older flash, then flash-lite
+    lite = sorted({n for n in names if "flash-lite" in n and not any(x in n for x in ("image", "tts", "live", "audio"))},
+                  key=ver, reverse=True)
+    stable = [n for n in ranked if "preview" not in n]
+    oldest = stable[-1:] if stable and stable[-1] not in ranked[:3] else []   # older models are often less busy
+    _GEMINI_MODEL.extend(ranked[:3] + oldest + lite[:1])
+    log(f"  Gemini model: {_GEMINI_MODEL[0]} (backups: {', '.join(_GEMINI_MODEL[1:]) or 'none'})")
+    return _GEMINI_MODEL[0]
 
 
 def gemini_judge(raw, info, cfg):
@@ -1922,8 +1927,26 @@ def gemini_judge(raw, info, cfg):
             {"inline_data": {"mime_type": "video/mp4", "data": base64.b64encode(data).decode()}},
             {"text": info}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"}}
-    r = requests.post(f"{GEMINI_URL}/models/{model}:generateContent", params={"key": key},
-                      json=body, timeout=180)
+    tries = [model] + [m for m in _GEMINI_MODEL if m != model]
+    r, err = None, ""
+    for k, name in enumerate(tries):
+        try:
+            r = requests.post(f"{GEMINI_URL}/models/{name}:generateContent", params={"key": key},
+                              json=body, timeout=cfg.get("gemini_timeout", 90))
+        except requests.RequestException as e:
+            r, err = None, f"{name}: {str(e)[:80]}"
+            continue
+        if r.status_code in (429, 500, 502, 503, 504) or (r.status_code == 404 and k + 1 < len(tries)):
+            err = f"{name}: HTTP {r.status_code}"
+            continue
+        if k and name in _GEMINI_MODEL:            # a backup worked - use it first from now on
+            _GEMINI_MODEL.remove(name)
+            _GEMINI_MODEL.insert(0, name)
+            log(f"  (Gemini {tries[0]} was busy, switched to {name})")
+        break
+    if r is None or r.status_code in (500, 502, 503, 504):
+        _HISTORY["gemini_pause_until"] = time.time() + 900   # don't burn the run's 40 minutes waiting
+        raise RuntimeError(f"Gemini busy on every model ({err}) - skipping it for 15 min")
     if r.status_code == 429:
         _HISTORY["gemini_pause_until"] = time.time() + 3600
         raise RuntimeError("Gemini free limit hit (429) - pausing it for an hour")
