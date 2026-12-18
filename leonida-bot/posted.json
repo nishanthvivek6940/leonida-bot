@@ -159,11 +159,11 @@
     "TangentialHeartlessCheeseJKanStyle-JBE7728Wcgwg0QSx",
     "CoyHumbleBeaverSMOrc-qr6Qo7X4tVZj-q7E",
     "FrailIncredulousJayRiPepperonis-QUSxK385Gw1Edgfd",
-    "PluckyResourcefulTapirAliens-60QEU_YTsNBuwCwp"
+    "PluckyResourcefulTapirAliens-60QEU_YTsNBuwCwp",
+    "CleanSpunkyGiraffeDAESuppy-gS5WTl6zgkIyJM8k"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-28T23:03:42.652744+00:00",
     "2026-11-29T23:05:24.269152+00:00",
     "2026-11-30T22:22:12.769051+00:00",
     "2026-12-01T02:12:51.643464+00:00",
@@ -222,17 +222,12 @@
     "2026-12-16T04:02:30.507530+00:00",
     "2026-12-16T15:44:07.264015+00:00",
     "2026-12-16T23:23:58.964227+00:00",
-    "2026-12-17T17:49:56.246285+00:00"
+    "2026-12-17T17:49:56.246285+00:00",
+    "2026-12-18T16:04:06.001525+00:00"
   ],
   "ai_calls": [
-    "2026-12-17T11:01:47.533478+00:00",
-    "2026-12-17T11:03:05.183223+00:00",
-    "2026-12-17T11:05:36.562615+00:00",
-    "2026-12-17T11:06:49.102713+00:00",
-    "2026-12-17T11:08:20.491861+00:00",
-    "2026-12-17T11:10:20.256231+00:00",
-    "2026-12-17T11:11:39.084184+00:00",
-    "2026-12-17T17:49:41.643036+00:00"
+    "2026-12-17T17:49:41.643036+00:00",
+    "2026-12-18T16:03:56.640193+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -502,16 +497,12 @@
     "TrappedToughKathyArgieB8-1OmVPd4V3n-L02_g",
     "SwissInterestingHumanPogChamp-O2DSylLzVdT1CNdL",
     "SpikySnappyNostrilPMSTwin-SXgr4w7YzZ8ouIU0",
-    "WrongAlertStingrayKeepo-1pTQ9-yh-PjW3GCA"
+    "WrongAlertStingrayKeepo-1pTQ9-yh-PjW3GCA",
+    "SilkyHappyWoodcockPeanutButterJellyTime-hF1bw7uKL3Sbn7VQ",
+    "GracefulManlyHeronGrammarKing-vjTVN1e3QMcdsvlf",
+    "WimpyScrumptiousSnakeArgieB8-jjTUL-mncTTs6roO"
   ],
   "gemini_calls": [
-    "2026-12-17T11:01:47.449184+00:00",
-    "2026-12-17T11:03:05.101017+00:00",
-    "2026-12-17T11:05:36.475714+00:00",
-    "2026-12-17T11:06:48.987258+00:00",
-    "2026-12-17T11:08:20.408799+00:00",
-    "2026-12-17T11:10:20.100367+00:00",
-    "2026-12-17T11:11:38.971662+00:00",
     "2026-12-17T17:34:08.289577+00:00",
     "2026-12-17T17:36:21.846821+00:00",
     "2026-12-17T17:38:00.601280+00:00",
@@ -525,7 +516,11 @@
     "2026-12-18T08:23:35.596376+00:00",
     "2026-12-18T08:26:45.531288+00:00",
     "2026-12-18T08:29:51.561485+00:00",
-    "2026-12-18T08:31:43.098262+00:00"
+    "2026-12-18T08:31:43.098262+00:00",
+    "2026-12-18T15:49:22.457479+00:00",
+    "2026-12-18T15:54:54.267779+00:00",
+    "2026-12-18T16:00:42.964946+00:00",
+    "2026-12-18T16:03:35.195949+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -560,7 +555,8 @@
     "2958269581:466",
     "2959157269:102",
     "2960051141:246",
-    "2960051141:248"
+    "2960051141:248",
+    "2960051141:385"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -701,6 +697,46 @@
         "start": 24.0,
         "end": 43.0,
         "why": "CaseOh arguing with horror game text is mildly amusing but slow"
+      }
+    },
+    "WimpyScrumptiousSnakeArgieB8-jjTUL-mncTTs6roO": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 0.0,
+        "end": 44.0,
+        "why": "Just a long scripted game cutscene with virtually no streamer reaction"
+      }
+    },
+    "SilkyHappyWoodcockPeanutButterJellyTime-hF1bw7uKL3Sbn7VQ": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 30,
+        "end": 45,
+        "why": "Long boring gameplay with uninteresting dialogue."
+      }
+    },
+    "GracefulManlyHeronGrammarKing-vjTVN1e3QMcdsvlf": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 50,
+        "end": 78,
+        "why": "Streamer accidentally opens pause menu, nothing funny happens."
+      }
+    },
+    "CleanSpunkyGiraffeDAESuppy-gS5WTl6zgkIyJM8k": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 0,
+        "end": 6,
+        "why": "Wheelchair zombies rolling down the tunnel in a funny glitch"
       }
     }
   }
