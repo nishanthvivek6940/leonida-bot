@@ -495,7 +495,10 @@
     "CaringOutstandingDonkeyKeepo-JBL8P9uKVGIXkx5T",
     "KawaiiTastyLeopardGingerPower-nX6Iee1UQn7SwsQv",
     "RespectfulArbitraryWerewolfKappaClaus-spiEHVUNppoYm0eU",
-    "FlirtyCrunchyEggplantUWot-PjrB3Km04rZ2lpGG"
+    "FlirtyCrunchyEggplantUWot-PjrB3Km04rZ2lpGG",
+    "WildCredulousAlmondSmoocherZ-8Ak9OZXikp5EoGZT",
+    "AlertRichSrirachaOMGScoots-7zu9jOWjf547ZXFZ",
+    "BlushingIntelligentTrayBudStar-p-dyIfNVTEaVntks"
   ],
   "gemini_calls": [
     "2026-12-17T11:01:47.449184+00:00",
@@ -511,7 +514,10 @@
     "2026-12-17T17:39:34.049384+00:00",
     "2026-12-17T17:41:07.277353+00:00",
     "2026-12-17T17:44:22.574870+00:00",
-    "2026-12-17T17:47:50.645754+00:00"
+    "2026-12-17T17:47:50.645754+00:00",
+    "2026-12-18T01:33:05.823809+00:00",
+    "2026-12-18T01:35:23.842822+00:00",
+    "2026-12-18T01:38:30.214091+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -617,6 +623,36 @@
         "start": 1,
         "end": 81,
         "why": "Streamer gets terrified playing a spooky game, rambling about fears."
+      }
+    },
+    "AlertRichSrirachaOMGScoots-7zu9jOWjf547ZXFZ": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 8.7,
+        "why": "Just standard driving commentary on dashcam clips with no punchline."
+      }
+    },
+    "WildCredulousAlmondSmoocherZ-8Ak9OZXikp5EoGZT": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 0.0,
+        "end": 82.0,
+        "why": "Normal gameplay with low energy commentary and no funny punchline"
+      }
+    },
+    "BlushingIntelligentTrayBudStar-p-dyIfNVTEaVntks": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 52.0,
+        "why": "Normal gameplay quiz with no punchline or funny reaction."
       }
     }
   }
