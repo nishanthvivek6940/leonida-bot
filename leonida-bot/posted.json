@@ -500,16 +500,11 @@
     "WrongAlertStingrayKeepo-1pTQ9-yh-PjW3GCA",
     "SilkyHappyWoodcockPeanutButterJellyTime-hF1bw7uKL3Sbn7VQ",
     "GracefulManlyHeronGrammarKing-vjTVN1e3QMcdsvlf",
-    "WimpyScrumptiousSnakeArgieB8-jjTUL-mncTTs6roO"
+    "WimpyScrumptiousSnakeArgieB8-jjTUL-mncTTs6roO",
+    "CogentProtectiveAlmondMikeHogu-kUPYM8dP8bQ6GnCe",
+    "EnjoyablePleasantCaribouYouWHY-SRXgGEuJqMgnyCAe"
   ],
   "gemini_calls": [
-    "2026-12-17T17:34:08.289577+00:00",
-    "2026-12-17T17:36:21.846821+00:00",
-    "2026-12-17T17:38:00.601280+00:00",
-    "2026-12-17T17:39:34.049384+00:00",
-    "2026-12-17T17:41:07.277353+00:00",
-    "2026-12-17T17:44:22.574870+00:00",
-    "2026-12-17T17:47:50.645754+00:00",
     "2026-12-18T01:33:05.823809+00:00",
     "2026-12-18T01:35:23.842822+00:00",
     "2026-12-18T01:38:30.214091+00:00",
@@ -520,7 +515,9 @@
     "2026-12-18T15:49:22.457479+00:00",
     "2026-12-18T15:54:54.267779+00:00",
     "2026-12-18T16:00:42.964946+00:00",
-    "2026-12-18T16:03:35.195949+00:00"
+    "2026-12-18T16:03:35.195949+00:00",
+    "2026-12-19T00:35:45.640582+00:00",
+    "2026-12-19T00:39:02.037675+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -737,6 +734,26 @@
         "start": 0,
         "end": 6,
         "why": "Wheelchair zombies rolling down the tunnel in a funny glitch"
+      }
+    },
+    "CogentProtectiveAlmondMikeHogu-kUPYM8dP8bQ6GnCe": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 26.5,
+        "end": 48.0,
+        "why": "Long monologue over a paused game screen with no punchline."
+      }
+    },
+    "EnjoyablePleasantCaribouYouWHY-SRXgGEuJqMgnyCAe": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 60.5,
+        "why": "Streamer just talks about a game plot twist on a paused screen."
       }
     }
   }
