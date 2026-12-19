@@ -508,13 +508,11 @@
     "TenaciousCrowdedRadicchioTebowing-aGfqOLuo0f_ynb7m",
     "PhilanthropicCallousPeppermintChocolateRain-stWzA7VssmSK_Wa9",
     "CreativeColdbloodedFerretThisIsSparta-w_56iWvyZDdm-Y00",
-    "MotionlessBoredSaladUncleNox-azFWlGYrBpvTtlgr"
+    "MotionlessBoredSaladUncleNox-azFWlGYrBpvTtlgr",
+    "BlightedCooperativeFalconDansGame-_pCNm5djhh_Tcc5l",
+    "BovineSmilingIcecreamKappaWealth-B5rPbZACmJKs3xHe"
   ],
   "gemini_calls": [
-    "2026-12-18T15:49:22.457479+00:00",
-    "2026-12-18T15:54:54.267779+00:00",
-    "2026-12-18T16:00:42.964946+00:00",
-    "2026-12-18T16:03:35.195949+00:00",
     "2026-12-19T00:35:45.640582+00:00",
     "2026-12-19T00:39:02.037675+00:00",
     "2026-12-19T06:19:08.138117+00:00",
@@ -522,7 +520,9 @@
     "2026-12-19T06:26:49.259607+00:00",
     "2026-12-19T06:28:29.082896+00:00",
     "2026-12-19T12:34:30.956816+00:00",
-    "2026-12-19T12:39:36.736484+00:00"
+    "2026-12-19T12:39:36.736484+00:00",
+    "2026-12-19T17:42:37.726846+00:00",
+    "2026-12-19T17:46:24.062232+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -819,6 +819,26 @@
         "start": 0,
         "end": 82,
         "why": "Streamer sings a Christmas song while playing a game, lacks punchline."
+      }
+    },
+    "BlightedCooperativeFalconDansGame-_pCNm5djhh_Tcc5l": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 6,
+        "start": 30.0,
+        "end": 42.0,
+        "why": "Streamer barely reacts while silently eating during a viral road rage clip."
+      }
+    },
+    "BovineSmilingIcecreamKappaWealth-B5rPbZACmJKs3xHe": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 23.0,
+        "why": "Streamer just makes repetitive sounds and starts up a normal game."
       }
     }
   }
