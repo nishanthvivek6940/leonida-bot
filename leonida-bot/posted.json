@@ -506,13 +506,11 @@
     "GrossTallEggnogBuddhaBar-lj4n62xZNI3AvMcl",
     "HelpfulHedonisticSoybeanOptimizePrime-TrbQsxSZ-trCnW-l",
     "TenaciousCrowdedRadicchioTebowing-aGfqOLuo0f_ynb7m",
-    "PhilanthropicCallousPeppermintChocolateRain-stWzA7VssmSK_Wa9"
+    "PhilanthropicCallousPeppermintChocolateRain-stWzA7VssmSK_Wa9",
+    "CreativeColdbloodedFerretThisIsSparta-w_56iWvyZDdm-Y00",
+    "MotionlessBoredSaladUncleNox-azFWlGYrBpvTtlgr"
   ],
   "gemini_calls": [
-    "2026-12-18T08:23:35.596376+00:00",
-    "2026-12-18T08:26:45.531288+00:00",
-    "2026-12-18T08:29:51.561485+00:00",
-    "2026-12-18T08:31:43.098262+00:00",
     "2026-12-18T15:49:22.457479+00:00",
     "2026-12-18T15:54:54.267779+00:00",
     "2026-12-18T16:00:42.964946+00:00",
@@ -522,7 +520,9 @@
     "2026-12-19T06:19:08.138117+00:00",
     "2026-12-19T06:24:17.379355+00:00",
     "2026-12-19T06:26:49.259607+00:00",
-    "2026-12-19T06:28:29.082896+00:00"
+    "2026-12-19T06:28:29.082896+00:00",
+    "2026-12-19T12:34:30.956816+00:00",
+    "2026-12-19T12:39:36.736484+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -799,6 +799,26 @@
         "start": 0,
         "end": 42,
         "why": "just talking and walking around a house playing roblox"
+      }
+    },
+    "CreativeColdbloodedFerretThisIsSparta-w_56iWvyZDdm-Y00": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 9,
+        "start": 40,
+        "end": 48,
+        "why": "Caseoh questions the absurd NPC dialogue about a creepy wax figure."
+      }
+    },
+    "MotionlessBoredSaladUncleNox-azFWlGYrBpvTtlgr": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 82,
+        "why": "Streamer sings a Christmas song while playing a game, lacks punchline."
       }
     }
   }
