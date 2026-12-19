@@ -510,7 +510,8 @@
     "CreativeColdbloodedFerretThisIsSparta-w_56iWvyZDdm-Y00",
     "MotionlessBoredSaladUncleNox-azFWlGYrBpvTtlgr",
     "BlightedCooperativeFalconDansGame-_pCNm5djhh_Tcc5l",
-    "BovineSmilingIcecreamKappaWealth-B5rPbZACmJKs3xHe"
+    "BovineSmilingIcecreamKappaWealth-B5rPbZACmJKs3xHe",
+    "BusyPopularWrenchMcaT-EX1qLGp4vz-h8X5v"
   ],
   "gemini_calls": [
     "2026-12-19T00:35:45.640582+00:00",
@@ -522,7 +523,8 @@
     "2026-12-19T12:34:30.956816+00:00",
     "2026-12-19T12:39:36.736484+00:00",
     "2026-12-19T17:42:37.726846+00:00",
-    "2026-12-19T17:46:24.062232+00:00"
+    "2026-12-19T17:46:24.062232+00:00",
+    "2026-12-19T21:26:22.941621+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -839,6 +841,16 @@
         "start": 0.0,
         "end": 23.0,
         "why": "Streamer just makes repetitive sounds and starts up a normal game."
+      }
+    },
+    "BusyPopularWrenchMcaT-EX1qLGp4vz-h8X5v": {
+      "w0": 2,
+      "d": {
+        "funny": 0,
+        "standalone": 1,
+        "start": 56,
+        "end": 81,
+        "why": "Boring compilation clip of dashcam fails with no funny streamer reaction"
       }
     }
   }
