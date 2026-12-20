@@ -511,20 +511,20 @@
     "MotionlessBoredSaladUncleNox-azFWlGYrBpvTtlgr",
     "BlightedCooperativeFalconDansGame-_pCNm5djhh_Tcc5l",
     "BovineSmilingIcecreamKappaWealth-B5rPbZACmJKs3xHe",
-    "BusyPopularWrenchMcaT-EX1qLGp4vz-h8X5v"
+    "BusyPopularWrenchMcaT-EX1qLGp4vz-h8X5v",
+    "BelovedShakingKeyboardAsianGlow-ot6PiC0hl7EvLRfv",
+    "DifficultBillowingWaffleLitFam-rUdzW3WWSFgx1dxx",
+    "SeductiveCarelessMoonArsonNoSexy-Nhj6ByS2keTEf1DY"
   ],
   "gemini_calls": [
-    "2026-12-19T00:35:45.640582+00:00",
-    "2026-12-19T00:39:02.037675+00:00",
-    "2026-12-19T06:19:08.138117+00:00",
-    "2026-12-19T06:24:17.379355+00:00",
-    "2026-12-19T06:26:49.259607+00:00",
-    "2026-12-19T06:28:29.082896+00:00",
     "2026-12-19T12:34:30.956816+00:00",
     "2026-12-19T12:39:36.736484+00:00",
     "2026-12-19T17:42:37.726846+00:00",
     "2026-12-19T17:46:24.062232+00:00",
-    "2026-12-19T21:26:22.941621+00:00"
+    "2026-12-19T21:26:22.941621+00:00",
+    "2026-12-20T06:27:43.109460+00:00",
+    "2026-12-20T06:31:40.066984+00:00",
+    "2026-12-20T06:33:54.728658+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -851,6 +851,36 @@
         "start": 56,
         "end": 81,
         "why": "Boring compilation clip of dashcam fails with no funny streamer reaction"
+      }
+    },
+    "SeductiveCarelessMoonArsonNoSexy-Nhj6ByS2keTEf1DY": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 3,
+        "end": 18,
+        "why": "Streamer talks about a scary game with no visual punchline."
+      }
+    },
+    "DifficultBillowingWaffleLitFam-rUdzW3WWSFgx1dxx": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 32,
+        "end": 50,
+        "why": "Caseoh gets creeped out by a spooky game character turning."
+      }
+    },
+    "BelovedShakingKeyboardAsianGlow-ot6PiC0hl7EvLRfv": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 32,
+        "end": 44,
+        "why": "Streamer is surprised by NPC talking from far away."
       }
     }
   }
