@@ -520,16 +520,18 @@
     "TawdryMushyPangolinDoggo-KRban3hX1wvYUaMQ",
     "ColdChillyCrowThisIsSparta-bWJ0G5_IWy--msdr",
     "BlazingMagnificentJellyfishPMSTwin-o5r9OeDFoPtGsXDa",
-    "SavageNastyMagePeoplesChamp-Y3lnvfQMrbolp07U"
+    "SavageNastyMagePeoplesChamp-Y3lnvfQMrbolp07U",
+    "MoralRealWasabiBlargNaut-6A-5Q85bEVkzYSLu",
+    "ScrumptiousVainMarjoramLitty-nUZ5w70BSNGZlZLV"
   ],
   "gemini_calls": [
-    "2026-12-20T13:26:17.931859+00:00",
-    "2026-12-20T13:28:24.550568+00:00",
     "2026-12-21T09:01:35.494242+00:00",
     "2026-12-21T09:03:19.014859+00:00",
     "2026-12-21T09:05:10.115051+00:00",
     "2026-12-21T09:06:33.342326+00:00",
-    "2026-12-21T09:09:33.028635+00:00"
+    "2026-12-21T09:09:33.028635+00:00",
+    "2026-12-21T19:05:04.472382+00:00",
+    "2026-12-21T19:09:18.158938+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -957,6 +959,26 @@
         "start": 39,
         "end": 81,
         "why": "Zombies doing Thriller dance with hilarious commentary leading to plot twist."
+      }
+    },
+    "ScrumptiousVainMarjoramLitty-nUZ5w70BSNGZlZLV": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 82.0,
+        "why": "Streamer is silent throughout normal, slow gameplay dialogue."
+      }
+    },
+    "MoralRealWasabiBlargNaut-6A-5Q85bEVkzYSLu": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 12.5,
+        "end": 22.5,
+        "why": "Just standard gameplay walkthrough commentary with no funny punchline."
       }
     }
   }
