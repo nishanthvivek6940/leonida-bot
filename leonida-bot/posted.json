@@ -160,11 +160,11 @@
     "CoyHumbleBeaverSMOrc-qr6Qo7X4tVZj-q7E",
     "FrailIncredulousJayRiPepperonis-QUSxK385Gw1Edgfd",
     "PluckyResourcefulTapirAliens-60QEU_YTsNBuwCwp",
-    "CleanSpunkyGiraffeDAESuppy-gS5WTl6zgkIyJM8k"
+    "CleanSpunkyGiraffeDAESuppy-gS5WTl6zgkIyJM8k",
+    "ImpossibleFastPeachBudStar-0roXkwd_Hb2qFB61"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-11-29T23:05:24.269152+00:00",
     "2026-11-30T22:22:12.769051+00:00",
     "2026-12-01T02:12:51.643464+00:00",
     "2026-12-01T13:26:39.513623+00:00",
@@ -223,11 +223,11 @@
     "2026-12-16T15:44:07.264015+00:00",
     "2026-12-16T23:23:58.964227+00:00",
     "2026-12-17T17:49:56.246285+00:00",
-    "2026-12-18T16:04:06.001525+00:00"
+    "2026-12-18T16:04:06.001525+00:00",
+    "2026-12-21T09:10:15.552458+00:00"
   ],
   "ai_calls": [
-    "2026-12-17T17:49:41.643036+00:00",
-    "2026-12-18T16:03:56.640193+00:00"
+    "2026-12-21T09:10:05.535695+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -516,17 +516,20 @@
     "DifficultBillowingWaffleLitFam-rUdzW3WWSFgx1dxx",
     "SeductiveCarelessMoonArsonNoSexy-Nhj6ByS2keTEf1DY",
     "SnappyLovelyEggnogDatBoi-Ibb-KVhrwvM7hx69",
-    "RelievedGlutenFreeShrewGingerPower-VCRvB5t9hEnFQOmo"
+    "RelievedGlutenFreeShrewGingerPower-VCRvB5t9hEnFQOmo",
+    "TawdryMushyPangolinDoggo-KRban3hX1wvYUaMQ",
+    "ColdChillyCrowThisIsSparta-bWJ0G5_IWy--msdr",
+    "BlazingMagnificentJellyfishPMSTwin-o5r9OeDFoPtGsXDa",
+    "SavageNastyMagePeoplesChamp-Y3lnvfQMrbolp07U"
   ],
   "gemini_calls": [
-    "2026-12-19T17:42:37.726846+00:00",
-    "2026-12-19T17:46:24.062232+00:00",
-    "2026-12-19T21:26:22.941621+00:00",
-    "2026-12-20T06:27:43.109460+00:00",
-    "2026-12-20T06:31:40.066984+00:00",
-    "2026-12-20T06:33:54.728658+00:00",
     "2026-12-20T13:26:17.931859+00:00",
-    "2026-12-20T13:28:24.550568+00:00"
+    "2026-12-20T13:28:24.550568+00:00",
+    "2026-12-21T09:01:35.494242+00:00",
+    "2026-12-21T09:03:19.014859+00:00",
+    "2026-12-21T09:05:10.115051+00:00",
+    "2026-12-21T09:06:33.342326+00:00",
+    "2026-12-21T09:09:33.028635+00:00"
   ],
   "gemini_pause_until": 1796714501.7047596,
   "focus_turn": 0,
@@ -562,7 +565,8 @@
     "2959157269:102",
     "2960051141:246",
     "2960051141:248",
-    "2960051141:385"
+    "2960051141:385",
+    "2960051141:387"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -903,6 +907,56 @@
         "start": 0,
         "end": 27,
         "why": "Streamer is just talking in menus, nothing actually happens."
+      }
+    },
+    "ColdChillyCrowThisIsSparta-bWJ0G5_IWy--msdr": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 8,
+        "start": 0,
+        "end": 72,
+        "why": "Bizarre creepy Santa spider game menu looping audio"
+      }
+    },
+    "TawdryMushyPangolinDoggo-KRban3hX1wvYUaMQ": {
+      "w0": 2,
+      "d": {
+        "funny": 9,
+        "standalone": 9,
+        "start": 0,
+        "end": 4,
+        "why": "Streamer's face appears unexpectedly as a painting in a horror game"
+      }
+    },
+    "BlazingMagnificentJellyfishPMSTwin-o5r9OeDFoPtGsXDa": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 6,
+        "end": 12,
+        "why": "Streamer complains about the in-game radio music changing randomly."
+      }
+    },
+    "SavageNastyMagePeoplesChamp-Y3lnvfQMrbolp07U": {
+      "w0": 2,
+      "d": {
+        "funny": 0,
+        "standalone": 1,
+        "start": 0,
+        "end": 52,
+        "why": "Streamer just sitting silently in the dark during end credits."
+      }
+    },
+    "ImpossibleFastPeachBudStar-0roXkwd_Hb2qFB61": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 39,
+        "end": 81,
+        "why": "Zombies doing Thriller dance with hilarious commentary leading to plot twist."
       }
     }
   }
