@@ -526,13 +526,16 @@
     "BlazingMagnificentJellyfishPMSTwin-o5r9OeDFoPtGsXDa",
     "SavageNastyMagePeoplesChamp-Y3lnvfQMrbolp07U",
     "MoralRealWasabiBlargNaut-6A-5Q85bEVkzYSLu",
-    "ScrumptiousVainMarjoramLitty-nUZ5w70BSNGZlZLV"
+    "ScrumptiousVainMarjoramLitty-nUZ5w70BSNGZlZLV",
+    "CalmAbstemiousGrouseCoolCat-BCSXAjlqCXPsNlM2",
+    "TenuousPlayfulCasetteCeilingCat-mw5ntUYsEjSqr8-8"
   ],
   "gemini_calls": [
-    "2026-12-21T09:09:33.028635+00:00",
     "2026-12-21T19:05:04.472382+00:00",
     "2026-12-21T19:09:18.158938+00:00",
-    "2026-12-22T09:00:25.237040+00:00"
+    "2026-12-22T09:00:25.237040+00:00",
+    "2026-12-22T16:52:45.806481+00:00",
+    "2026-12-22T16:54:22.311763+00:00"
   ],
   "gemini_pause_until": 1797930938.6313715,
   "focus_turn": 0,
@@ -983,6 +986,26 @@
         "start": 12.5,
         "end": 22.5,
         "why": "Just standard gameplay walkthrough commentary with no funny punchline."
+      }
+    },
+    "TenuousPlayfulCasetteCeilingCat-mw5ntUYsEjSqr8-8": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 9,
+        "start": 18,
+        "end": 37,
+        "why": "Grey car just drives away after crash, streamer baffled."
+      }
+    },
+    "CalmAbstemiousGrouseCoolCat-BCSXAjlqCXPsNlM2": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 7,
+        "start": 30.5,
+        "end": 49.8,
+        "why": "Caseoh refuses to face the entity, panicking over no-clipped furniture."
       }
     }
   }
