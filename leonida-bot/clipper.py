@@ -2586,6 +2586,7 @@ def post_everywhere(yt, short, clip, cfg, history):
         raise
     log(f"uploaded: https://youtube.com/shorts/{vid}")
     clip["_yt"] = f"https://youtube.com/shorts/{vid}"
+    remember_upload(history, vid, clip.get("_login") or clip.get("broadcaster_name", ""))
     history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
     history["posted_clip_ids"].append(clip["id"])        # mark it NOW, so nothing can ever post it twice
     remember_moments(history, [clip])
@@ -2700,6 +2701,72 @@ def dedupe_moments(clips, history):
 def remember_moments(history, clips):
     keys = [k for k in (moment_key(c) for c in clips) if k]
     history["posted_moments"] = (history.get("posted_moments", []) + keys)[-2000:]
+
+
+def channel_stats(cfg):
+    """Views of the channel's latest Shorts, from its public feed: [(video id, title, published, views)]."""
+    import xml.etree.ElementTree as ET
+    cid = cfg.get("youtube_channel_id")
+    if not cid:
+        return []
+    r = requests.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": cid}, timeout=30,
+                     headers={"User-Agent": "Mozilla/5.0"})
+    r.raise_for_status()
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "media": "http://search.yahoo.com/mrss/"}
+    out = []
+    for e in ET.fromstring(r.content).findall("a:entry", ns):
+        vid = e.findtext("yt:videoId", "", ns)
+        title = e.findtext("a:title", "", ns)
+        pub = datetime.fromisoformat(e.findtext("a:published", "", ns).replace("Z", "+00:00"))
+        st = e.find("media:group/media:community/media:statistics", ns)
+        views = int(st.get("views", 0)) if st is not None else 0
+        out.append((vid, title, pub, views))
+    return out
+
+
+def rank_streamers(cfg, history):
+    """Order the streamers by how their Shorts are doing on OUR channel lately, best first.
+    Every few posts one slot goes to someone else, so a new streamer can earn a spot."""
+    pool = list(cfg.get("focus_streamers") or cfg.get("streamers", [])[:1])
+    try:
+        stats = channel_stats(cfg)
+    except Exception as e:
+        log(f"(couldn't read channel views: {str(e)[:120]} - using the list order)")
+        return pool
+    known = {u["id"]: u["who"] for u in history.get("uploads", [])}
+    names = {login: [login.lower().rstrip("_"), nice_name(login, cfg).lower()] for login in pool}
+    now = datetime.now(timezone.utc)
+    days = cfg.get("results_days", 10)
+    views = {login: [] for login in pool}
+    for vid, title, pub, v in stats:
+        age_h = (now - pub).total_seconds() / 3600
+        if age_h < cfg.get("results_min_age_hours", 12) or age_h > days * 24:
+            continue                                   # too new to judge, or too old to matter
+        who = known.get(vid) or next((l for l, ns in names.items()
+                                      if any(re.search(rf"\b{re.escape(n)}\b", title.lower()) for n in ns)), None)
+        if who in views:
+            views[who].append(v)
+    avg = {l: (sum(v) / len(v)) for l, v in views.items() if v}
+    tried = sorted(avg, key=lambda l: -avg[l])
+    untried = [l for l in pool if l not in avg]
+    order = tried + untried
+    log("results last %d days: %s" % (days, ", ".join(f"{nice_name(l, cfg)} {avg[l]:.0f} avg ({len(views[l])})"
+                                                       for l in tried) or "no data yet"))
+    # every Nth post, let the next streamer in line go first (a test slot), so others can prove themselves
+    every = cfg.get("test_slot_every", 4)
+    others = [l for l in order if l != order[0]] if order else []
+    if others and every and len(history.get("upload_times", [])) % every == every - 1:
+        pick = others[history.get("focus_turn", 0) % len(others)]
+        history["focus_turn"] = history.get("focus_turn", 0) + 1
+        log(f"test slot: {nice_name(pick, cfg)} goes first this time")
+        order = [pick] + [l for l in order if l != pick]
+    return order
+
+
+def remember_upload(history, vid, who):
+    history["uploads"] = (history.get("uploads", []) + [{"id": vid, "who": who.lower(),
+                          "at": datetime.now(timezone.utc).isoformat()}])[-200:]
 
 
 def nice_name(login, cfg):
@@ -2958,11 +3025,8 @@ def run_compilation(cfg, history, dry_run):
     done = set(history["posted_clip_ids"]) | set(history.get("skipped_clip_ids", []))
     want = cfg.get("compilation_size", 3)
     need = cfg.get("compilation_min_parts", 3)
-    focus = cfg.get("focus_streamers") or cfg.get("streamers", [])[:1]
-    # the main streamer (first in the list) gets first look every run; the rest take turns after
-    main, rest = focus[:1], focus[1:]
-    start = history.get("focus_turn", 0) % max(1, len(rest))
-    order = main + rest[start:] + rest[:start]
+    # whoever's Shorts are doing best on the channel goes first; the rest follow by results
+    order = rank_streamers(cfg, history)
     budget = cfg.get("judge_budget_minutes", 24) * 60
     for k, login in enumerate(order):
         if k and time.time() - RUN_STARTED > budget:
@@ -2970,6 +3034,8 @@ def run_compilation(cfg, history, dry_run):
             break
         name = nice_name(login, cfg)
         clips = [c for c in fetch_streamer_clips(cfg, token, login) if c["id"] not in done]
+        for c in clips:
+            c["_login"] = login
         clips = dedupe_moments(clips, history)
         log(f"{name}: {len(clips)} fresh moments this week")
         if not clips:
@@ -2985,8 +3051,6 @@ def run_compilation(cfg, history, dry_run):
                     history.setdefault("skipped_clip_ids", []).append(c["id"])
                 raw.unlink(missing_ok=True)
         log(f"{name}: {len(funny)} of {len(scored)} judged funny")
-        if k:
-            history["focus_turn"] = (rest.index(login) + 1) % max(1, len(rest))
         video, used, solo = None, [], None
         if len(funny) >= need:
             video, used = build_compilation(funny[:want], name, cfg, history)
@@ -3022,6 +3086,7 @@ def run_compilation(cfg, history, dry_run):
                 raise
             log(f"uploaded: https://youtube.com/shorts/{vid}")
             history["upload_times"] = (history.get("upload_times", []) + [datetime.now(timezone.utc).isoformat()])[-60:]
+            remember_upload(history, vid, login)
             history["posted_clip_ids"] += [c["id"] for c in used]
             remember_moments(history, used)
             save_history(history)
