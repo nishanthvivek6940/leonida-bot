@@ -79,5 +79,9 @@
   "judge_budget_minutes": 24,
   "judge_hard_stop_minutes": 30,
   "follow_card": true,
-  "channel_handle": "@clipnidia"
+  "channel_handle": "@clipnidia",
+  "youtube_channel_id": "UCc2WLxtI3R6IvsxXr-GaJfw",
+  "results_days": 10,
+  "results_min_age_hours": 12,
+  "test_slot_every": 4
 }
