@@ -529,16 +529,18 @@
     "BigFastCasetteShazBotstix-ogytDufWpas9p-0Y",
     "FrailJoyousBananaDAESuppy-SEzgbKzeasMGxRzO",
     "LachrymoseAcceptablePorpoise4Head-4QpLYVVjeQ_HgWJ9",
-    "DifferentStupidJackalMingLee-IdzJf76T6cYf_XtS"
+    "DifferentStupidJackalMingLee-IdzJf76T6cYf_XtS",
+    "IcyScrumptiousZebraUnSane-57rhYbBxXC6nB2Z6",
+    "AthleticComfortableKangarooBrainSlug-m03xXBnbuvh7EVJs"
   ],
   "gemini_calls": [
-    "2026-12-22T16:52:45.806481+00:00",
-    "2026-12-22T16:54:22.311763+00:00",
     "2026-12-22T22:04:01.499598+00:00",
     "2026-12-22T22:06:20.453973+00:00",
     "2026-12-23T02:29:03.382351+00:00",
     "2026-12-23T02:34:13.958101+00:00",
-    "2026-12-23T10:12:43.216475+00:00"
+    "2026-12-23T10:12:43.216475+00:00",
+    "2026-12-23T17:24:37.038541+00:00",
+    "2026-12-23T17:28:34.432795+00:00"
   ],
   "gemini_pause_until": 1798021693.8111606,
   "focus_turn": 0,
@@ -1050,6 +1052,26 @@
         "start": 2.0,
         "end": 25.0,
         "why": "Standard horror game commentary without any real punchline or funny scare."
+      }
+    },
+    "AthleticComfortableKangarooBrainSlug-m03xXBnbuvh7EVJs": {
+      "w0": 2,
+      "d": {
+        "funny": 0,
+        "standalone": 0,
+        "start": 0,
+        "end": 0,
+        "why": "Static menu screen with no audio or gameplay"
+      }
+    },
+    "IcyScrumptiousZebraUnSane-57rhYbBxXC6nB2Z6": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 2,
+        "start": 9.0,
+        "end": 20.0,
+        "why": "just streamer addressing chat situation without funny context"
       }
     }
   }
