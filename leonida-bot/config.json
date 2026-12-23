@@ -45,19 +45,39 @@
   "mode": "compilation",
   "layout": "split",
   "focus_streamers": [
-    "caseoh_"
+    "caseoh_",
+    "jynxzi",
+    "kaicenat",
+    "plaqueboymax",
+    "lacy",
+    "stableronaldo"
   ],
   "compilation_size": 3,
   "compilation_min_parts": 3,
-  "compilation_part_seconds": 9,
+  "compilation_part_seconds": 11,
   "compilation_lookback_hours": 168,
   "compilation_min_views": 500,
   "max_uploads_per_day": 3,
-  "min_hours_between_posts": 6,
+  "min_hours_between_posts": 5,
   "compilation_candidates": 7,
   "effects": true,
   "solo_fallback": true,
-  "solo_max_seconds": 20,
+  "solo_max_seconds": 30,
   "caption_words": 2,
-  "chat_signal": true
+  "chat_signal": true,
+  "streamer_names": {
+    "jynxzi": "Jynxzi",
+    "lacy": "Lacy",
+    "caseoh_": "CaseOh"
+  },
+  "solo_min_seconds": 10,
+  "punch_tail_seconds": 6,
+  "punch_lead_seconds": 6,
+  "punch_min_reaction": 2.0,
+  "ai_min_funny": 5,
+  "other_candidates": 5,
+  "judge_budget_minutes": 24,
+  "judge_hard_stop_minutes": 30,
+  "follow_card": true,
+  "channel_handle": "@clipnidia"
 }
