@@ -1030,7 +1030,7 @@ def funny_curve(rms, words, laughs, face, chat, bounds, window):
     return out
 
 
-def punch_plan(rms, words, curve, laughs, dur, cfg, max_len, bounds=None, min_len=None):
+def punch_plan(rms, words, curve, laughs, dur, cfg, max_len, bounds=None, min_len=None, chat=None):
     """The tightest piece that still lands the joke: a short lead-in, the payoff, the reaction.
     Returns (keep segments, payoff time in the original file)."""
     min_len = min_len or cfg.get("punch_min_seconds", 4)
@@ -1044,18 +1044,30 @@ def punch_plan(rms, words, curve, laughs, dur, cfg, max_len, bounds=None, min_le
     pay = (max(near, key=lambda i: rms[i]) if near else peak_i) * 0.1
     # reaction: keep going while they laugh / it stays lively, up to a cap
     top = curve[peak_i] or 1e-6
-    tail_cap = cfg.get("punch_tail_seconds", 4.0)
-    end = pay + 1.2
+    tail_cap = cfg.get("punch_tail_seconds", 6.0)
+    reach = pay + tail_cap + 3.0                                # furthest the ending may stretch
+    end = pay + cfg.get("punch_min_reaction", 2.0)              # always let the reaction land
     i = int(end * 10)
     while i < n and (i * 0.1 - pay) < tail_cap and curve[i] >= top * 0.45:
         i += 1
     end = max(end, i * 0.1)
-    for a, b in laughs or []:                                   # never cut a laugh off mid-way
-        if a <= end <= b:
-            end = min(b + 0.3, pay + tail_cap + 1.0)
+    if bounds:                                                  # the AI said where the joke ends
+        end = max(end, min(bounds[1], reach))
+    if chat:                                                    # chat still laughing = still funny
+        peak_c = max(chat.values() or [0])
+        for sec, cnt in chat.items():
+            if cnt >= max(2, 0.4 * peak_c) and pay <= sec <= pay + tail_cap:
+                end = max(end, sec + 1.0)
+    for _ in range(3):
+        for a, b in laughs or []:                               # never cut a laugh off mid-way
+            if a <= end <= b:
+                end = min(b + 0.3, reach)
+        for w, a, b in sorted(words or [], key=lambda x: x[1]):  # finish the sentence being said
+            if a <= end + 0.45 and b > end and b <= pay + tail_cap + 1.5:
+                end = b + 0.3
     end = min(dur, end)
     # lead-in: as short as it can be; the AI's start if we have one, else what fits the length
-    lead_max = cfg.get("punch_lead_seconds", 5.0)
+    lead_max = cfg.get("punch_lead_seconds", 6.0)
     start = max(0.0, end - max_len, pay - lead_max)
     if bounds:
         start = max(start, bounds[0] - 0.3)
@@ -1068,7 +1080,9 @@ def punch_plan(rms, words, curve, laughs, dur, cfg, max_len, bounds=None, min_le
         if not snapped_end and a < end < b and b - end < 1.5:
             end = min(dur, b + 0.25)
             snapped_end = True
-    end = min(end, start + max_len + 0.5)                      # hard cap, whatever happened above
+    if end - start > max_len + 0.5:                            # too long: trim the set-up, never the punchline
+        start = min(max(start, end - max_len - 0.5), max(0.0, pay - 1.5))
+        end = min(end, start + max_len + 0.5)
     if end - start < min_len:                                   # too short to follow: add lead-in
         start = max(0.0, end - min_len)
     # cut dead air before the payoff: no speech, quiet, nothing happening
@@ -1118,7 +1132,8 @@ def punch_cut(src, clip, cfg, max_len):
     if "_chat" not in clip:
         clip["_chat"] = chat_laughs(clip, cfg)
     curve = funny_curve(rms, words, laughs, face, clip.get("_chat"), clip.get("_bounds"), clip.get("_window"))
-    keep, pay = punch_plan(rms, words, curve, laughs, dur, cfg, max_len, clip.get("_bounds"))
+    keep, pay = punch_plan(rms, words, curve, laughs, dur, cfg, max_len, clip.get("_bounds"),
+                           cfg.get("punch_min_seconds"), clip.get("_chat"))
     # where the payoff ends up after the cuts
     t, payoff = 0.0, None
     for a, b in keep:
@@ -1861,6 +1876,7 @@ def ai_json(system, info, images, cfg, temperature=0.7, smart=False):
     return json.loads(m.group(0))
 
 
+RUN_STARTED = time.time()
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta"
 _GEMINI_MODEL = []
 
@@ -2311,7 +2327,8 @@ def upload_short(yt, video_path, clip, cfg):
     tags = [t["game_tag"]] + ([f"#{t['handle']}"] if t["handle"] else []) + [t["clips_tag"], "#shorts"]
     tags.append(random.choice(["#gaming", "#twitch", "#funnymoments", "#streamer"]))
     description = (
-        f"{t['keyword']}\n{t['comment']}\n\n"
+        f"{t['keyword']}\n{t['comment']}\n"
+        f"Follow {cfg.get('channel_handle', '@clipnidia')} for more {t['streamer']} clips every day 🔔\n\n"
         f"🎥 Streamer: {t['streamer']} | {t['url']}\n"
         f"New streamer clips every day.\n\n"
         f"{' '.join(tags)}\n\n{random.choice(CREDIT_LINES)}"
@@ -2788,6 +2805,9 @@ def judge_candidates(cands, cfg, history):
     Returns [(clip, raw file)], funniest first."""
     scored = []
     for c in cands:
+        if time.time() - RUN_STARTED > cfg.get("judge_hard_stop_minutes", 30) * 60:
+            log("  stopping judging here to leave time to edit and upload")
+            break
         try:
             log(f"judging: {c['title'][:50]} ({c['view_count']} views)")
             raw = download_clip(c, cfg)
@@ -2856,15 +2876,44 @@ def build_compilation(picked, name, cfg, history):
 
 def build_solo(clip, raw, cfg):
     """One moment as its own short Short (when there aren't enough funny ones for a top list)."""
-    solo_cfg = {**cfg, "effects": cfg.get("effects", True)}
-    cut = punch_cut(raw, clip, solo_cfg, cfg.get("solo_max_seconds", 20))
+    solo_cfg = {**cfg, "effects": cfg.get("effects", True), "punch_min_seconds": cfg.get("solo_min_seconds", 10)}
+    cut = punch_cut(raw, clip, solo_cfg, cfg.get("solo_max_seconds", 30))
     clean = cut
     if cfg.get("nudity", "blur") == "blur" and clip.get("_nude", 0) > 0:
         try:
             clean = censor_clip(cut, clip, solo_cfg)
         except ImportError:
             pass
-    return make_vertical(clean, clip, solo_cfg)
+    return add_follow_card(make_vertical(clean, clip, solo_cfg), cfg, clip)
+
+
+def add_follow_card(video, cfg, clip=None):
+    """'FOLLOW FOR MORE' over the last couple of seconds, so people who liked it subscribe."""
+    if not cfg.get("follow_card", True):
+        return video
+    dur = media_seconds(video) or 0
+    if dur < 4:
+        return video
+    show = cfg.get("follow_card_seconds", 2.2)
+    st = max(0.0, dur - show)
+    name = nice_name((clip or {}).get("broadcaster_login") or (clip or {}).get("broadcaster_name", ""), cfg) if clip else ""
+    line2 = (f"{name.upper()} CLIPS EVERY DAY" if name else "NEW CLIPS EVERY DAY").replace(":", " ").replace("'", "")
+    font = str(FONTS / "Anton-Regular.ttf").replace(":", "\\:")
+    box = f"drawbox=x=0:y=ih*0.772:w=iw:h=ih*0.105:color=black@0.55:t=fill:enable='gte(t,{st:.2f})'"
+    t1 = (f"drawtext=fontfile='{font}':text='FOLLOW FOR MORE':fontsize=96:fontcolor=0xFFE500:"
+          f"borderw=6:bordercolor=black:x=(w-text_w)/2:y=h*0.778:enable='gte(t,{st:.2f})'")
+    t2 = (f"drawtext=fontfile='{font}':text='{line2}':fontsize=58:fontcolor=white:"
+          f"borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*0.84:enable='gte(t,{st:.2f})'")
+    out = Path(str(video).replace(".mp4", "_follow.mp4"))
+    try:
+        subprocess.run([ffmpeg_path(), "-y", "-loglevel", "error", "-i", str(video), "-vf", ",".join([box, t1, t2]),
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-c:a", "copy",
+                        "-movflags", "+faststart", str(out)], check=True, timeout=600)
+    except Exception as e:
+        log(f"  (follow card failed, posting without it: {str(e)[:120]})")
+        return video
+    log(f"  follow card added (last {show:.1f}s)")
+    return out
 
 
 def compilation_text(name, login, clips, cfg):
@@ -2883,7 +2932,9 @@ def compilation_text(name, login, clips, cfg):
                  f"best of {name.lower()}", "twitch clips", "streamer funny moments"],
         "description": (
             f"The {n} funniest {name} moments from this week's streams, ranked.\n"
-            f"Which one was the best? 👇\n\n" + "\n".join(lines) + "\n\n"
+            f"Which one was the best? 👇\n"
+            f"Follow {cfg.get('channel_handle', '@clipnidia')} for more {name} clips every day 🔔\n\n"
+            + "\n".join(lines) + "\n\n"
             f"🎥 Streamer: {name} | https://twitch.tv/{login.lower()}\n"
             f"New ranked {name} clips every day.\n\n{' '.join(hashtags)}\n\n{random.choice(CREDIT_LINES)}"
         ),
@@ -2908,9 +2959,15 @@ def run_compilation(cfg, history, dry_run):
     want = cfg.get("compilation_size", 3)
     need = cfg.get("compilation_min_parts", 3)
     focus = cfg.get("focus_streamers") or cfg.get("streamers", [])[:1]
-    start = history.get("focus_turn", 0) % max(1, len(focus))
-    for k in range(len(focus)):
-        login = focus[(start + k) % len(focus)]
+    # the main streamer (first in the list) gets first look every run; the rest take turns after
+    main, rest = focus[:1], focus[1:]
+    start = history.get("focus_turn", 0) % max(1, len(rest))
+    order = main + rest[start:] + rest[:start]
+    budget = cfg.get("judge_budget_minutes", 24) * 60
+    for k, login in enumerate(order):
+        if k and time.time() - RUN_STARTED > budget:
+            log(f"out of time this run - {login} next time")
+            break
         name = nice_name(login, cfg)
         clips = [c for c in fetch_streamer_clips(cfg, token, login) if c["id"] not in done]
         clips = dedupe_moments(clips, history)
@@ -2919,7 +2976,8 @@ def run_compilation(cfg, history, dry_run):
             continue
         # most viewed + fastest growing + clipped by several people = where to look first
         clips.sort(key=lambda c: -(c.get("view_count", 0) + 24 * c.get("_vph", 0)) * (1 + 0.3 * (c.get("_clipped_by", 1) - 1)))
-        scored = judge_candidates(clips[: cfg.get("compilation_candidates", 7)], cfg, history)
+        n_cands = cfg.get("compilation_candidates", 7) if k == 0 else cfg.get("other_candidates", 5)
+        scored = judge_candidates(clips[:n_cands], cfg, history)
         funny = [(c, raw) for c, raw in scored if c["_category"] != "boring"]
         for c, raw in scored:                     # the AI watched it and it isn't funny: don't look again
             if c["_category"] == "boring":
@@ -2927,10 +2985,13 @@ def run_compilation(cfg, history, dry_run):
                     history.setdefault("skipped_clip_ids", []).append(c["id"])
                 raw.unlink(missing_ok=True)
         log(f"{name}: {len(funny)} of {len(scored)} judged funny")
-        history["focus_turn"] = (start + k + 1) % max(1, len(focus))
+        if k:
+            history["focus_turn"] = (rest.index(login) + 1) % max(1, len(rest))
         video, used, solo = None, [], None
         if len(funny) >= need:
             video, used = build_compilation(funny[:want], name, cfg, history)
+            if video:
+                video = add_follow_card(video, cfg, {"broadcaster_name": name})
         if not video and funny and cfg.get("solo_fallback", True):
             solo, raw = funny[0]
             video, used = build_solo(solo, raw, cfg), [solo]
