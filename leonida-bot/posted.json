@@ -530,14 +530,18 @@
     "CalmAbstemiousGrouseCoolCat-BCSXAjlqCXPsNlM2",
     "TenuousPlayfulCasetteCeilingCat-mw5ntUYsEjSqr8-8",
     "BigFastCasetteShazBotstix-ogytDufWpas9p-0Y",
-    "FrailJoyousBananaDAESuppy-SEzgbKzeasMGxRzO"
+    "FrailJoyousBananaDAESuppy-SEzgbKzeasMGxRzO",
+    "LachrymoseAcceptablePorpoise4Head-4QpLYVVjeQ_HgWJ9",
+    "DifferentStupidJackalMingLee-IdzJf76T6cYf_XtS"
   ],
   "gemini_calls": [
     "2026-12-22T09:00:25.237040+00:00",
     "2026-12-22T16:52:45.806481+00:00",
     "2026-12-22T16:54:22.311763+00:00",
     "2026-12-22T22:04:01.499598+00:00",
-    "2026-12-22T22:06:20.453973+00:00"
+    "2026-12-22T22:06:20.453973+00:00",
+    "2026-12-23T02:29:03.382351+00:00",
+    "2026-12-23T02:34:13.958101+00:00"
   ],
   "gemini_pause_until": 1797930938.6313715,
   "focus_turn": 0,
@@ -1028,6 +1032,26 @@
         "start": 54.5,
         "end": 68.5,
         "why": "Standard horror gameplay without any unexpected punchline or genuine funny scare."
+      }
+    },
+    "LachrymoseAcceptablePorpoise4Head-4QpLYVVjeQ_HgWJ9": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 82.0,
+        "why": "Streamer just browses Twitch dashboard and watches old gameplay clip"
+      }
+    },
+    "DifferentStupidJackalMingLee-IdzJf76T6cYf_XtS": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 2.0,
+        "end": 25.0,
+        "why": "Standard horror game commentary without any real punchline or funny scare."
       }
     }
   }
