@@ -169,11 +169,13 @@
     "JazzyShyChowderHoneyBadger-SGfNQsR3nbAlmHa-",
     "HeartlessGiantCrabTooSpicy-v6vJtM4hXAndCHDG",
     "ArtisticPatientSnailPartyTime-7-Rz0UPukny6mzqF",
-    "SullenFaintJayKappaWealth-gR1qyTs97BoAW1s7"
+    "SullenFaintJayKappaWealth-gR1qyTs97BoAW1s7",
+    "WealthyBlitheGuanacoMcaT-TplplRBhJN-Tj1U8",
+    "SillyPolishedBurritoBleedPurple-P9gRQ1n-53KbOFqt",
+    "PerfectIntelligentTildeDoubleRainbow-8oR5WuN5GMFTpV1w"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-03T22:21:50.116533+00:00",
     "2026-12-03T22:21:53.830723+00:00",
     "2026-12-04T10:22:46.332158+00:00",
     "2026-12-04T14:34:16.104382+00:00",
@@ -232,7 +234,8 @@
     "2026-12-22T09:08:04.944399+00:00",
     "2026-12-23T10:14:35.766431+00:00",
     "2026-12-23T23:34:28.983033+00:00",
-    "2026-12-24T11:40:00.418140+00:00"
+    "2026-12-24T11:40:00.418140+00:00",
+    "2026-12-24T19:05:30.833066+00:00"
   ],
   "ai_calls": [
     "2026-12-24T11:39:24.690570+00:00"
@@ -551,11 +554,12 @@
     "TiredBashfulMouseKippa-RJGBi_bZq1DT-vkO",
     "GoodKnottyCiderPicoMause-q7-aTpVV_n9wNSmU",
     "StormyHeartlessDurianPermaSmug-GLJF4tSnAn3n_jky",
-    "PeacefulPlacidRatTriHard-zZeQZk76X23CSzIi"
+    "PeacefulPlacidRatTriHard-zZeQZk76X23CSzIi",
+    "StupidSuspiciousBananaPipeHype-rcBxLu6xngnbRt9e",
+    "EnthusiasticSlickShrewDendiFace-W2y5Ew8PTCkH4VVf",
+    "SuperAlertPoultryMcaT-e4KSu9J44QMoMuVh"
   ],
   "gemini_calls": [
-    "2026-12-23T17:24:37.038541+00:00",
-    "2026-12-23T17:28:34.432795+00:00",
     "2026-12-23T23:03:15.045638+00:00",
     "2026-12-23T23:05:16.213677+00:00",
     "2026-12-23T23:06:42.404406+00:00",
@@ -577,7 +581,14 @@
     "2026-12-23T23:31:00.189883+00:00",
     "2026-12-23T23:32:01.523859+00:00",
     "2026-12-24T11:35:27.058966+00:00",
-    "2026-12-24T11:39:12.667501+00:00"
+    "2026-12-24T11:39:12.667501+00:00",
+    "2026-12-24T18:49:48.665509+00:00",
+    "2026-12-24T18:50:33.268293+00:00",
+    "2026-12-24T18:53:09.785647+00:00",
+    "2026-12-24T18:54:30.117721+00:00",
+    "2026-12-24T18:55:37.174414+00:00",
+    "2026-12-24T18:57:52.172579+00:00",
+    "2026-12-24T19:01:28.323385+00:00"
   ],
   "gemini_pause_until": 1798021693.8111606,
   "focus_turn": 0,
@@ -1332,6 +1343,76 @@
         "end": 8,
         "why": "Streamer screaming about skin in a game"
       }
+    },
+    "PerfectIntelligentTildeDoubleRainbow-8oR5WuN5GMFTpV1w": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 16.5,
+        "end": 39.2,
+        "why": "Unhinged, extreme curse at a chatter who spoiled Doomsday"
+      }
+    },
+    "SillyPolishedBurritoBleedPurple-P9gRQ1n-53KbOFqt": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 7,
+        "start": 17.5,
+        "end": 35.5,
+        "why": "The blunt deadpan delivery of 'he crawls' causes an immediate burst of laughter."
+      }
+    },
+    "EnthusiasticSlickShrewDendiFace-W2y5Ew8PTCkH4VVf": {
+      "w0": 2,
+      "d": {
+        "funny": 0,
+        "standalone": 1,
+        "start": 0.0,
+        "end": 13.6,
+        "why": "Just streamers giving end of stream announcements and holiday goodbyes."
+      }
+    },
+    "SuperAlertPoultryMcaT-e4KSu9J44QMoMuVh": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 1,
+        "start": 0.0,
+        "end": 4.7,
+        "why": "Too short and completely lacks context of what happened."
+      }
+    },
+    "StupidSuspiciousBananaPipeHype-rcBxLu6xngnbRt9e": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 6,
+        "start": 5.0,
+        "end": 14.0,
+        "why": "Opponent realizes he's not cheating because the move was so terrible."
+      }
+    },
+    "PoliteHandsomePelicanShazBotstix-w315HwQvi0mIo6l5": {
+      "w0": 0.0,
+      "d": {
+        "funny": 6,
+        "standalone": 8,
+        "start": 11.5,
+        "end": 20.5,
+        "why": "Casually leaking his friend's full home address to a store worker."
+      }
+    },
+    "WealthyBlitheGuanacoMcaT-TplplRBhJN-Tj1U8": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 5.0,
+        "end": 28.0,
+        "why": "The coach's whiteboard is covered entirely in 'don't shoot' X's"
+      }
     }
   },
   "uploads": [
@@ -1344,6 +1425,11 @@
       "id": "Chw5-3cSjmE",
       "who": "caseoh_",
       "at": "2026-12-24T11:40:00.418118+00:00"
+    },
+    {
+      "id": "Y9dz9Ig5Nfw",
+      "who": "lacy",
+      "at": "2026-12-24T19:05:30.833084+00:00"
     }
   ]
 }
