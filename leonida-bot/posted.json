@@ -172,11 +172,13 @@
     "SullenFaintJayKappaWealth-gR1qyTs97BoAW1s7",
     "WealthyBlitheGuanacoMcaT-TplplRBhJN-Tj1U8",
     "SillyPolishedBurritoBleedPurple-P9gRQ1n-53KbOFqt",
-    "PerfectIntelligentTildeDoubleRainbow-8oR5WuN5GMFTpV1w"
+    "PerfectIntelligentTildeDoubleRainbow-8oR5WuN5GMFTpV1w",
+    "PoliteHandsomePelicanShazBotstix-w315HwQvi0mIo6l5",
+    "HealthyUninterestedDadFutureMan-RMh6LF7ptbBm5aUN",
+    "FamousWildSpiderPunchTrees-4Ym3TMCqcDX9_sfm"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-03T22:21:53.830723+00:00",
     "2026-12-04T10:22:46.332158+00:00",
     "2026-12-04T14:34:16.104382+00:00",
     "2026-12-04T14:34:19.687524+00:00",
@@ -235,7 +237,8 @@
     "2026-12-23T10:14:35.766431+00:00",
     "2026-12-23T23:34:28.983033+00:00",
     "2026-12-24T11:40:00.418140+00:00",
-    "2026-12-24T19:05:30.833066+00:00"
+    "2026-12-24T19:05:30.833066+00:00",
+    "2026-12-25T06:22:51.955267+00:00"
   ],
   "ai_calls": [
     "2026-12-24T11:39:24.690570+00:00"
@@ -557,29 +560,13 @@
     "PeacefulPlacidRatTriHard-zZeQZk76X23CSzIi",
     "StupidSuspiciousBananaPipeHype-rcBxLu6xngnbRt9e",
     "EnthusiasticSlickShrewDendiFace-W2y5Ew8PTCkH4VVf",
-    "SuperAlertPoultryMcaT-e4KSu9J44QMoMuVh"
+    "SuperAlertPoultryMcaT-e4KSu9J44QMoMuVh",
+    "ImportantCuteChickenWTRuck-VlFjHf-aJHfTZH-e",
+    "HedonisticTangibleDunlinBloodTrail-XySKMeiEWSNdyREh",
+    "MotionlessTentativeRadishGOWSkull-hOB2OAhClVJXwdtG",
+    "HilariousBoringWoodpeckerPermaSmug-J3P5JASXMfXsYiEy"
   ],
   "gemini_calls": [
-    "2026-12-23T23:03:15.045638+00:00",
-    "2026-12-23T23:05:16.213677+00:00",
-    "2026-12-23T23:06:42.404406+00:00",
-    "2026-12-23T23:08:05.997455+00:00",
-    "2026-12-23T23:10:23.292924+00:00",
-    "2026-12-23T23:11:46.393962+00:00",
-    "2026-12-23T23:13:36.515329+00:00",
-    "2026-12-23T23:15:20.758898+00:00",
-    "2026-12-23T23:16:22.381916+00:00",
-    "2026-12-23T23:18:09.581483+00:00",
-    "2026-12-23T23:19:26.751006+00:00",
-    "2026-12-23T23:20:31.151746+00:00",
-    "2026-12-23T23:21:18.779997+00:00",
-    "2026-12-23T23:23:00.168986+00:00",
-    "2026-12-23T23:24:04.720107+00:00",
-    "2026-12-23T23:24:50.344403+00:00",
-    "2026-12-23T23:27:11.461622+00:00",
-    "2026-12-23T23:28:38.765177+00:00",
-    "2026-12-23T23:31:00.189883+00:00",
-    "2026-12-23T23:32:01.523859+00:00",
     "2026-12-24T11:35:27.058966+00:00",
     "2026-12-24T11:39:12.667501+00:00",
     "2026-12-24T18:49:48.665509+00:00",
@@ -588,7 +575,13 @@
     "2026-12-24T18:54:30.117721+00:00",
     "2026-12-24T18:55:37.174414+00:00",
     "2026-12-24T18:57:52.172579+00:00",
-    "2026-12-24T19:01:28.323385+00:00"
+    "2026-12-24T19:01:28.323385+00:00",
+    "2026-12-25T06:11:19.267384+00:00",
+    "2026-12-25T06:13:50.736157+00:00",
+    "2026-12-25T06:15:05.111736+00:00",
+    "2026-12-25T06:18:57.544008+00:00",
+    "2026-12-25T06:19:55.587218+00:00",
+    "2026-12-25T06:20:26.257975+00:00"
   ],
   "gemini_pause_until": 1798021693.8111606,
   "focus_turn": 0,
@@ -1413,6 +1406,66 @@
         "end": 28.0,
         "why": "The coach's whiteboard is covered entirely in 'don't shoot' X's"
       }
+    },
+    "MotionlessTentativeRadishGOWSkull-hOB2OAhClVJXwdtG": {
+      "w0": 0.0,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 17.5,
+        "why": "Just streamer casually discussing a social media post without comedic timing"
+      }
+    },
+    "HedonisticTangibleDunlinBloodTrail-XySKMeiEWSNdyREh": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 7,
+        "start": 0.0,
+        "end": 52.0,
+        "why": "wholesome fan interaction, not funny"
+      }
+    },
+    "HilariousBoringWoodpeckerPermaSmug-J3P5JASXMfXsYiEy": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 12,
+        "end": 22,
+        "why": "Boring street ball interview with a random older guy."
+      }
+    },
+    "ImportantCuteChickenWTRuck-VlFjHf-aJHfTZH-e": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 3,
+        "end": 15,
+        "why": "Streamer hypes up a massive player while players laugh at him."
+      }
+    },
+    "HealthyUninterestedDadFutureMan-RMh6LF7ptbBm5aUN": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 0,
+        "end": 19,
+        "why": "Streamer rages at terrible basketball shot and attacks player."
+      }
+    },
+    "FamousWildSpiderPunchTrees-4Ym3TMCqcDX9_sfm": {
+      "w0": 0.0,
+      "d": {
+        "funny": 8,
+        "standalone": 9,
+        "start": 0,
+        "end": 10,
+        "why": "Streamers go crazy after hitting a one-in-a-trillion game guess"
+      }
     }
   },
   "uploads": [
@@ -1430,6 +1483,11 @@
       "id": "Y9dz9Ig5Nfw",
       "who": "lacy",
       "at": "2026-12-24T19:05:30.833084+00:00"
+    },
+    {
+      "id": "3pb1FbyeXCc",
+      "who": "lacy",
+      "at": "2026-12-25T06:22:51.955295+00:00"
     }
   ]
 }
