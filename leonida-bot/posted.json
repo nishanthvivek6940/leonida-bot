@@ -175,11 +175,13 @@
     "PerfectIntelligentTildeDoubleRainbow-8oR5WuN5GMFTpV1w",
     "PoliteHandsomePelicanShazBotstix-w315HwQvi0mIo6l5",
     "HealthyUninterestedDadFutureMan-RMh6LF7ptbBm5aUN",
-    "FamousWildSpiderPunchTrees-4Ym3TMCqcDX9_sfm"
+    "FamousWildSpiderPunchTrees-4Ym3TMCqcDX9_sfm",
+    "TastyBombasticDelicataCclamChamp-wPwXdrfe1CXBUMib",
+    "FastAlluringWatermelonOptimizePrime-BggmMXV-yTQFKzxO",
+    "RockySeductiveBurritoSwiftRage-aE6quEU11d5yOvn7"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-04T10:22:46.332158+00:00",
     "2026-12-04T14:34:16.104382+00:00",
     "2026-12-04T14:34:19.687524+00:00",
     "2026-12-07T20:24:46.514231+00:00",
@@ -238,10 +240,14 @@
     "2026-12-23T23:34:28.983033+00:00",
     "2026-12-24T11:40:00.418140+00:00",
     "2026-12-24T19:05:30.833066+00:00",
-    "2026-12-25T06:22:51.955267+00:00"
+    "2026-12-25T06:22:51.955267+00:00",
+    "2026-12-25T14:08:00.210136+00:00"
   ],
   "ai_calls": [
-    "2026-12-24T11:39:24.690570+00:00"
+    "2026-12-25T14:03:24.346436+00:00",
+    "2026-12-25T14:04:12.813206+00:00",
+    "2026-12-25T14:05:33.431321+00:00",
+    "2026-12-25T14:06:12.768049+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -372,8 +378,10 @@
     }
   },
   "ai_big_calls": [
-    "2026-12-23T10:13:13.812382+00:00",
-    "2026-12-23T10:14:17.676555+00:00"
+    "2026-12-25T14:03:24.346478+00:00",
+    "2026-12-25T14:04:12.813252+00:00",
+    "2026-12-25T14:05:33.431377+00:00",
+    "2026-12-25T14:06:12.768088+00:00"
   ],
   "taste": [
     {
@@ -564,11 +572,11 @@
     "ImportantCuteChickenWTRuck-VlFjHf-aJHfTZH-e",
     "HedonisticTangibleDunlinBloodTrail-XySKMeiEWSNdyREh",
     "MotionlessTentativeRadishGOWSkull-hOB2OAhClVJXwdtG",
-    "HilariousBoringWoodpeckerPermaSmug-J3P5JASXMfXsYiEy"
+    "HilariousBoringWoodpeckerPermaSmug-J3P5JASXMfXsYiEy",
+    "TardyImpartialTruffleTwitchRaid-Nne8ot84uOPer68W",
+    "AbstrusePreciousPeafowlWOOP-58MjJcI0GkvjH6Cn"
   ],
   "gemini_calls": [
-    "2026-12-24T11:35:27.058966+00:00",
-    "2026-12-24T11:39:12.667501+00:00",
     "2026-12-24T18:49:48.665509+00:00",
     "2026-12-24T18:50:33.268293+00:00",
     "2026-12-24T18:53:09.785647+00:00",
@@ -581,9 +589,13 @@
     "2026-12-25T06:15:05.111736+00:00",
     "2026-12-25T06:18:57.544008+00:00",
     "2026-12-25T06:19:55.587218+00:00",
-    "2026-12-25T06:20:26.257975+00:00"
+    "2026-12-25T06:20:26.257975+00:00",
+    "2026-12-25T13:55:36.433393+00:00",
+    "2026-12-25T14:00:51.210240+00:00",
+    "2026-12-25T14:02:17.272129+00:00",
+    "2026-12-25T14:03:15.079478+00:00"
   ],
-  "gemini_pause_until": 1798021693.8111606,
+  "gemini_pause_until": 1798211004.3454568,
   "focus_turn": 0,
   "posted_moments": [
     "2951684585:151",
@@ -1466,6 +1478,36 @@
         "end": 10,
         "why": "Streamers go crazy after hitting a one-in-a-trillion game guess"
       }
+    },
+    "AbstrusePreciousPeafowlWOOP-58MjJcI0GkvjH6Cn": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 22,
+        "end": 33,
+        "why": "Streamer asks bot to make math answers look realistically wrong."
+      }
+    },
+    "TardyImpartialTruffleTwitchRaid-Nne8ot84uOPer68W": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 29,
+        "end": 40,
+        "why": "Fans holding up weird photos through the glass window."
+      }
+    },
+    "RockySeductiveBurritoSwiftRage-aE6quEU11d5yOvn7": {
+      "w0": 0.0,
+      "d": {
+        "funny": 8,
+        "standalone": 9,
+        "start": 32,
+        "end": 57,
+        "why": "Streamer thinks he's Tony Stark with a Jarvis AI"
+      }
     }
   },
   "uploads": [
@@ -1488,6 +1530,11 @@
       "id": "3pb1FbyeXCc",
       "who": "lacy",
       "at": "2026-12-25T06:22:51.955295+00:00"
+    },
+    {
+      "id": "66m2Hq2EYQY",
+      "who": "lacy",
+      "at": "2026-12-25T14:08:00.210184+00:00"
     }
   ]
 }
