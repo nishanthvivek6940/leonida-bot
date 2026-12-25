@@ -178,11 +178,11 @@
     "FamousWildSpiderPunchTrees-4Ym3TMCqcDX9_sfm",
     "TastyBombasticDelicataCclamChamp-wPwXdrfe1CXBUMib",
     "FastAlluringWatermelonOptimizePrime-BggmMXV-yTQFKzxO",
-    "RockySeductiveBurritoSwiftRage-aE6quEU11d5yOvn7"
+    "RockySeductiveBurritoSwiftRage-aE6quEU11d5yOvn7",
+    "SpineyAggressiveHeronPeteZaroll-W0yOfww2pnDg7BLl"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-04T14:34:16.104382+00:00",
     "2026-12-04T14:34:19.687524+00:00",
     "2026-12-07T20:24:46.514231+00:00",
     "2026-12-07T21:32:21.305503+00:00",
@@ -241,13 +241,15 @@
     "2026-12-24T11:40:00.418140+00:00",
     "2026-12-24T19:05:30.833066+00:00",
     "2026-12-25T06:22:51.955267+00:00",
-    "2026-12-25T14:08:00.210136+00:00"
+    "2026-12-25T14:08:00.210136+00:00",
+    "2026-12-25T20:07:40.384557+00:00"
   ],
   "ai_calls": [
     "2026-12-25T14:03:24.346436+00:00",
     "2026-12-25T14:04:12.813206+00:00",
     "2026-12-25T14:05:33.431321+00:00",
-    "2026-12-25T14:06:12.768049+00:00"
+    "2026-12-25T14:06:12.768049+00:00",
+    "2026-12-25T20:06:53.430512+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -574,16 +576,14 @@
     "MotionlessTentativeRadishGOWSkull-hOB2OAhClVJXwdtG",
     "HilariousBoringWoodpeckerPermaSmug-J3P5JASXMfXsYiEy",
     "TardyImpartialTruffleTwitchRaid-Nne8ot84uOPer68W",
-    "AbstrusePreciousPeafowlWOOP-58MjJcI0GkvjH6Cn"
+    "AbstrusePreciousPeafowlWOOP-58MjJcI0GkvjH6Cn",
+    "DirtyAliveLobsterKappaPride-4vY8i20pKUPw2TFa",
+    "SarcasticUnusualCocoaChocolateRain-8XbjIIVhNnEHXu4a",
+    "SuperEndearingReubenChefFrank-C4OMD9WvtWLFJYO5",
+    "VastSwissKittenJebaited-eaZ5_RveoyLAiSgD",
+    "FreezingWimpyLorisArsonNoSexy-Z2wbgiZgsNbaSrwE"
   ],
   "gemini_calls": [
-    "2026-12-24T18:49:48.665509+00:00",
-    "2026-12-24T18:50:33.268293+00:00",
-    "2026-12-24T18:53:09.785647+00:00",
-    "2026-12-24T18:54:30.117721+00:00",
-    "2026-12-24T18:55:37.174414+00:00",
-    "2026-12-24T18:57:52.172579+00:00",
-    "2026-12-24T19:01:28.323385+00:00",
     "2026-12-25T06:11:19.267384+00:00",
     "2026-12-25T06:13:50.736157+00:00",
     "2026-12-25T06:15:05.111736+00:00",
@@ -593,7 +593,14 @@
     "2026-12-25T13:55:36.433393+00:00",
     "2026-12-25T14:00:51.210240+00:00",
     "2026-12-25T14:02:17.272129+00:00",
-    "2026-12-25T14:03:15.079478+00:00"
+    "2026-12-25T14:03:15.079478+00:00",
+    "2026-12-25T19:54:11.288421+00:00",
+    "2026-12-25T19:58:12.538940+00:00",
+    "2026-12-25T19:58:58.552144+00:00",
+    "2026-12-25T20:00:49.474610+00:00",
+    "2026-12-25T20:02:59.642697+00:00",
+    "2026-12-25T20:04:35.790321+00:00",
+    "2026-12-25T20:06:15.992503+00:00"
   ],
   "gemini_pause_until": 1798211004.3454568,
   "focus_turn": 0,
@@ -1508,6 +1515,76 @@
         "end": 57,
         "why": "Streamer thinks he's Tony Stark with a Jarvis AI"
       }
+    },
+    "DirtyAliveLobsterKappaPride-4vY8i20pKUPw2TFa": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 6,
+        "start": 8,
+        "end": 26,
+        "why": "Funny announcer introduction during a basketball game with models."
+      }
+    },
+    "SarcasticUnusualCocoaChocolateRain-8XbjIIVhNnEHXu4a": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 0,
+        "end": 14,
+        "why": "Lacy reacting to his weight on the scale"
+      }
+    },
+    "FreezingWimpyLorisArsonNoSexy-Z2wbgiZgsNbaSrwE": {
+      "w0": 0.0,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 3.0,
+        "end": 12.0,
+        "why": "Standard basketball highlight with hype commentary, not funny or meme-worthy"
+      }
+    },
+    "SpineyAggressiveHeronPeteZaroll-W0yOfww2pnDg7BLl": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 0,
+        "end": 13,
+        "why": "Funny motivational basketball speech ending with 'keep fucking shooting'"
+      }
+    },
+    "HelplessSpeedyTortoiseRuleFive-jru72e-Hjz6M0iT6": {
+      "w0": 0.0,
+      "d": {
+        "funny": 6,
+        "standalone": 7,
+        "start": 0,
+        "end": 20,
+        "why": "Streamer dramatically wins chess game against computer with epic commentary."
+      }
+    },
+    "SuperEndearingReubenChefFrank-C4OMD9WvtWLFJYO5": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 14,
+        "end": 41,
+        "why": "Streamer yells at basketball team during timeout like a maniac"
+      }
+    },
+    "VastSwissKittenJebaited-eaZ5_RveoyLAiSgD": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 48.0,
+        "end": 52.0,
+        "why": "inside streamer gossip about shipping other streamers is not funny"
+      }
     }
   },
   "uploads": [
@@ -1535,6 +1612,11 @@
       "id": "66m2Hq2EYQY",
       "who": "lacy",
       "at": "2026-12-25T14:08:00.210184+00:00"
+    },
+    {
+      "id": "FiXhfsE1NtI",
+      "who": "lacy",
+      "at": "2026-12-25T20:07:40.384535+00:00"
     }
   ]
 }
