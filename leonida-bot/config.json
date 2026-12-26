@@ -27,7 +27,7 @@
   "max_per_streamer": 1,
   "review": false,
   "min_short_seconds": 12,
-  "instagram": true,
+  "instagram": false,
   "min_fresh_views": 50,
   "fallback_lookback_hours": 24,
   "lookback_hours": 3,
@@ -74,7 +74,7 @@
   "punch_tail_seconds": 6,
   "punch_lead_seconds": 6,
   "punch_min_reaction": 2.0,
-  "ai_min_funny": 5,
+  "ai_min_funny": 6,
   "other_candidates": 5,
   "judge_budget_minutes": 24,
   "judge_hard_stop_minutes": 30,
@@ -83,5 +83,11 @@
   "youtube_channel_id": "UCc2WLxtI3R6IvsxXr-GaJfw",
   "results_days": 10,
   "results_min_age_hours": 12,
-  "test_slot_every": 4
+  "test_slot_every": 4,
+  "ai_min_standalone": 5,
+  "compilation_min_funny": 7,
+  "no_ai_min_chat": 2.0,
+  "no_ai_min_chat_top": 3.0,
+  "follow_card_seconds": 3.0,
+  "sub_nudge": true
 }

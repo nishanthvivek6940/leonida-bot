@@ -1391,8 +1391,9 @@ def score_moment(raw, clip, cfg):
     if ai:                                         # the AI actually watched it: trust it most
         funny_ai, alone, why_ai = ai
         score = 0.5 * moment + ladder + cam_bonus + crowd + 3 * funny_ai + 1.5 * alone
-        if funny_ai < cfg.get("ai_min_funny", 6):
-            category = "boring"
+        clip["_ai_funny"] = funny_ai
+        if funny_ai < cfg.get("ai_min_funny", 6) or alone < cfg.get("ai_min_standalone", 5):
+            category = "boring"                    # not funny, or needs stream context to get it
     else:
         score = moment + ladder + cam_bonus + crowd
     clip["_why"] = ((f"AI: funny {ai[0]:.0f}/10, makes sense alone {ai[1]:.0f}/10 - {ai[2]} | " if ai else "")
@@ -1980,9 +1981,12 @@ AI_JUDGE_VIDEO = """You judge Twitch stream clips for a meme clip page (YouTube 
 You get the whole clip as a VIDEO WITH SOUND, plus some notes. Watch AND listen: tone of voice,
 yelling, timing, laughter, what happens on screen. Video time = clip seconds.
 Score honestly, most clips are NOT funny:
-- funny (0-10): would a random person scrolling actually laugh? Funny = something absurd/unexpected,
-  a fail, karma, a perfect one-liner, a huge genuine reaction, great comedic timing. NOT funny = normal
-  gameplay, cutscenes, talking to chat, menus, loading, the streamer just watching, inside jokes.
+- funny (0-10): would a random person scrolling actually laugh OUT LOUD? Funny = a clear setup and a
+  punchline you get in one watch: something absurd/unexpected, a fail, karma, a perfect one-liner, a huge
+  genuine reaction, great comedic timing. NOT funny (score 0-3) = normal gameplay, cutscenes, talking or
+  ranting to chat, reading donations, menus, loading, the streamer just watching, low energy, inside jokes,
+  anything that needs you to know the stream or the streamer's lore. Mildly amusing = 4-5, not more.
+  Only give 7+ if you'd send it to a friend.
 - standalone (0-10): does it make sense with zero context about the stream?
 - start / end (seconds): where the funny part BEGINS (the setup a viewer needs, as late as possible)
   and where it is FULLY over (punchline + the reaction finished, never cut a laugh or a sentence).
@@ -1992,9 +1996,10 @@ Reply with JSON only: {"funny": n, "standalone": n, "start": s, "end": s, "why":
 AI_JUDGE = """You judge Twitch stream clips for a meme clip page (YouTube Shorts / Instagram Reels).
 You get 4 frames (in order, around the big moment) and what is said in the clip.
 Score honestly, most clips are NOT funny:
-- funny (0-10): would a random person scrolling actually laugh? Funny = something absurd/unexpected,
-  a fail, karma, a perfect one-liner, a huge genuine reaction. NOT funny = normal gameplay, cutscenes,
-  talking to chat, menus, loading, the streamer just watching, inside jokes.
+- funny (0-10): would a random person scrolling actually laugh OUT LOUD? Funny = a clear setup and a
+  punchline: something absurd/unexpected, a fail, karma, a perfect one-liner, a huge genuine reaction.
+  NOT funny (0-3) = normal gameplay, cutscenes, talking to chat, menus, loading, the streamer just
+  watching, low energy, inside jokes or lore. Mildly amusing = 4-5. Only 7+ if you'd send it to a friend.
 - standalone (0-10): does it make sense with zero context about the stream?
 - start / end (seconds): where the funny part BEGINS (the setup a viewer needs, as late as possible)
   and where it is FULLY over (punchline + the reaction finished). Use the frame times and the timed lines.
@@ -2327,8 +2332,8 @@ def upload_short(yt, video_path, clip, cfg):
     tags = [t["game_tag"]] + ([f"#{t['handle']}"] if t["handle"] else []) + [t["clips_tag"], "#shorts"]
     tags.append(random.choice(["#gaming", "#twitch", "#funnymoments", "#streamer"]))
     description = (
-        f"{t['keyword']}\n{t['comment']}\n"
-        f"Follow {cfg.get('channel_handle', '@clipnidia')} for more {t['streamer']} clips every day 🔔\n\n"
+        f"🔔 Subscribe to {cfg.get('channel_handle', '@clipnidia')} for new {t['streamer']} clips every day\n\n"
+        f"{t['keyword']}\n{t['comment']}\n\n"
         f"🎥 Streamer: {t['streamer']} | {t['url']}\n"
         f"New streamer clips every day.\n\n"
         f"{' '.join(tags)}\n\n{random.choice(CREDIT_LINES)}"
@@ -2891,8 +2896,11 @@ def judge_candidates(cands, cfg, history):
             chat = chat_spike_score(c["_chat"])
             clipped = min(c.get("_clipped_by", 1) - 1, 3)
             c["_score"] = round(score + cfg.get("chat_weight", 2.0) * chat + 1.5 * clipped, 1)
+            c["_chat_score"] = chat
             if category == "boring" and chat >= 2.5 and not c.get("_ai"):
                 category = "funny"                       # chat lost it even if our ears didn't catch it
+            if not c.get("_ai") and category != "boring" and chat < cfg.get("no_ai_min_chat", 2.0):
+                category = "boring"                      # no AI verdict and chat barely reacted: too risky
             c["_category"] = category
             log(f"  score {c['_score']} [{category}] chat {chat}, clipped by {clipped + 1} | {c.get('_why', '')[:200]}")
             scored.append((c, raw))
@@ -2961,35 +2969,65 @@ def add_follow_card(video, cfg, clip=None):
     dur = media_seconds(video) or 0
     if dur < 4:
         return video
-    show = cfg.get("follow_card_seconds", 2.2)
+    show = cfg.get("follow_card_seconds", 3.0)
     st = max(0.0, dur - show)
     name = nice_name((clip or {}).get("broadcaster_login") or (clip or {}).get("broadcaster_name", ""), cfg) if clip else ""
-    line2 = (f"{name.upper()} CLIPS EVERY DAY" if name else "NEW CLIPS EVERY DAY").replace(":", " ").replace("'", "")
-    font = str(FONTS / "Anton-Regular.ttf").replace(":", "\\:")
-    box = f"drawbox=x=0:y=ih*0.772:w=iw:h=ih*0.105:color=black@0.55:t=fill:enable='gte(t,{st:.2f})'"
-    t1 = (f"drawtext=fontfile='{font}':text='FOLLOW FOR MORE':fontsize=96:fontcolor=0xFFE500:"
-          f"borderw=6:bordercolor=black:x=(w-text_w)/2:y=h*0.778:enable='gte(t,{st:.2f})'")
-    t2 = (f"drawtext=fontfile='{font}':text='{line2}':fontsize=58:fontcolor=white:"
-          f"borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*0.84:enable='gte(t,{st:.2f})'")
+    clean = lambda x: x.replace(":", " ").replace("'", "")
+    line2 = clean(f"NEW {name.upper()} CLIPS EVERY DAY" if name else "NEW CLIPS EVERY DAY")
+    font = str(FONTS / "Anton-Regular.ttf")
+    on_end = f"enable='gte(t,{st:.2f})'"
+    # end card: big red SUBSCRIBE bar, like a subscribe button
+    f = [f"drawbox=x=iw*0.08:y=ih*0.765:w=iw*0.84:h=ih*0.085:color=0xE62117@0.95:t=fill:{on_end}",
+         f"drawtext=fontfile='{font}':text='SUBSCRIBE FOR MORE':fontsize=100:fontcolor=white:"
+         f"borderw=4:bordercolor=black:x=(w-text_w)/2:y=h*0.773:{on_end}",
+         f"drawtext=fontfile='{font}':text='{line2}':fontsize=58:fontcolor=0xFFE500:"
+         f"borderw=5:bordercolor=black:x=(w-text_w)/2:y=h*0.858:{on_end}"]
+    # early nudge: a small pill a couple of seconds in, gone before the punchline
+    a, b = cfg.get("sub_nudge_start", 2.0), cfg.get("sub_nudge_end", 4.5)
+    if cfg.get("sub_nudge", True) and dur > b + show + 2:
+        on_early = f"enable='between(t,{a},{b})'"
+        f += [f"drawbox=x=iw*0.22:y=ih*0.785:w=iw*0.56:h=ih*0.05:color=0xE62117@0.9:t=fill:{on_early}",
+              f"drawtext=fontfile='{font}':text='{clean('SUBSCRIBE FOR DAILY ' + (name.upper() or 'CLIPS'))}':"
+              f"fontsize=50:fontcolor=white:borderw=3:bordercolor=black:x=(w-text_w)/2:y=h*0.792:{on_early}"]
     out = Path(str(video).replace(".mp4", "_follow.mp4"))
     try:
-        subprocess.run([ffmpeg_path(), "-y", "-loglevel", "error", "-i", str(video), "-vf", ",".join([box, t1, t2]),
+        subprocess.run([ffmpeg_path(), "-y", "-loglevel", "error", "-i", str(video), "-vf", ",".join(f),
                         "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-c:a", "copy",
                         "-movflags", "+faststart", str(out)], check=True, timeout=600)
     except Exception as e:
         log(f"  (follow card failed, posting without it: {str(e)[:120]})")
         return video
-    log(f"  follow card added (last {show:.1f}s)")
+    log(f"  subscribe nudge at {a}-{b}s + end card (last {show:.1f}s) added")
     return out
 
 
-def compilation_text(name, login, clips, cfg):
+COMP_TITLES = [
+    "Watch till #1 {e} | {name}",
+    "{name} had the craziest week {e}",
+    "{n} times {name} lost it {e}",
+    "{name} moments that broke chat {e}",
+    "Wait for #1... {e} | {name}",
+    "{name}'s funniest moments this week {e}",
+    "{name} can't be serious {e}",
+    "Top {n} {name} moments this week {e}",
+    "{name} did WHAT? {e}",
+    "Chat couldn't handle these {e} | {name}",
+]
+
+
+def compilation_text(name, login, clips, cfg, history=None, record=False):
     n = len(clips)
     tag = "#" + re.sub(r"[^a-z0-9]", "", login.lower())
     emoji = random.choice(["😭", "💀", "😂", "🤣"])
-    title = f"Top {n} {name} Moments This Week {emoji} {tag} #shorts"
+    # a different title every time: the same "Top 3 X Moments" over and over looks like spam to YouTube and viewers
+    used = (history or {}).get("title_picks", [])[-(len(COMP_TITLES) - 2):]
+    fresh = [i for i in range(len(COMP_TITLES)) if i not in used] or list(range(len(COMP_TITLES)))
+    pick = random.choice(fresh)
+    if record and history is not None:
+        history["title_picks"] = (history.get("title_picks", []) + [pick])[-30:]
+    title = f"{COMP_TITLES[pick].format(name=name, n=n, e=emoji)} {tag} #shorts"
     if len(title) > 100:
-        title = f"Top {n} {name} Moments This Week {tag} #shorts"[:100]
+        title = f"{COMP_TITLES[pick].format(name=name, n=n, e=emoji)} #shorts"[:100]
     # clips come in countdown order (#n first, #1 last), the same order they play in the video
     lines = [f"#{n - i} {(c.get('title') or '').strip()[:80]}" for i, c in enumerate(clips)]
     hashtags = [tag, "#shorts", f"{tag}clips", "#twitchclips", "#funnymoments"]
@@ -2998,9 +3036,9 @@ def compilation_text(name, login, clips, cfg):
         "tags": [name.lower(), f"{name.lower()} funny moments", f"{name.lower()} clips",
                  f"best of {name.lower()}", "twitch clips", "streamer funny moments"],
         "description": (
+            f"🔔 Subscribe to {cfg.get('channel_handle', '@clipnidia')} for new {name} clips every day\n\n"
             f"The {n} funniest {name} moments from this week's streams, ranked.\n"
-            f"Which one was the best? 👇\n"
-            f"Follow {cfg.get('channel_handle', '@clipnidia')} for more {name} clips every day 🔔\n\n"
+            f"Which one was the best? 👇\n\n"
             + "\n".join(lines) + "\n\n"
             f"🎥 Streamer: {name} | https://twitch.tv/{login.lower()}\n"
             f"New ranked {name} clips every day.\n\n{' '.join(hashtags)}\n\n{random.choice(CREDIT_LINES)}"
@@ -3052,8 +3090,13 @@ def run_compilation(cfg, history, dry_run):
                 raw.unlink(missing_ok=True)
         log(f"{name}: {len(funny)} of {len(scored)} judged funny")
         video, used, solo = None, [], None
+        strong = [(c, raw) for c, raw in funny
+                  if c.get("_ai_funny", 0) >= cfg.get("compilation_min_funny", 7)
+                  or (not c.get("_ai") and c.get("_chat_score", 0) >= cfg.get("no_ai_min_chat_top", 3.0))]
         if len(funny) >= need:
-            video, used = build_compilation(funny[:want], name, cfg, history)
+            log(f"{name}: {len(strong)} strong enough for a Top {want}")
+        if len(strong) >= need:                   # a Top 3 only when all three are strong: no weak filler
+            video, used = build_compilation(strong[:want], name, cfg, history)
             if video:
                 video = add_follow_card(video, cfg, {"broadcaster_name": name})
         if not video and funny and cfg.get("solo_fallback", True):
@@ -3073,7 +3116,7 @@ def run_compilation(cfg, history, dry_run):
         if solo:
             post_everywhere(yt, video, solo, cfg, history)
         else:
-            text = compilation_text(name, login, used, cfg)
+            text = compilation_text(name, login, used, cfg, history, record=True)
             try:
                 vid = upload_compilation(yt, video, text, cfg)
             except Exception as e:
