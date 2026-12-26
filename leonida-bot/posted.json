@@ -182,11 +182,11 @@
     "SpineyAggressiveHeronPeteZaroll-W0yOfww2pnDg7BLl",
     "KitschyFitAubergineYouWHY-w66E_yjVQ7Lgo439",
     "TubularVastPelicanPoooound-BDHufazUDEyEn-gk",
-    "HelplessSpeedyTortoiseRuleFive-jru72e-Hjz6M0iT6"
+    "HelplessSpeedyTortoiseRuleFive-jru72e-Hjz6M0iT6",
+    "DeterminedFurtiveEggplantNerfRedBlaster-X_lm5pyXD_cImjIt"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-07T20:24:46.514231+00:00",
     "2026-12-07T21:32:21.305503+00:00",
     "2026-12-08T00:17:36.878939+00:00",
     "2026-12-08T01:46:18.176905+00:00",
@@ -245,16 +245,13 @@
     "2026-12-25T06:22:51.955267+00:00",
     "2026-12-25T14:08:00.210136+00:00",
     "2026-12-25T20:07:40.384557+00:00",
-    "2026-12-26T13:23:00.902967+00:00"
+    "2026-12-26T13:23:00.902967+00:00",
+    "2026-12-26T22:13:58.349284+00:00"
   ],
   "ai_calls": [
-    "2026-12-25T14:03:24.346436+00:00",
-    "2026-12-25T14:04:12.813206+00:00",
-    "2026-12-25T14:05:33.431321+00:00",
-    "2026-12-25T14:06:12.768049+00:00",
-    "2026-12-25T20:06:53.430512+00:00",
     "2026-12-26T13:19:08.717211+00:00",
-    "2026-12-26T13:20:24.473442+00:00"
+    "2026-12-26T13:20:24.473442+00:00",
+    "2026-12-26T22:13:21.164299+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -588,21 +585,29 @@
     "SarcasticUnusualCocoaChocolateRain-8XbjIIVhNnEHXu4a",
     "SuperEndearingReubenChefFrank-C4OMD9WvtWLFJYO5",
     "VastSwissKittenJebaited-eaZ5_RveoyLAiSgD",
-    "FreezingWimpyLorisArsonNoSexy-Z2wbgiZgsNbaSrwE"
+    "FreezingWimpyLorisArsonNoSexy-Z2wbgiZgsNbaSrwE",
+    "ComfortableAdorableDootOhMyDog-1JqTblvkuHocuOau",
+    "LazyShyGoldfishDatBoi-Na-rrCGXEz49tVDJ",
+    "MoralSmokyCaribouOSkomodo-v3UFQtPUibCpZasI",
+    "CrypticHedonisticBarracudaRlyTho-tH_cRUfRVfMtp5ha",
+    "CoyPoisedFinchPrimeMe-KgVtdEZAQTvdWKvw",
+    "VenomousCuteSamosaDancingBaby-CSgpqq3M7PB6yR2h",
+    "BlushingCuriousCardPeteZaroll-AXu2Ptd-aXUW89rl",
+    "ScaryWittyNeanderthalPRChase-HCC9a4A1VpCAhybm",
+    "BelovedPiercingCarrotMcaT-_nmRaDj4_RUrBvAD"
   ],
   "gemini_calls": [
-    "2026-12-25T13:55:36.433393+00:00",
-    "2026-12-25T14:00:51.210240+00:00",
-    "2026-12-25T14:02:17.272129+00:00",
-    "2026-12-25T14:03:15.079478+00:00",
-    "2026-12-25T19:54:11.288421+00:00",
-    "2026-12-25T19:58:12.538940+00:00",
-    "2026-12-25T19:58:58.552144+00:00",
-    "2026-12-25T20:00:49.474610+00:00",
-    "2026-12-25T20:02:59.642697+00:00",
-    "2026-12-25T20:04:35.790321+00:00",
-    "2026-12-25T20:06:15.992503+00:00",
-    "2026-12-26T13:16:19.522052+00:00"
+    "2026-12-26T13:16:19.522052+00:00",
+    "2026-12-26T21:55:41.096693+00:00",
+    "2026-12-26T21:57:46.561068+00:00",
+    "2026-12-26T22:00:19.790635+00:00",
+    "2026-12-26T22:02:18.029100+00:00",
+    "2026-12-26T22:03:34.987504+00:00",
+    "2026-12-26T22:07:27.815296+00:00",
+    "2026-12-26T22:09:20.344554+00:00",
+    "2026-12-26T22:10:31.998928+00:00",
+    "2026-12-26T22:11:50.580995+00:00",
+    "2026-12-26T22:13:11.016645+00:00"
   ],
   "gemini_pause_until": 1798292048.7170222,
   "focus_turn": 0,
@@ -645,7 +650,8 @@
     "2964622055:432",
     "2966444449:239",
     "2966152181:121",
-    "2960941087:311"
+    "2960941087:311",
+    "2966105307:160"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -1587,6 +1593,106 @@
         "end": 52.0,
         "why": "inside streamer gossip about shipping other streamers is not funny"
       }
+    },
+    "ComfortableAdorableDootOhMyDog-1JqTblvkuHocuOau": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 30.0,
+        "why": "Streamer just explaining stream drama about being banned on Chess.com."
+      }
+    },
+    "LazyShyGoldfishDatBoi-Na-rrCGXEz49tVDJ": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 33.0,
+        "end": 52.0,
+        "why": "Streamer giving exaggerated advice to chat about dodging a bullet"
+      }
+    },
+    "MoralSmokyCaribouOSkomodo-v3UFQtPUibCpZasI": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 52.0,
+        "why": "Just normal gameplay commentary walking through empty rooms with no joke"
+      }
+    },
+    "CrypticHedonisticBarracudaRlyTho-tH_cRUfRVfMtp5ha": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 29.0,
+        "end": 45.0,
+        "why": "Streamer overreacts after learning a Spanish word just means shut up"
+      }
+    },
+    "CoyPoisedFinchPrimeMe-KgVtdEZAQTvdWKvw": {
+      "w0": 2,
+      "d": {
+        "funny": 0,
+        "standalone": 0,
+        "start": 0.0,
+        "end": 10.0,
+        "why": "Streamer is completely AFK with an empty chair the entire clip."
+      }
+    },
+    "BlushingCuriousCardPeteZaroll-AXu2Ptd-aXUW89rl": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 41.5,
+        "end": 50.0,
+        "why": "Just a casual FaceTime phone call between streamers with no clear punchline"
+      }
+    },
+    "ScaryWittyNeanderthalPRChase-HCC9a4A1VpCAhybm": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 36,
+        "end": 42,
+        "why": "Streamer is criticizing a viewer's phone color choice in a funny way"
+      }
+    },
+    "DeterminedFurtiveEggplantNerfRedBlaster-X_lm5pyXD_cImjIt": {
+      "w0": 2,
+      "d": {
+        "funny": 8,
+        "standalone": 9,
+        "start": 30,
+        "end": 44,
+        "why": "Jynxzi gets aggressively checkmated and stands up in disbelief"
+      }
+    },
+    "BelovedPiercingCarrotMcaT-_nmRaDj4_RUrBvAD": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 6,
+        "start": 23,
+        "end": 28,
+        "why": "Streamer raging at chat for giving wrong answers"
+      }
+    },
+    "VenomousCuteSamosaDancingBaby-CSgpqq3M7PB6yR2h": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 32,
+        "end": 37,
+        "why": "Streamer misspells Katy Perry song answer and rages"
+      }
     }
   },
   "uploads": [
@@ -1624,6 +1730,11 @@
       "id": "56pipkLgV00",
       "who": "lacy",
       "at": "2026-12-26T13:23:00.902994+00:00"
+    },
+    {
+      "id": "CluUEU4uR5Q",
+      "who": "jynxzi",
+      "at": "2026-12-26T22:13:58.349267+00:00"
     }
   ]
 }
