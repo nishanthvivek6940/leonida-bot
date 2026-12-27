@@ -183,11 +183,11 @@
     "KitschyFitAubergineYouWHY-w66E_yjVQ7Lgo439",
     "TubularVastPelicanPoooound-BDHufazUDEyEn-gk",
     "HelplessSpeedyTortoiseRuleFive-jru72e-Hjz6M0iT6",
-    "DeterminedFurtiveEggplantNerfRedBlaster-X_lm5pyXD_cImjIt"
+    "DeterminedFurtiveEggplantNerfRedBlaster-X_lm5pyXD_cImjIt",
+    "HeadstrongBoxyCasettePermaSmug-W7H6I7tQuF8freOS"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-07T21:32:21.305503+00:00",
     "2026-12-08T00:17:36.878939+00:00",
     "2026-12-08T01:46:18.176905+00:00",
     "2026-12-08T03:22:55.357324+00:00",
@@ -246,12 +246,14 @@
     "2026-12-25T14:08:00.210136+00:00",
     "2026-12-25T20:07:40.384557+00:00",
     "2026-12-26T13:23:00.902967+00:00",
-    "2026-12-26T22:13:58.349284+00:00"
+    "2026-12-26T22:13:58.349284+00:00",
+    "2026-12-27T09:04:37.184483+00:00"
   ],
   "ai_calls": [
     "2026-12-26T13:19:08.717211+00:00",
     "2026-12-26T13:20:24.473442+00:00",
-    "2026-12-26T22:13:21.164299+00:00"
+    "2026-12-26T22:13:21.164299+00:00",
+    "2026-12-27T09:04:11.650978+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -594,7 +596,11 @@
     "VenomousCuteSamosaDancingBaby-CSgpqq3M7PB6yR2h",
     "BlushingCuriousCardPeteZaroll-AXu2Ptd-aXUW89rl",
     "ScaryWittyNeanderthalPRChase-HCC9a4A1VpCAhybm",
-    "BelovedPiercingCarrotMcaT-_nmRaDj4_RUrBvAD"
+    "BelovedPiercingCarrotMcaT-_nmRaDj4_RUrBvAD",
+    "FaithfulTenuousClipsdadJonCarnage-KLWsWOV9dEFRLBMU",
+    "ComfortableGeniusArugulaWTRuck-h3Qh0-5futoaE6UP",
+    "TangibleRefinedClipsdadNerfBlueBlaster-AFty_tandahkObqg",
+    "SaltyHungryElephantYouDontSay-6OSUYXnJwn4sKf9W"
   ],
   "gemini_calls": [
     "2026-12-26T13:16:19.522052+00:00",
@@ -607,7 +613,12 @@
     "2026-12-26T22:09:20.344554+00:00",
     "2026-12-26T22:10:31.998928+00:00",
     "2026-12-26T22:11:50.580995+00:00",
-    "2026-12-26T22:13:11.016645+00:00"
+    "2026-12-26T22:13:11.016645+00:00",
+    "2026-12-27T08:54:59.418540+00:00",
+    "2026-12-27T08:56:35.104315+00:00",
+    "2026-12-27T09:00:26.376766+00:00",
+    "2026-12-27T09:02:04.707879+00:00",
+    "2026-12-27T09:03:50.223761+00:00"
   ],
   "gemini_pause_until": 1798292048.7170222,
   "focus_turn": 0,
@@ -651,7 +662,8 @@
     "2966444449:239",
     "2966152181:121",
     "2960941087:311",
-    "2966105307:160"
+    "2966105307:160",
+    "2969510108:343"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -1693,6 +1705,56 @@
         "end": 37,
         "why": "Streamer misspells Katy Perry song answer and rages"
       }
+    },
+    "HeadstrongBoxyCasettePermaSmug-W7H6I7tQuF8freOS": {
+      "w0": 2,
+      "d": {
+        "funny": 6,
+        "standalone": 8,
+        "start": 2.5,
+        "end": 19.5,
+        "why": "Jynxzi blunders an easy win into a stalemate and screams in agony."
+      }
+    },
+    "FaithfulTenuousClipsdadJonCarnage-KLWsWOV9dEFRLBMU": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 8,
+        "start": 35.0,
+        "end": 45.0,
+        "why": "Standard chess blunder and cope, not funny enough for a reel"
+      }
+    },
+    "SaltyHungryElephantYouDontSay-6OSUYXnJwn4sKf9W": {
+      "w0": 2,
+      "d": {
+        "funny": 0,
+        "standalone": 0,
+        "start": 0.0,
+        "end": 5.0,
+        "why": "Streamer leaves the room to use the bathroom, nothing happens."
+      }
+    },
+    "ComfortableGeniusArugulaWTRuck-h3Qh0-5futoaE6UP": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 48.0,
+        "end": 54.5,
+        "why": "Streamer just rants to chat with a random scream"
+      }
+    },
+    "TangibleRefinedClipsdadNerfBlueBlaster-AFty_tandahkObqg": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 52.0,
+        "why": "Just normal chess game review and casual conversation with no punchline"
+      }
     }
   },
   "uploads": [
@@ -1735,6 +1797,11 @@
       "id": "CluUEU4uR5Q",
       "who": "jynxzi",
       "at": "2026-12-26T22:13:58.349267+00:00"
+    },
+    {
+      "id": "LVuzFl2zEz8",
+      "who": "jynxzi",
+      "at": "2026-12-27T09:04:37.184468+00:00"
     }
   ]
 }
