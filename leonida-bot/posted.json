@@ -185,11 +185,11 @@
     "HelplessSpeedyTortoiseRuleFive-jru72e-Hjz6M0iT6",
     "DeterminedFurtiveEggplantNerfRedBlaster-X_lm5pyXD_cImjIt",
     "HeadstrongBoxyCasettePermaSmug-W7H6I7tQuF8freOS",
-    "AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV"
+    "AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV",
+    "AntsyConcernedPieKlappa-Vm0Fb28TTBp69fR4"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T01:46:18.176905+00:00",
     "2026-12-08T03:22:55.357324+00:00",
     "2026-12-08T04:33:21.741885+00:00",
     "2026-12-08T06:24:15.827552+00:00",
@@ -248,12 +248,13 @@
     "2026-12-26T13:23:00.902967+00:00",
     "2026-12-26T22:13:58.349284+00:00",
     "2026-12-27T09:04:37.184483+00:00",
-    "2026-12-27T16:28:04.774512+00:00"
+    "2026-12-27T16:28:04.774512+00:00",
+    "2026-12-28T01:26:56.044403+00:00"
   ],
   "ai_calls": [
-    "2026-12-26T22:13:21.164299+00:00",
     "2026-12-27T09:04:11.650978+00:00",
-    "2026-12-27T16:26:27.593075+00:00"
+    "2026-12-27T16:26:27.593075+00:00",
+    "2026-12-28T01:26:38.686308+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -601,26 +602,23 @@
     "ComfortableGeniusArugulaWTRuck-h3Qh0-5futoaE6UP",
     "TangibleRefinedClipsdadNerfBlueBlaster-AFty_tandahkObqg",
     "SaltyHungryElephantYouDontSay-6OSUYXnJwn4sKf9W",
-    "BombasticPlausibleSardineSSSsss-eCH521RQZX3qm5vZ"
+    "BombasticPlausibleSardineSSSsss-eCH521RQZX3qm5vZ",
+    "DistinctDreamyGazelleBibleThump-HBEX8MDijt_nbVrL",
+    "ZanySuaveBoarRlyTho-JOKvi2XT3Fx7IEOq",
+    "InterestingUnsightlyGarageTooSpicy-V7CNm64fgUDsDX0W"
   ],
   "gemini_calls": [
-    "2026-12-26T21:55:41.096693+00:00",
-    "2026-12-26T21:57:46.561068+00:00",
-    "2026-12-26T22:00:19.790635+00:00",
-    "2026-12-26T22:02:18.029100+00:00",
-    "2026-12-26T22:03:34.987504+00:00",
-    "2026-12-26T22:07:27.815296+00:00",
-    "2026-12-26T22:09:20.344554+00:00",
-    "2026-12-26T22:10:31.998928+00:00",
-    "2026-12-26T22:11:50.580995+00:00",
-    "2026-12-26T22:13:11.016645+00:00",
     "2026-12-27T08:54:59.418540+00:00",
     "2026-12-27T08:56:35.104315+00:00",
     "2026-12-27T09:00:26.376766+00:00",
     "2026-12-27T09:02:04.707879+00:00",
     "2026-12-27T09:03:50.223761+00:00",
     "2026-12-27T16:18:34.338247+00:00",
-    "2026-12-27T16:23:04.419047+00:00"
+    "2026-12-27T16:23:04.419047+00:00",
+    "2026-12-28T01:14:53.738549+00:00",
+    "2026-12-28T01:16:44.070871+00:00",
+    "2026-12-28T01:20:09.398562+00:00",
+    "2026-12-28T01:21:52.684680+00:00"
   ],
   "gemini_pause_until": 1798292048.7170222,
   "focus_turn": 0,
@@ -666,7 +664,8 @@
     "2960941087:311",
     "2966105307:160",
     "2969510108:343",
-    "2969699999:353"
+    "2969699999:353",
+    "2969699999:376"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -1778,6 +1777,46 @@
         "end": 51.5,
         "why": "The funny event happened before the clip; this is just them bickering."
       }
+    },
+    "ZanySuaveBoarRlyTho-JOKvi2XT3Fx7IEOq": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 52.0,
+        "why": "Boring stream setup talk and discord organization with no comedic payoff."
+      }
+    },
+    "InterestingUnsightlyGarageTooSpicy-V7CNm64fgUDsDX0W": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 9.0,
+        "why": "Streamer reading Twitter posts with stream lore and no clear punchline"
+      }
+    },
+    "AntsyConcernedPieKlappa-Vm0Fb28TTBp69fR4": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 2.5,
+        "end": 41.5,
+        "why": "His dramatic rage and aggressively feeding gingerbread to his friend is hilarious"
+      }
+    },
+    "DistinctDreamyGazelleBibleThump-HBEX8MDijt_nbVrL": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 20,
+        "why": "Streamer rambles about chat saying ew, lacks any real punchline."
+      }
     }
   },
   "uploads": [
@@ -1830,6 +1869,11 @@
       "id": "btW9IzrLzdM",
       "who": "lacy",
       "at": "2026-12-27T16:28:04.774482+00:00"
+    },
+    {
+      "id": "CYbIW_QPOXY",
+      "who": "lacy",
+      "at": "2026-12-28T01:26:56.044380+00:00"
     }
   ]
 }
