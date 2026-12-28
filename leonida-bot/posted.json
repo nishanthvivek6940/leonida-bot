@@ -605,20 +605,31 @@
     "BombasticPlausibleSardineSSSsss-eCH521RQZX3qm5vZ",
     "DistinctDreamyGazelleBibleThump-HBEX8MDijt_nbVrL",
     "ZanySuaveBoarRlyTho-JOKvi2XT3Fx7IEOq",
-    "InterestingUnsightlyGarageTooSpicy-V7CNm64fgUDsDX0W"
+    "InterestingUnsightlyGarageTooSpicy-V7CNm64fgUDsDX0W",
+    "SleepyExcitedCoyotePartyTime-HTuispvZQWunIwM8",
+    "NastySplendidCarabeefAliens-eCVaQv5R9ZtnC8mu",
+    "ConfidentAttractiveSandwichVoteYea-SAFly1twstjodmrN",
+    "MotionlessKawaiiCrowDeIlluminati-OSg9LixiDLfVqu1o",
+    "ThirstyAmazonianTrayImGlitch-MvqW3mi55oDiTigF",
+    "AggressiveAffluentMarrowTebowing-YiX1uTm5_87FvyWe",
+    "SpicyPlayfulTarsierDBstyle-mii9muxY78PQthYv",
+    "TangentialGorgeousSquirrelDoritosChip-KMkA58A2Yno-55jz",
+    "SoftCarefulPastaThunBeast-e4uvuxlqz0mcGprx"
   ],
   "gemini_calls": [
-    "2026-12-27T08:54:59.418540+00:00",
-    "2026-12-27T08:56:35.104315+00:00",
-    "2026-12-27T09:00:26.376766+00:00",
-    "2026-12-27T09:02:04.707879+00:00",
-    "2026-12-27T09:03:50.223761+00:00",
-    "2026-12-27T16:18:34.338247+00:00",
-    "2026-12-27T16:23:04.419047+00:00",
     "2026-12-28T01:14:53.738549+00:00",
     "2026-12-28T01:16:44.070871+00:00",
     "2026-12-28T01:20:09.398562+00:00",
-    "2026-12-28T01:21:52.684680+00:00"
+    "2026-12-28T01:21:52.684680+00:00",
+    "2026-12-28T19:12:26.239798+00:00",
+    "2026-12-28T19:15:53.709159+00:00",
+    "2026-12-28T19:19:21.008176+00:00",
+    "2026-12-28T19:25:16.006935+00:00",
+    "2026-12-28T19:27:36.687593+00:00",
+    "2026-12-28T19:30:03.146486+00:00",
+    "2026-12-28T19:31:25.672182+00:00",
+    "2026-12-28T19:33:09.333780+00:00",
+    "2026-12-28T19:34:25.258304+00:00"
   ],
   "gemini_pause_until": 1798292048.7170222,
   "focus_turn": 0,
@@ -1816,6 +1827,96 @@
         "start": 0,
         "end": 20,
         "why": "Streamer rambles about chat saying ew, lacks any real punchline."
+      }
+    },
+    "SleepyExcitedCoyotePartyTime-HTuispvZQWunIwM8": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 24.5,
+        "end": 33.0,
+        "why": "His pajama pants split open in the back showing red underwear."
+      }
+    },
+    "MotionlessKawaiiCrowDeIlluminati-OSg9LixiDLfVqu1o": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 0.0,
+        "end": 32.0,
+        "why": "casual commentary with no clear joke or comedic punchline"
+      }
+    },
+    "NastySplendidCarabeefAliens-eCVaQv5R9ZtnC8mu": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 8,
+        "start": 43.5,
+        "end": 80.8,
+        "why": "Drawn out bit of ordering huge amounts of food while friend despairs."
+      }
+    },
+    "ConfidentAttractiveSandwichVoteYea-SAFly1twstjodmrN": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 34.0,
+        "why": "Just a story setup with no punchline or funny moment"
+      }
+    },
+    "AggressiveAffluentMarrowTebowing-YiX1uTm5_87FvyWe": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 11,
+        "end": 30,
+        "why": "Jynxzi in disbelief after losing a chess match to a 700 elo player"
+      }
+    },
+    "ThirstyAmazonianTrayImGlitch-MvqW3mi55oDiTigF": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 49,
+        "why": "Streamer complains about someone messing with his webcam."
+      }
+    },
+    "SoftCarefulPastaThunBeast-e4uvuxlqz0mcGprx": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 9,
+        "start": 30,
+        "end": 35,
+        "why": "Streamer is confused by opponent's weird chess move"
+      }
+    },
+    "SpicyPlayfulTarsierDBstyle-mii9muxY78PQthYv": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 7,
+        "start": 23,
+        "end": 28,
+        "why": "Jynxzi gets upset at a trivia game scoring him low"
+      }
+    },
+    "TangentialGorgeousSquirrelDoritosChip-KMkA58A2Yno-55jz": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 30,
+        "end": 35,
+        "why": "Streamer tells a bad dad joke and gets zero reaction."
       }
     }
   },
