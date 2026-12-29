@@ -186,11 +186,11 @@
     "DeterminedFurtiveEggplantNerfRedBlaster-X_lm5pyXD_cImjIt",
     "HeadstrongBoxyCasettePermaSmug-W7H6I7tQuF8freOS",
     "AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV",
-    "AntsyConcernedPieKlappa-Vm0Fb28TTBp69fR4"
+    "AntsyConcernedPieKlappa-Vm0Fb28TTBp69fR4",
+    "HeartlessAliveJellyfishKappaWealth-GFMO2DH05tQNtjsL"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T03:22:55.357324+00:00",
     "2026-12-08T04:33:21.741885+00:00",
     "2026-12-08T06:24:15.827552+00:00",
     "2026-12-08T08:43:20.521469+00:00",
@@ -249,12 +249,11 @@
     "2026-12-26T22:13:58.349284+00:00",
     "2026-12-27T09:04:37.184483+00:00",
     "2026-12-27T16:28:04.774512+00:00",
-    "2026-12-28T01:26:56.044403+00:00"
+    "2026-12-28T01:26:56.044403+00:00",
+    "2026-12-29T02:53:58.241254+00:00"
   ],
   "ai_calls": [
-    "2026-12-27T09:04:11.650978+00:00",
-    "2026-12-27T16:26:27.593075+00:00",
-    "2026-12-28T01:26:38.686308+00:00"
+    "2026-12-29T02:53:37.918885+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -614,13 +613,21 @@
     "AggressiveAffluentMarrowTebowing-YiX1uTm5_87FvyWe",
     "SpicyPlayfulTarsierDBstyle-mii9muxY78PQthYv",
     "TangentialGorgeousSquirrelDoritosChip-KMkA58A2Yno-55jz",
-    "SoftCarefulPastaThunBeast-e4uvuxlqz0mcGprx"
+    "SoftCarefulPastaThunBeast-e4uvuxlqz0mcGprx",
+    "AgitatedPrettyShieldRalpherZ-HvTNQG_3Y5FMN_ID",
+    "CharmingCulturedFiddleheadsMau5-i_TsnRRIQWtpEOON",
+    "CrispyCourteousDurianHeyGuys-nCELb0SBVak_DRlf",
+    "AnnoyingTallTurtleNomNom-Eni3KsdqMloyH74m",
+    "CorrectBlatantEggKeepo-P5DMdny0N5AL7jHG",
+    "AlluringDelightfulCormorantPJSugar-cRG8jEtBCQ3BlZIE",
+    "BrainyClearBatteryLitFam-i6glgSOPvF6btRYx",
+    "ViscousTrappedWolverinePoooound-jBo0WDg58U2Tdt_g",
+    "GlamorousRenownedCatTBCheesePull-i21OBSaa8jExNZp1",
+    "SullenUnsightlyFlamingoOpieOP-Ge4NIAY7tO7abKVB",
+    "SwissThoughtfulGuanacoNotATK-qea1aTV8zuJtYP-V",
+    "HorribleAmazingMilkAsianGlow-WnAu2Fz-fBTHXXS4"
   ],
   "gemini_calls": [
-    "2026-12-28T01:14:53.738549+00:00",
-    "2026-12-28T01:16:44.070871+00:00",
-    "2026-12-28T01:20:09.398562+00:00",
-    "2026-12-28T01:21:52.684680+00:00",
     "2026-12-28T19:12:26.239798+00:00",
     "2026-12-28T19:15:53.709159+00:00",
     "2026-12-28T19:19:21.008176+00:00",
@@ -629,7 +636,20 @@
     "2026-12-28T19:30:03.146486+00:00",
     "2026-12-28T19:31:25.672182+00:00",
     "2026-12-28T19:33:09.333780+00:00",
-    "2026-12-28T19:34:25.258304+00:00"
+    "2026-12-28T19:34:25.258304+00:00",
+    "2026-12-29T02:29:07.360788+00:00",
+    "2026-12-29T02:31:32.958429+00:00",
+    "2026-12-29T02:33:49.579194+00:00",
+    "2026-12-29T02:35:18.295716+00:00",
+    "2026-12-29T02:39:07.988358+00:00",
+    "2026-12-29T02:40:16.955964+00:00",
+    "2026-12-29T02:42:09.927318+00:00",
+    "2026-12-29T02:43:07.030582+00:00",
+    "2026-12-29T02:45:21.038022+00:00",
+    "2026-12-29T02:47:56.877090+00:00",
+    "2026-12-29T02:50:09.679106+00:00",
+    "2026-12-29T02:51:54.960107+00:00",
+    "2026-12-29T02:53:14.614543+00:00"
   ],
   "gemini_pause_until": 1798292048.7170222,
   "focus_turn": 0,
@@ -676,7 +696,8 @@
     "2966105307:160",
     "2969510108:343",
     "2969699999:353",
-    "2969699999:376"
+    "2969699999:376",
+    "2970871707:261"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -1918,6 +1939,136 @@
         "end": 35,
         "why": "Streamer tells a bad dad joke and gets zero reaction."
       }
+    },
+    "CharmingCulturedFiddleheadsMau5-i_TsnRRIQWtpEOON": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 26.5,
+        "why": "Boring Fortnite lobby chatter organizing teams with no actual joke or punchline"
+      }
+    },
+    "AgitatedPrettyShieldRalpherZ-HvTNQG_3Y5FMN_ID": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 9,
+        "start": 0.0,
+        "end": 42.5,
+        "why": "Mom casually reviewing bikini calendar butts on stream with her son"
+      }
+    },
+    "CrispyCourteousDurianHeyGuys-nCELb0SBVak_DRlf": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 52.0,
+        "why": "Just streamers signing posters at an event with no funny moments"
+      }
+    },
+    "AlluringDelightfulCormorantPJSugar-cRG8jEtBCQ3BlZIE": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 27,
+        "end": 40,
+        "why": "Streamer doubts a guest's chess rating based on eye contact."
+      }
+    },
+    "BrainyClearBatteryLitFam-i6glgSOPvF6btRYx": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 6,
+        "start": 0,
+        "end": 12,
+        "why": "Streamer tries to guess trivia, fails and reacts normally."
+      }
+    },
+    "CorrectBlatantEggKeepo-P5DMdny0N5AL7jHG": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 18,
+        "end": 30,
+        "why": "Chess loss meltdown followed by sudden awkward bathroom break announcement."
+      }
+    },
+    "ViscousTrappedWolverinePoooound-jBo0WDg58U2Tdt_g": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 35,
+        "end": 57,
+        "why": "Streamer rambles about calling another streamer in a weird scenario."
+      }
+    },
+    "AnnoyingTallTurtleNomNom-Eni3KsdqMloyH74m": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 6,
+        "start": 0.0,
+        "end": 14.0,
+        "why": "Streamer reacts to custom 'Anti-Jynxzi' glasses and headphones meme box."
+      }
+    },
+    "HeartlessAliveJellyfishKappaWealth-GFMO2DH05tQNtjsL": {
+      "w0": 2,
+      "d": {
+        "funny": 6,
+        "standalone": 7,
+        "start": 55,
+        "end": 75,
+        "why": "The enemy suddenly screams and charges down the hill while CaseOh panics"
+      }
+    },
+    "SwissThoughtfulGuanacoNotATK-qea1aTV8zuJtYP-V": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 53.0,
+        "end": 80.0,
+        "why": "Slow gameplay footage with a weak, unfunny interaction at the end."
+      }
+    },
+    "SullenUnsightlyFlamingoOpieOP-Ge4NIAY7tO7abKVB": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 30.0,
+        "end": 72.0,
+        "why": "Absurd game situation, but drawn-out gameplay without a strong punchline."
+      }
+    },
+    "GlamorousRenownedCatTBCheesePull-i21OBSaa8jExNZp1": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 32,
+        "end": 64,
+        "why": "Caseoh refuses to shoot granny and santa as they start fighting"
+      }
+    },
+    "HorribleAmazingMilkAsianGlow-WnAu2Fz-fBTHXXS4": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 6,
+        "start": 16,
+        "end": 42,
+        "why": "Streamer overthinks a simple first grade question and gets locked out."
+      }
     }
   },
   "uploads": [
@@ -1975,6 +2126,11 @@
       "id": "CYbIW_QPOXY",
       "who": "lacy",
       "at": "2026-12-28T01:26:56.044380+00:00"
+    },
+    {
+      "id": "_6miEPACLqc",
+      "who": "caseoh_",
+      "at": "2026-12-29T02:53:58.241235+00:00"
     }
   ]
 }
