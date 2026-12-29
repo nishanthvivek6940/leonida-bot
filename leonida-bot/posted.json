@@ -625,12 +625,19 @@
     "GlamorousRenownedCatTBCheesePull-i21OBSaa8jExNZp1",
     "SullenUnsightlyFlamingoOpieOP-Ge4NIAY7tO7abKVB",
     "SwissThoughtfulGuanacoNotATK-qea1aTV8zuJtYP-V",
-    "HorribleAmazingMilkAsianGlow-WnAu2Fz-fBTHXXS4"
+    "HorribleAmazingMilkAsianGlow-WnAu2Fz-fBTHXXS4",
+    "BlitheSoftBasenjiLitty-frChuqzeGbJynCXy",
+    "VenomousBreakableMangoKeyboardCat-z8LRfIfqaf-G3NSk",
+    "GloriousSpeedyTrayPJSalt-7N7slfqWX16wMq_H",
+    "BoldPrettyJaguarAliens-DrJaPL0dKW4WVQfS",
+    "SuperDaintyCatTheThing-OsxQc5sR5nmPb_uB",
+    "PeppyHelplessAdminPJSalt-UqKrQSP7CWyazHwv",
+    "FineRelievedStorkDendiFace-p5RCwSbDChMKkl7r",
+    "ResilientViscousRaccoonEagleEye-x6UAE97e8xaOoBjN",
+    "SingleWanderingSalsifyBlargNaut-EFQYvjQkh5mlSwG5",
+    "LaconicVictoriousCoffeeCharlieBitMe-32x6_NQJBxW2CdJr"
   ],
   "gemini_calls": [
-    "2026-12-28T19:12:26.239798+00:00",
-    "2026-12-28T19:15:53.709159+00:00",
-    "2026-12-28T19:19:21.008176+00:00",
     "2026-12-28T19:25:16.006935+00:00",
     "2026-12-28T19:27:36.687593+00:00",
     "2026-12-28T19:30:03.146486+00:00",
@@ -650,7 +657,17 @@
     "2026-12-29T02:50:09.679106+00:00",
     "2026-12-29T02:51:54.960107+00:00",
     "2026-12-29T02:53:14.614543+00:00",
-    "2026-12-29T11:09:02.890340+00:00"
+    "2026-12-29T11:09:02.890340+00:00",
+    "2026-12-29T18:56:31.799383+00:00",
+    "2026-12-29T19:01:07.028564+00:00",
+    "2026-12-29T19:06:01.695053+00:00",
+    "2026-12-29T19:09:53.740959+00:00",
+    "2026-12-29T19:11:45.661114+00:00",
+    "2026-12-29T19:14:07.553357+00:00",
+    "2026-12-29T19:16:29.858318+00:00",
+    "2026-12-29T19:18:23.090336+00:00",
+    "2026-12-29T19:20:22.644764+00:00",
+    "2026-12-29T19:23:23.532283+00:00"
   ],
   "gemini_pause_until": 1798543497.168158,
   "focus_turn": 0,
@@ -2070,6 +2087,106 @@
         "start": 16,
         "end": 42,
         "why": "Streamer overthinks a simple first grade question and gets locked out."
+      }
+    },
+    "SuperDaintyCatTheThing-OsxQc5sR5nmPb_uB": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 14.9,
+        "end": 65.0,
+        "why": "Streamer ranting and hyping a gaming series to chat without a punchline."
+      }
+    },
+    "BoldPrettyJaguarAliens-DrJaPL0dKW4WVQfS": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 8,
+        "end": 42,
+        "why": "Boring Fortnite gameplay with zero context or funny moments."
+      }
+    },
+    "PeppyHelplessAdminPJSalt-UqKrQSP7CWyazHwv": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 41,
+        "why": "normal gameplay with loud streamer reacting"
+      }
+    },
+    "VenomousBreakableMangoKeyboardCat-z8LRfIfqaf-G3NSk": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 0,
+        "end": 10,
+        "why": "Streamer pranks his friend by making him run away while filming."
+      }
+    },
+    "BlitheSoftBasenjiLitty-frChuqzeGbJynCXy": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 7,
+        "start": 0,
+        "end": 14,
+        "why": "Streamer loses a gambling hand and has a funny breakdown."
+      }
+    },
+    "GloriousSpeedyTrayPJSalt-7N7slfqWX16wMq_H": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 51.0,
+        "why": "Low energy complaining about gingerbread house with no comedic punchline"
+      }
+    },
+    "ResilientViscousRaccoonEagleEye-x6UAE97e8xaOoBjN": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 0.0,
+        "end": 7.0,
+        "why": "Just loud screaming and generic rage at a chess move"
+      }
+    },
+    "SingleWanderingSalsifyBlargNaut-EFQYvjQkh5mlSwG5": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 30.0,
+        "end": 40.0,
+        "why": "Just standard streamer ranting and hyping himself up"
+      }
+    },
+    "FineRelievedStorkDendiFace-p5RCwSbDChMKkl7r": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 0,
+        "end": 35,
+        "why": "Streamer rants about an operator being terrible but places him in S-tier"
+      }
+    },
+    "LaconicVictoriousCoffeeCharlieBitMe-32x6_NQJBxW2CdJr": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 30.0,
+        "end": 56.0,
+        "why": "Just normal chess gameplay with confident commentary and no clear punchline"
       }
     }
   },
