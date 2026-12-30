@@ -669,19 +669,25 @@
     "VivaciousSpikyBunnyPrimeMe-CDwBzNn2ExXds2eZ",
     "WrongObeseGullPanicBasket-8V9ZWVg6sLL9I6O1",
     "AliveDarlingCobblerHotPokket-L5M3vMFxnetkI4fb",
-    "TawdryResoluteRingKappaClaus-G3jQ3P752dw4Qu_i"
+    "TawdryResoluteRingKappaClaus-G3jQ3P752dw4Qu_i",
+    "BrainyPoisedWebDAESuppy-AcoTSKgZijUPh8q2",
+    "SaltyBloodyQueleaOMGScoots-ZwOpc4fTWEIsUcc3",
+    "SucculentSeductiveCoyoteDatBoi-XVOt2ZH8x2SexG0Q",
+    "ElegantPerfectCoyoteWutFace-YYSKNC7s0Z32NN5s",
+    "OddFitTrayYouWHY-FeDKCq3g3RZpbU6w",
+    "FaintTenaciousGoblinCharlietheUnicorn-ad4Ilabs3pzuaZ9h",
+    "SpineyFaintDolphinNotLikeThis-0HGShMuez40MPDBj",
+    "AggressiveFastFriesGivePLZ-UJYXE7HIwtZ1vRsC",
+    "RoughDullWatercressRalpherZ-spRWYl53_2E89wpT",
+    "SuaveTubularMelonCeilingCat-vW6Zm9hpAtTcD8gK",
+    "QuaintLovelyWebPlanking-a1xITYbHc0CA9TSI",
+    "SavoryFaintBisonPJSugar-vFpM7QXSyAtJB5R4",
+    "YawningProductiveWallabyCopyThis-jmhGID1E0B2JQvOu",
+    "DignifiedLaconicHamsterNononoCat-MJ9KJKfotNCkPLCo",
+    "SplendidPatientGarlicFrankerZ-4u6WMLT1-Mnp13_-",
+    "CloudyClearCougarWholeWheat--E_m_x6AS3sUZOvV"
   ],
   "gemini_calls": [
-    "2026-12-29T18:56:31.799383+00:00",
-    "2026-12-29T19:01:07.028564+00:00",
-    "2026-12-29T19:06:01.695053+00:00",
-    "2026-12-29T19:09:53.740959+00:00",
-    "2026-12-29T19:11:45.661114+00:00",
-    "2026-12-29T19:14:07.553357+00:00",
-    "2026-12-29T19:16:29.858318+00:00",
-    "2026-12-29T19:18:23.090336+00:00",
-    "2026-12-29T19:20:22.644764+00:00",
-    "2026-12-29T19:23:23.532283+00:00",
     "2026-12-30T00:46:29.975028+00:00",
     "2026-12-30T00:49:40.401988+00:00",
     "2026-12-30T00:52:34.178951+00:00",
@@ -711,7 +717,23 @@
     "2026-12-30T16:25:42.952410+00:00",
     "2026-12-30T16:26:36.069938+00:00",
     "2026-12-30T16:27:30.570226+00:00",
-    "2026-12-30T16:29:38.288313+00:00"
+    "2026-12-30T16:29:38.288313+00:00",
+    "2026-12-30T22:11:56.631024+00:00",
+    "2026-12-30T22:16:52.210652+00:00",
+    "2026-12-30T22:20:31.534345+00:00",
+    "2026-12-30T22:21:49.833675+00:00",
+    "2026-12-30T22:22:59.144142+00:00",
+    "2026-12-30T22:24:23.200361+00:00",
+    "2026-12-30T22:26:02.246965+00:00",
+    "2026-12-30T22:27:38.992548+00:00",
+    "2026-12-30T22:29:38.989664+00:00",
+    "2026-12-30T22:30:41.969513+00:00",
+    "2026-12-30T22:32:13.777866+00:00",
+    "2026-12-30T22:33:52.840783+00:00",
+    "2026-12-30T22:35:43.868201+00:00",
+    "2026-12-30T22:37:46.551580+00:00",
+    "2026-12-30T22:39:47.530690+00:00",
+    "2026-12-30T22:42:47.575228+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -2525,6 +2547,166 @@
         "start": 3,
         "end": 28,
         "why": "Streamer rambles about chess strategy without any clear comedic punchline."
+      }
+    },
+    "ElegantPerfectCoyoteWutFace-YYSKNC7s0Z32NN5s": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 48.0,
+        "end": 56.5,
+        "why": "Just streamer drama commentary and self-aggrandizing rant without comedic punchline"
+      }
+    },
+    "SucculentSeductiveCoyoteDatBoi-XVOt2ZH8x2SexG0Q": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 49,
+        "why": "Boring stream filler, no punchline or funny moment."
+      }
+    },
+    "BrainyPoisedWebDAESuppy-AcoTSKgZijUPh8q2": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 7,
+        "start": 44,
+        "end": 81,
+        "why": "Streamer reads his embarrassing, overly flattering voice message DMs to Drake."
+      }
+    },
+    "SaltyBloodyQueleaOMGScoots-ZwOpc4fTWEIsUcc3": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 9,
+        "end": 25,
+        "why": "Streamer is confused why his surgeon sent him a Fortnite reel."
+      }
+    },
+    "FaintTenaciousGoblinCharlietheUnicorn-ad4Ilabs3pzuaZ9h": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 21,
+        "end": 40,
+        "why": "Streamer rambles about messaging people with no punchline or payoff."
+      }
+    },
+    "SpineyFaintDolphinNotLikeThis-0HGShMuez40MPDBj": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 80,
+        "why": "Boring DM scrolling with zero comedic payoff."
+      }
+    },
+    "OddFitTrayYouWHY-FeDKCq3g3RZpbU6w": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 41.0,
+        "why": "Just streamer talking to chat and reading a mean comment."
+      }
+    },
+    "QuaintLovelyWebPlanking-a1xITYbHc0CA9TSI": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 0,
+        "end": 14,
+        "why": "Streamer plays chess, acts hyped over a normal move."
+      }
+    },
+    "SuaveTubularMelonCeilingCat-vW6Zm9hpAtTcD8gK": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 7,
+        "start": 3,
+        "end": 14,
+        "why": "Jynxzi misses a back rank mate and is speechless."
+      }
+    },
+    "AggressiveFastFriesGivePLZ-UJYXE7HIwtZ1vRsC": {
+      "w0": 2,
+      "d": {
+        "funny": 6,
+        "standalone": 7,
+        "start": 10,
+        "end": 28,
+        "why": "Chess opponent completely trolls Jynxzi with funny reactions."
+      }
+    },
+    "SavoryFaintBisonPJSugar-vFpM7QXSyAtJB5R4": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 10,
+        "why": "Streamer plays chess, thinks he is Magnus Carlsen, then whines."
+      }
+    },
+    "RoughDullWatercressRalpherZ-spRWYl53_2E89wpT": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 32,
+        "end": 39,
+        "why": "Streamer struggles with trivia game and gets mediocre points."
+      }
+    },
+    "YawningProductiveWallabyCopyThis-jmhGID1E0B2JQvOu": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 32,
+        "end": 56,
+        "why": "Streamer watches gameplay replay and dramatically accuses game character of stopping"
+      }
+    },
+    "CloudyClearCougarWholeWheat--E_m_x6AS3sUZOvV": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0,
+        "end": 52,
+        "why": "Streamer watching a game cutscene with minimal commentary."
+      }
+    },
+    "DignifiedLaconicHamsterNononoCat-MJ9KJKfotNCkPLCo": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 0,
+        "end": 73,
+        "why": "Streamer plays a Roblox horror game and roleplays aggressively with a bot."
+      }
+    },
+    "SplendidPatientGarlicFrankerZ-4u6WMLT1-Mnp13_-": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 9,
+        "end": 26,
+        "why": "Streamer shovels snow in a buggy game, nothing funny happens."
       }
     }
   },
