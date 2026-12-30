@@ -635,15 +635,21 @@
     "FineRelievedStorkDendiFace-p5RCwSbDChMKkl7r",
     "ResilientViscousRaccoonEagleEye-x6UAE97e8xaOoBjN",
     "SingleWanderingSalsifyBlargNaut-EFQYvjQkh5mlSwG5",
-    "LaconicVictoriousCoffeeCharlieBitMe-32x6_NQJBxW2CdJr"
+    "LaconicVictoriousCoffeeCharlieBitMe-32x6_NQJBxW2CdJr",
+    "EvilProudCrabsOhMyDog-oh57lvKx4gIlaMAl",
+    "PlacidApatheticCheddarDxCat-webi5mOj9UtrN7DA",
+    "InexpensiveSecretiveNewtVoteNay-rrbEd5-waohTXmlu",
+    "LovelySweetParrotSSSsss-Q5DsoOH-gsxriZ7v",
+    "PluckyRudeSalsifySMOrc-dwJkwrq1Y_sDAURW",
+    "KindHandsomeCougarPrimeMe-7l-0ZAKjf16BhzKv",
+    "ViscousCheerfulWebCorgiDerp-hE_j_lbogWFXG6Xt",
+    "OptimisticAbstemiousStinkbugBuddhaBar-FA-P1JKWc4gEOSjp",
+    "ColdbloodedJollyPepperoniMVGame-o696_k9gCYS_r_v4",
+    "CrispySolidAntTheRinger-7iC_ZeW1c1r0gLX_",
+    "FragileRepleteYamM4xHeh-exfswjWlDPu4tqX7",
+    "ExquisiteRefinedSalamanderBIRB-GFxYTY6XIj8cG7ov"
   ],
   "gemini_calls": [
-    "2026-12-28T19:25:16.006935+00:00",
-    "2026-12-28T19:27:36.687593+00:00",
-    "2026-12-28T19:30:03.146486+00:00",
-    "2026-12-28T19:31:25.672182+00:00",
-    "2026-12-28T19:33:09.333780+00:00",
-    "2026-12-28T19:34:25.258304+00:00",
     "2026-12-29T02:29:07.360788+00:00",
     "2026-12-29T02:31:32.958429+00:00",
     "2026-12-29T02:33:49.579194+00:00",
@@ -667,7 +673,19 @@
     "2026-12-29T19:16:29.858318+00:00",
     "2026-12-29T19:18:23.090336+00:00",
     "2026-12-29T19:20:22.644764+00:00",
-    "2026-12-29T19:23:23.532283+00:00"
+    "2026-12-29T19:23:23.532283+00:00",
+    "2026-12-30T00:46:29.975028+00:00",
+    "2026-12-30T00:49:40.401988+00:00",
+    "2026-12-30T00:52:34.178951+00:00",
+    "2026-12-30T00:54:05.629854+00:00",
+    "2026-12-30T00:55:21.115415+00:00",
+    "2026-12-30T00:57:03.317994+00:00",
+    "2026-12-30T00:58:00.294589+00:00",
+    "2026-12-30T00:59:06.053027+00:00",
+    "2026-12-30T01:01:56.923893+00:00",
+    "2026-12-30T01:04:14.889913+00:00",
+    "2026-12-30T01:06:43.276249+00:00",
+    "2026-12-30T01:09:13.786436+00:00"
   ],
   "gemini_pause_until": 1798543497.168158,
   "focus_turn": 0,
@@ -2187,6 +2205,126 @@
         "start": 30.0,
         "end": 56.0,
         "why": "Just normal chess gameplay with confident commentary and no clear punchline"
+      }
+    },
+    "PlacidApatheticCheddarDxCat-webi5mOj9UtrN7DA": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 29,
+        "end": 47,
+        "why": "Streamer discovers a weird red mark on his back"
+      }
+    },
+    "EvilProudCrabsOhMyDog-oh57lvKx4gIlaMAl": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 21,
+        "end": 66,
+        "why": "Messy prank leaves ranch dressing all over his sock."
+      }
+    },
+    "LovelySweetParrotSSSsss-Q5DsoOH-gsxriZ7v": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 41,
+        "end": 48,
+        "why": "Long boring R6 gameplay clip with no real punchline."
+      }
+    },
+    "InexpensiveSecretiveNewtVoteNay-rrbEd5-waohTXmlu": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 0,
+        "end": 42,
+        "why": "Boring trivia gameplay with the streamer mumbling and rambling endlessly."
+      }
+    },
+    "ViscousCheerfulWebCorgiDerp-hE_j_lbogWFXG6Xt": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 52,
+        "why": "Streamer rambles about chess with no punchline or funny moment."
+      }
+    },
+    "PluckyRudeSalsifySMOrc-dwJkwrq1Y_sDAURW": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 0,
+        "end": 69,
+        "why": "Long clip with no distinct punchline or major reaction."
+      }
+    },
+    "KindHandsomeCougarPrimeMe-7l-0ZAKjf16BhzKv": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 0,
+        "end": 31,
+        "why": "Boring chess gameplay with rambling commentary. Not funny."
+      }
+    },
+    "ColdbloodedJollyPepperoniMVGame-o696_k9gCYS_r_v4": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 26,
+        "why": "Boring rant about eating raw pasta."
+      }
+    },
+    "ExquisiteRefinedSalamanderBIRB-GFxYTY6XIj8cG7ov": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 1,
+        "end": 6,
+        "why": "Streamer yells at chat over fake steak product, low comedic value."
+      }
+    },
+    "CrispySolidAntTheRinger-7iC_ZeW1c1r0gLX_": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 1,
+        "end": 49,
+        "why": "Streamer rambles about frozen food in front of the fridge."
+      }
+    },
+    "FragileRepleteYamM4xHeh-exfswjWlDPu4tqX7": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 7,
+        "start": 37.0,
+        "end": 81.4,
+        "why": "Streamer reviews frozen meals in fridge, chat mocks him."
+      }
+    },
+    "OptimisticAbstemiousStinkbugBuddhaBar-FA-P1JKWc4gEOSjp": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 13,
+        "end": 26,
+        "why": "CaseOh screaming at the game customer to pay up."
       }
     }
   },
