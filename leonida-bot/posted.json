@@ -188,11 +188,11 @@
     "AmazonianOptimisticSnakeGingerPower-s1nhelwwhD1oN2fV",
     "AntsyConcernedPieKlappa-Vm0Fb28TTBp69fR4",
     "HeartlessAliveJellyfishKappaWealth-GFMO2DH05tQNtjsL",
-    "GenerousTalentedPepperTheRinger-fKe5gcB5PHZ2NVCs"
+    "GenerousTalentedPepperTheRinger-fKe5gcB5PHZ2NVCs",
+    "BenevolentShortCrocodileTooSpicy-ZQr_n2Q7x3Any2un"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T06:24:15.827552+00:00",
     "2026-12-08T08:43:20.521469+00:00",
     "2026-12-08T10:28:01.245466+00:00",
     "2026-12-08T12:29:05.685894+00:00",
@@ -251,13 +251,14 @@
     "2026-12-27T16:28:04.774512+00:00",
     "2026-12-28T01:26:56.044403+00:00",
     "2026-12-29T02:53:58.241254+00:00",
-    "2026-12-29T11:11:49.748867+00:00"
+    "2026-12-29T11:11:49.748867+00:00",
+    "2026-12-30T08:16:06.240897+00:00"
   ],
   "ai_calls": [
-    "2026-12-29T02:53:37.918885+00:00",
     "2026-12-29T11:09:57.169247+00:00",
     "2026-12-29T11:11:31.147751+00:00",
-    "2026-12-29T11:11:43.944163+00:00"
+    "2026-12-29T11:11:43.944163+00:00",
+    "2026-12-30T08:15:48.685356+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -647,22 +648,14 @@
     "ColdbloodedJollyPepperoniMVGame-o696_k9gCYS_r_v4",
     "CrispySolidAntTheRinger-7iC_ZeW1c1r0gLX_",
     "FragileRepleteYamM4xHeh-exfswjWlDPu4tqX7",
-    "ExquisiteRefinedSalamanderBIRB-GFxYTY6XIj8cG7ov"
+    "ExquisiteRefinedSalamanderBIRB-GFxYTY6XIj8cG7ov",
+    "EncouragingFancySkunkThunBeast-0E2GltG_TNQyrJYx",
+    "PoliteSmilingLegResidentSleeper-tpTvZUVmrw7Ly0IQ",
+    "SweetCoweringWolfDeIlluminati-3ZiP8leAn91B7fQE",
+    "NimbleStrongIguanaOpieOP-5akT-FkBKciz3J0z",
+    "CuriousGoodTermiteRedCoat-WcX1eaFEqRcBCxma"
   ],
   "gemini_calls": [
-    "2026-12-29T02:29:07.360788+00:00",
-    "2026-12-29T02:31:32.958429+00:00",
-    "2026-12-29T02:33:49.579194+00:00",
-    "2026-12-29T02:35:18.295716+00:00",
-    "2026-12-29T02:39:07.988358+00:00",
-    "2026-12-29T02:40:16.955964+00:00",
-    "2026-12-29T02:42:09.927318+00:00",
-    "2026-12-29T02:43:07.030582+00:00",
-    "2026-12-29T02:45:21.038022+00:00",
-    "2026-12-29T02:47:56.877090+00:00",
-    "2026-12-29T02:50:09.679106+00:00",
-    "2026-12-29T02:51:54.960107+00:00",
-    "2026-12-29T02:53:14.614543+00:00",
     "2026-12-29T11:09:02.890340+00:00",
     "2026-12-29T18:56:31.799383+00:00",
     "2026-12-29T19:01:07.028564+00:00",
@@ -685,7 +678,14 @@
     "2026-12-30T01:01:56.923893+00:00",
     "2026-12-30T01:04:14.889913+00:00",
     "2026-12-30T01:06:43.276249+00:00",
-    "2026-12-30T01:09:13.786436+00:00"
+    "2026-12-30T01:09:13.786436+00:00",
+    "2026-12-30T08:00:27.308277+00:00",
+    "2026-12-30T08:03:11.427506+00:00",
+    "2026-12-30T08:05:42.761159+00:00",
+    "2026-12-30T08:08:02.222690+00:00",
+    "2026-12-30T08:10:48.536108+00:00",
+    "2026-12-30T08:13:30.755007+00:00",
+    "2026-12-30T08:15:02.201653+00:00"
   ],
   "gemini_pause_until": 1798543497.168158,
   "focus_turn": 0,
@@ -734,7 +734,8 @@
     "2969699999:353",
     "2969699999:376",
     "2970871707:261",
-    "2970420524:15"
+    "2970420524:15",
+    "2971825540:457"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -2326,6 +2327,76 @@
         "end": 26,
         "why": "CaseOh screaming at the game customer to pay up."
       }
+    },
+    "CuriousGoodTermiteRedCoat-WcX1eaFEqRcBCxma": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 48,
+        "why": "Boring gameplay with bizarre npc dialogue lacks comedic punchline."
+      }
+    },
+    "ConcernedObeseAyeayeDuDudu-UoqGcaWFn6afTGhe": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 41,
+        "end": 74,
+        "why": "CaseOh panics on the phone after messing up the boss."
+      }
+    },
+    "PoliteSmilingLegResidentSleeper-tpTvZUVmrw7Ly0IQ": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 35,
+        "end": 62,
+        "why": "Streamer roleplays an overly dramatic robbery conversation with a phone NPC"
+      }
+    },
+    "SweetCoweringWolfDeIlluminati-3ZiP8leAn91B7fQE": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 1,
+        "end": 12,
+        "why": "Granny and Santa dancing awkwardly is mildly amusing game glitch."
+      }
+    },
+    "NimbleStrongIguanaOpieOP-5akT-FkBKciz3J0z": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 14,
+        "end": 20,
+        "why": "CaseOh gets smacked by a cat in a weird game."
+      }
+    },
+    "BenevolentShortCrocodileTooSpicy-ZQr_n2Q7x3Any2un": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 0,
+        "end": 12,
+        "why": "CaseOh yells at the game in disbelief over unpaid work."
+      }
+    },
+    "EncouragingFancySkunkThunBeast-0E2GltG_TNQyrJYx": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 21,
+        "end": 50,
+        "why": "Funny NPC dialogue about Napoleon building the glass pyramid in Paris"
+      }
     }
   },
   "uploads": [
@@ -2393,6 +2464,11 @@
       "id": "KJE5M8-tim0",
       "who": "lacy",
       "at": "2026-12-29T11:11:49.748845+00:00"
+    },
+    {
+      "id": "gvSZ2nmmokg",
+      "who": "caseoh_",
+      "at": "2026-12-30T08:16:06.240865+00:00"
     }
   ]
 }
