@@ -189,11 +189,13 @@
     "AntsyConcernedPieKlappa-Vm0Fb28TTBp69fR4",
     "HeartlessAliveJellyfishKappaWealth-GFMO2DH05tQNtjsL",
     "GenerousTalentedPepperTheRinger-fKe5gcB5PHZ2NVCs",
-    "BenevolentShortCrocodileTooSpicy-ZQr_n2Q7x3Any2un"
+    "BenevolentShortCrocodileTooSpicy-ZQr_n2Q7x3Any2un",
+    "MistyJazzyFlyMcaT-41BdnPA509dXf3rG",
+    "ShortJoyousFriesMoreCowbell--C0wiQW35dzdBUUT",
+    "ConcernedObeseAyeayeDuDudu-UoqGcaWFn6afTGhe"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T08:43:20.521469+00:00",
     "2026-12-08T10:28:01.245466+00:00",
     "2026-12-08T12:29:05.685894+00:00",
     "2026-12-08T21:18:36.739926+00:00",
@@ -252,13 +254,15 @@
     "2026-12-28T01:26:56.044403+00:00",
     "2026-12-29T02:53:58.241254+00:00",
     "2026-12-29T11:11:49.748867+00:00",
-    "2026-12-30T08:16:06.240897+00:00"
+    "2026-12-30T08:16:06.240897+00:00",
+    "2026-12-30T16:44:02.593438+00:00"
   ],
   "ai_calls": [
-    "2026-12-29T11:09:57.169247+00:00",
-    "2026-12-29T11:11:31.147751+00:00",
-    "2026-12-29T11:11:43.944163+00:00",
-    "2026-12-30T08:15:48.685356+00:00"
+    "2026-12-30T08:15:48.685356+00:00",
+    "2026-12-30T16:33:27.070273+00:00",
+    "2026-12-30T16:36:35.334986+00:00",
+    "2026-12-30T16:39:22.030654+00:00",
+    "2026-12-30T16:42:00.804201+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -389,8 +393,10 @@
     }
   },
   "ai_big_calls": [
-    "2026-12-29T11:09:57.169305+00:00",
-    "2026-12-29T11:11:31.147849+00:00"
+    "2026-12-30T16:33:27.070334+00:00",
+    "2026-12-30T16:36:35.335070+00:00",
+    "2026-12-30T16:39:22.030723+00:00",
+    "2026-12-30T16:42:00.804271+00:00"
   ],
   "taste": [
     {
@@ -653,10 +659,19 @@
     "PoliteSmilingLegResidentSleeper-tpTvZUVmrw7Ly0IQ",
     "SweetCoweringWolfDeIlluminati-3ZiP8leAn91B7fQE",
     "NimbleStrongIguanaOpieOP-5akT-FkBKciz3J0z",
-    "CuriousGoodTermiteRedCoat-WcX1eaFEqRcBCxma"
+    "CuriousGoodTermiteRedCoat-WcX1eaFEqRcBCxma",
+    "FurryAthleticCrabsCurseLit-s9IuVPYFjPkpZRXM",
+    "AgitatedSolidMagpieArgieB8-MNJLRWZ8P-UHjgsK",
+    "BumblingMoralPotatoCharlietheUnicorn-hZzRx_ZB9LxLN1rp",
+    "BeautifulAssiduousDinosaurGingerPower-38Y1GulJVyKwFMS4",
+    "CooperativeNeighborlyOpossumRlyTho-EBDGhpUBhaLBtz84",
+    "BovineBeautifulPenguinBuddhaBar-v2-Giof6PYkP_iCM",
+    "VivaciousSpikyBunnyPrimeMe-CDwBzNn2ExXds2eZ",
+    "WrongObeseGullPanicBasket-8V9ZWVg6sLL9I6O1",
+    "AliveDarlingCobblerHotPokket-L5M3vMFxnetkI4fb",
+    "TawdryResoluteRingKappaClaus-G3jQ3P752dw4Qu_i"
   ],
   "gemini_calls": [
-    "2026-12-29T11:09:02.890340+00:00",
     "2026-12-29T18:56:31.799383+00:00",
     "2026-12-29T19:01:07.028564+00:00",
     "2026-12-29T19:06:01.695053+00:00",
@@ -685,9 +700,20 @@
     "2026-12-30T08:08:02.222690+00:00",
     "2026-12-30T08:10:48.536108+00:00",
     "2026-12-30T08:13:30.755007+00:00",
-    "2026-12-30T08:15:02.201653+00:00"
+    "2026-12-30T08:15:02.201653+00:00",
+    "2026-12-30T16:12:53.791601+00:00",
+    "2026-12-30T16:15:00.908019+00:00",
+    "2026-12-30T16:19:29.604886+00:00",
+    "2026-12-30T16:20:11.409756+00:00",
+    "2026-12-30T16:21:59.480280+00:00",
+    "2026-12-30T16:23:16.880818+00:00",
+    "2026-12-30T16:24:35.835135+00:00",
+    "2026-12-30T16:25:42.952410+00:00",
+    "2026-12-30T16:26:36.069938+00:00",
+    "2026-12-30T16:27:30.570226+00:00",
+    "2026-12-30T16:29:38.288313+00:00"
   ],
-  "gemini_pause_until": 1798543497.168158,
+  "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
   "posted_moments": [
     "2951684585:151",
@@ -735,7 +761,10 @@
     "2969699999:376",
     "2970871707:261",
     "2970420524:15",
-    "2971825540:457"
+    "2971825540:457",
+    "2970871707:383",
+    "2972785726:339",
+    "2971825540:453"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -2397,6 +2426,106 @@
         "end": 50,
         "why": "Funny NPC dialogue about Napoleon building the glass pyramid in Paris"
       }
+    },
+    "AgitatedSolidMagpieArgieB8-MNJLRWZ8P-UHjgsK": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 44.0,
+        "why": "Low energy sports betting talk watching someone lie on the floor"
+      }
+    },
+    "BeautifulAssiduousDinosaurGingerPower-38Y1GulJVyKwFMS4": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 35,
+        "why": "Low energy stream moment with no real punchline or meme value."
+      }
+    },
+    "BumblingMoralPotatoCharlietheUnicorn-hZzRx_ZB9LxLN1rp": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 70,
+        "why": "Lacy rambles about making a viral TikTok, boring and repetitive."
+      }
+    },
+    "CooperativeNeighborlyOpossumRlyTho-EBDGhpUBhaLBtz84": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0,
+        "end": 42,
+        "why": "Lacy lists his new year resolutions and invents the word handymany."
+      }
+    },
+    "FurryAthleticCrabsCurseLit-s9IuVPYFjPkpZRXM": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 0,
+        "end": 54,
+        "why": "Streamer scrolling through awkward Instagram Reels on stream."
+      }
+    },
+    "BovineBeautifulPenguinBuddhaBar-v2-Giof6PYkP_iCM": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 3,
+        "end": 35,
+        "why": "Streamer rants about eggplant emoji and penis after failing word game"
+      }
+    },
+    "VivaciousSpikyBunnyPrimeMe-CDwBzNn2ExXds2eZ": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 9,
+        "end": 22,
+        "why": "Streamer reacts to someone sleeping in a sterile room awkwardly."
+      }
+    },
+    "WrongObeseGullPanicBasket-8V9ZWVg6sLL9I6O1": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 20,
+        "why": "Streamer asks chat to vote, then abruptly walks away leaving stream running."
+      }
+    },
+    "AliveDarlingCobblerHotPokket-L5M3vMFxnetkI4fb": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 13,
+        "end": 19,
+        "why": "Streamer is agonizing over a tough chess match."
+      }
+    },
+    "TawdryResoluteRingKappaClaus-G3jQ3P752dw4Qu_i": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 3,
+        "end": 28,
+        "why": "Streamer rambles about chess strategy without any clear comedic punchline."
+      }
     }
   },
   "uploads": [
@@ -2469,6 +2598,14 @@
       "id": "gvSZ2nmmokg",
       "who": "caseoh_",
       "at": "2026-12-30T08:16:06.240865+00:00"
+    },
+    {
+      "id": "Xy8rtNHM4Pw",
+      "who": "caseoh_",
+      "at": "2026-12-30T16:44:02.593457+00:00"
     }
+  ],
+  "title_picks": [
+    9
   ]
 }
