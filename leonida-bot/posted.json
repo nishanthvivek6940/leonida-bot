@@ -192,11 +192,11 @@
     "BenevolentShortCrocodileTooSpicy-ZQr_n2Q7x3Any2un",
     "MistyJazzyFlyMcaT-41BdnPA509dXf3rG",
     "ShortJoyousFriesMoreCowbell--C0wiQW35dzdBUUT",
-    "ConcernedObeseAyeayeDuDudu-UoqGcaWFn6afTGhe"
+    "ConcernedObeseAyeayeDuDudu-UoqGcaWFn6afTGhe",
+    "InspiringOnerousHeronCeilingCat--Ze5R4wHXoJl_57O"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T10:28:01.245466+00:00",
     "2026-12-08T12:29:05.685894+00:00",
     "2026-12-08T21:18:36.739926+00:00",
     "2026-12-08T23:22:41.135283+00:00",
@@ -255,14 +255,16 @@
     "2026-12-29T02:53:58.241254+00:00",
     "2026-12-29T11:11:49.748867+00:00",
     "2026-12-30T08:16:06.240897+00:00",
-    "2026-12-30T16:44:02.593438+00:00"
+    "2026-12-30T16:44:02.593438+00:00",
+    "2026-12-31T03:11:12.289851+00:00"
   ],
   "ai_calls": [
     "2026-12-30T08:15:48.685356+00:00",
     "2026-12-30T16:33:27.070273+00:00",
     "2026-12-30T16:36:35.334986+00:00",
     "2026-12-30T16:39:22.030654+00:00",
-    "2026-12-30T16:42:00.804201+00:00"
+    "2026-12-30T16:42:00.804201+00:00",
+    "2026-12-31T03:10:18.288804+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -685,21 +687,17 @@
     "YawningProductiveWallabyCopyThis-jmhGID1E0B2JQvOu",
     "DignifiedLaconicHamsterNononoCat-MJ9KJKfotNCkPLCo",
     "SplendidPatientGarlicFrankerZ-4u6WMLT1-Mnp13_-",
-    "CloudyClearCougarWholeWheat--E_m_x6AS3sUZOvV"
+    "CloudyClearCougarWholeWheat--E_m_x6AS3sUZOvV",
+    "HelplessCrepuscularAlligatorDancingBanana-Caxv9TBiHYRfVokU",
+    "SpinelessAmericanNoodleOneHand-YggepuD6nyUOtO_8",
+    "MuddyObservantConsoleBrokeBack-8DcbCy9g0N6MSORn",
+    "BelovedBlatantChowderNotATK-jKyp1LM8gEn0_mC3",
+    "BoxyPiliableShrewTinyFace-NJ_qqG-94JwqfhB0",
+    "SavoryBoredDadDxCat-M7hwfqh7k4xEs5VN",
+    "SingleSpoopyWebCharlieBitMe-58ei729CDY_Wgbbu",
+    "VainWonderfulGazelleCharlietheUnicorn-AB36Kwpp2k39tVqu"
   ],
   "gemini_calls": [
-    "2026-12-30T00:46:29.975028+00:00",
-    "2026-12-30T00:49:40.401988+00:00",
-    "2026-12-30T00:52:34.178951+00:00",
-    "2026-12-30T00:54:05.629854+00:00",
-    "2026-12-30T00:55:21.115415+00:00",
-    "2026-12-30T00:57:03.317994+00:00",
-    "2026-12-30T00:58:00.294589+00:00",
-    "2026-12-30T00:59:06.053027+00:00",
-    "2026-12-30T01:01:56.923893+00:00",
-    "2026-12-30T01:04:14.889913+00:00",
-    "2026-12-30T01:06:43.276249+00:00",
-    "2026-12-30T01:09:13.786436+00:00",
     "2026-12-30T08:00:27.308277+00:00",
     "2026-12-30T08:03:11.427506+00:00",
     "2026-12-30T08:05:42.761159+00:00",
@@ -733,7 +731,16 @@
     "2026-12-30T22:35:43.868201+00:00",
     "2026-12-30T22:37:46.551580+00:00",
     "2026-12-30T22:39:47.530690+00:00",
-    "2026-12-30T22:42:47.575228+00:00"
+    "2026-12-30T22:42:47.575228+00:00",
+    "2026-12-31T02:48:30.807938+00:00",
+    "2026-12-31T02:50:18.048170+00:00",
+    "2026-12-31T02:54:19.038036+00:00",
+    "2026-12-31T02:57:30.109906+00:00",
+    "2026-12-31T03:01:23.427345+00:00",
+    "2026-12-31T03:03:28.685309+00:00",
+    "2026-12-31T03:06:50.820465+00:00",
+    "2026-12-31T03:08:22.565055+00:00",
+    "2026-12-31T03:09:52.430482+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -786,7 +793,8 @@
     "2971825540:457",
     "2970871707:383",
     "2972785726:339",
-    "2971825540:453"
+    "2971825540:453",
+    "2972785726:397"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -2708,6 +2716,96 @@
         "end": 26,
         "why": "Streamer shovels snow in a buggy game, nothing funny happens."
       }
+    },
+    "HelplessCrepuscularAlligatorDancingBanana-Caxv9TBiHYRfVokU": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 12.0,
+        "why": "Streamer rants about past drama and politics, not funny."
+      }
+    },
+    "MuddyObservantConsoleBrokeBack-8DcbCy9g0N6MSORn": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 15.2,
+        "end": 28.5,
+        "why": "Generic streamer rage and screaming over losing in chess."
+      }
+    },
+    "BoxyPiliableShrewTinyFace-NJ_qqG-94JwqfhB0": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 37.0,
+        "why": "Standard chess commentary with forced hype, lacks a funny punchline"
+      }
+    },
+    "BelovedBlatantChowderNotATK-jKyp1LM8gEn0_mC3": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 17,
+        "end": 43,
+        "why": "Streamer plays a trivia game and rants about pool terminology."
+      }
+    },
+    "SavoryBoredDadDxCat-M7hwfqh7k4xEs5VN": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 9,
+        "end": 17,
+        "why": "Jynxzi loses chess game and screams in utter disbelief."
+      }
+    },
+    "SpinelessAmericanNoodleOneHand-YggepuD6nyUOtO_8": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 16,
+        "end": 48,
+        "why": "Ranting about English king names after losing a spelling challenge."
+      }
+    },
+    "InspiringOnerousHeronCeilingCat--Ze5R4wHXoJl_57O": {
+      "w0": 2,
+      "d": {
+        "funny": 8,
+        "standalone": 9,
+        "start": 50,
+        "end": 62,
+        "why": "Streamer's hilarious high-pitched screech at the bizarre Roblox elevator NPC."
+      }
+    },
+    "VainWonderfulGazelleCharlietheUnicorn-AB36Kwpp2k39tVqu": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 7,
+        "start": 0,
+        "end": 18,
+        "why": "Streamer interacting with a horse in a hallway is mildly amusing."
+      }
+    },
+    "SingleSpoopyWebCharlieBitMe-58ei729CDY_Wgbbu": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 0,
+        "end": 13,
+        "why": "Streamer talks to a talking horse in a house"
+      }
     }
   },
   "uploads": [
@@ -2785,6 +2883,11 @@
       "id": "Xy8rtNHM4Pw",
       "who": "caseoh_",
       "at": "2026-12-30T16:44:02.593457+00:00"
+    },
+    {
+      "id": "SP_TEWRJb2A",
+      "who": "caseoh_",
+      "at": "2026-12-31T03:11:12.289832+00:00"
     }
   ],
   "title_picks": [
