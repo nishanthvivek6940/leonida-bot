@@ -194,11 +194,13 @@
     "ShortJoyousFriesMoreCowbell--C0wiQW35dzdBUUT",
     "ConcernedObeseAyeayeDuDudu-UoqGcaWFn6afTGhe",
     "InspiringOnerousHeronCeilingCat--Ze5R4wHXoJl_57O",
-    "CrazyConsiderateCobraOSsloth-8klYrITs1eULDmKt"
+    "CrazyConsiderateCobraOSsloth-8klYrITs1eULDmKt",
+    "InquisitiveOpenDoveFUNgineer-5wwSZcfRKs77U4M0",
+    "DifficultOptimisticScallionTheRinger-SYiJ2mI0fpv22ECy",
+    "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T21:18:36.739926+00:00",
     "2026-12-08T23:22:41.135283+00:00",
     "2026-12-09T02:37:44.613218+00:00",
     "2026-12-09T05:05:35.762566+00:00",
@@ -257,7 +259,8 @@
     "2026-12-30T08:16:06.240897+00:00",
     "2026-12-30T16:44:02.593438+00:00",
     "2026-12-31T03:11:12.289851+00:00",
-    "2026-12-31T11:25:58.038943+00:00"
+    "2026-12-31T11:25:58.038943+00:00",
+    "2026-12-31T19:22:56.509259+00:00"
   ],
   "ai_calls": [
     "2026-12-30T16:33:27.070273+00:00",
@@ -706,20 +709,21 @@
     "DeliciousCrepuscularBeeTebowing-IJJ31PkIAoDkV5HI",
     "AgreeableThirstyHamsterRickroll-2FLvV0xh2_7re9pb",
     "FunnyLaconicEggnogDerp-VIHw1HPzFmCIpS1d",
-    "ExpensiveThoughtfulSalamanderJebaited-cWA3Pm0Zq9cil6vQ"
+    "ExpensiveThoughtfulSalamanderJebaited-cWA3Pm0Zq9cil6vQ",
+    "DignifiedAgreeableSlothTBTacoRight-E-tPpSn7oMrJlmkr",
+    "LittleIgnorantGazelleANELE-gwhJIbNiYpSRUdi8",
+    "PunchySuccessfulMuleTwitchRPG-RNPMRdo2h8XG7Vr3",
+    "PeacefulSpicyCheetahDxAbomb-GUhH6C4GBCVVpiRi",
+    "TallAuspiciousShrimpDoubleRainbow-cAbqsjxC3D9COgFC",
+    "LovelyWittyRadishBrainSlug-2_j-9OfRt29WwSpp",
+    "BelovedKawaiiSparrowDancingBaby-b88tN_7HD0i69jpe",
+    "AgitatedAbstemiousFriseePermaSmug-uasqZLeGtX-Vaw4Y",
+    "AbrasiveLazyLampKappaWealth-fwVJGTGI4W3NhEnB",
+    "EmpathicJollySalmonKreygasm-zaKjqSTw2bRctNHk",
+    "TenaciousIcyMuleKeepo-0hsi55HwkCWUuSs3",
+    "EndearingStupidJamDoubleRainbow-iEglJGZoQt42vIQz"
   ],
   "gemini_calls": [
-    "2026-12-30T16:12:53.791601+00:00",
-    "2026-12-30T16:15:00.908019+00:00",
-    "2026-12-30T16:19:29.604886+00:00",
-    "2026-12-30T16:20:11.409756+00:00",
-    "2026-12-30T16:21:59.480280+00:00",
-    "2026-12-30T16:23:16.880818+00:00",
-    "2026-12-30T16:24:35.835135+00:00",
-    "2026-12-30T16:25:42.952410+00:00",
-    "2026-12-30T16:26:36.069938+00:00",
-    "2026-12-30T16:27:30.570226+00:00",
-    "2026-12-30T16:29:38.288313+00:00",
     "2026-12-30T22:11:56.631024+00:00",
     "2026-12-30T22:16:52.210652+00:00",
     "2026-12-30T22:20:31.534345+00:00",
@@ -755,7 +759,22 @@
     "2026-12-31T11:19:14.609056+00:00",
     "2026-12-31T11:21:32.775383+00:00",
     "2026-12-31T11:23:20.468713+00:00",
-    "2026-12-31T11:24:59.725864+00:00"
+    "2026-12-31T11:24:59.725864+00:00",
+    "2026-12-31T18:52:35.138304+00:00",
+    "2026-12-31T18:55:21.651127+00:00",
+    "2026-12-31T18:57:06.254218+00:00",
+    "2026-12-31T18:58:55.395320+00:00",
+    "2026-12-31T19:00:07.752459+00:00",
+    "2026-12-31T19:02:50.812270+00:00",
+    "2026-12-31T19:03:58.294654+00:00",
+    "2026-12-31T19:05:27.074035+00:00",
+    "2026-12-31T19:06:25.530961+00:00",
+    "2026-12-31T19:07:54.379501+00:00",
+    "2026-12-31T19:09:30.108111+00:00",
+    "2026-12-31T19:11:36.378679+00:00",
+    "2026-12-31T19:14:26.050833+00:00",
+    "2026-12-31T19:16:55.263729+00:00",
+    "2026-12-31T19:19:41.349599+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -810,7 +829,10 @@
     "2972785726:339",
     "2971825540:453",
     "2972785726:397",
-    "2967878539:309"
+    "2967878539:309",
+    "2967878539:273",
+    "2967878539:271",
+    "2967878539:306"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -2932,6 +2954,156 @@
         "end": 38,
         "why": "Unfunny scripted roleplay with zero standalone context or comedic punchline."
       }
+    },
+    "DignifiedAgreeableSlothTBTacoRight-E-tPpSn7oMrJlmkr": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 6,
+        "start": 30,
+        "end": 44,
+        "why": "Streamer watches TikTok hit one million views live."
+      }
+    },
+    "PeacefulSpicyCheetahDxAbomb-GUhH6C4GBCVVpiRi": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 30,
+        "end": 42,
+        "why": "Streamer reads unhinged comments on his own cringey TikTok"
+      }
+    },
+    "PunchySuccessfulMuleTwitchRPG-RNPMRdo2h8XG7Vr3": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 52,
+        "why": "Streamer explaining contest rules with no punchline or funny moments."
+      }
+    },
+    "LovelyWittyRadishBrainSlug-2_j-9OfRt29WwSpp": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 20.0,
+        "why": "Boring footage of someone figuring out how to edit a phone video."
+      }
+    },
+    "LittleIgnorantGazelleANELE-gwhJIbNiYpSRUdi8": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 7,
+        "end": 35,
+        "why": "Streamer tries to add an actor on social media and fails."
+      }
+    },
+    "TallAuspiciousShrimpDoubleRainbow-cAbqsjxC3D9COgFC": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 35,
+        "why": "Streamer rages at a video game and accuses opponent of hacking."
+      }
+    },
+    "AbrasiveLazyLampKappaWealth-fwVJGTGI4W3NhEnB": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 30,
+        "end": 35,
+        "why": "Chess blunders are dry and lack broad viral meme appeal."
+      }
+    },
+    "AgitatedAbstemiousFriseePermaSmug-uasqZLeGtX-Vaw4Y": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 53,
+        "why": "Boring trivia gameplay with no funny punchline or reaction."
+      }
+    },
+    "BelovedKawaiiSparrowDancingBaby-b88tN_7HD0i69jpe": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 3,
+        "start": 0,
+        "end": 16,
+        "why": "Streamer repeats the same sentence while losing a chess match."
+      }
+    },
+    "EmpathicJollySalmonKreygasm-zaKjqSTw2bRctNHk": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 16,
+        "end": 35,
+        "why": "Streamer rambles about a viewer's username with no punchline."
+      }
+    },
+    "DifficultOptimisticScallionTheRinger-SYiJ2mI0fpv22ECy": {
+      "w0": 0.0,
+      "d": {
+        "funny": 8,
+        "standalone": 9,
+        "start": 17,
+        "end": 29,
+        "why": "Gift explodes unexpectedly, terrifying the streamer."
+      }
+    },
+    "EndearingStupidJamDoubleRainbow-iEglJGZoQt42vIQz": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 6,
+        "start": 0,
+        "end": 30,
+        "why": "Wholesome streamer Christmas greeting, but lacks a meme punchline."
+      }
+    },
+    "TenaciousIcyMuleKeepo-0hsi55HwkCWUuSs3": {
+      "w0": 0.0,
+      "d": {
+        "funny": 5,
+        "standalone": 8,
+        "start": 0,
+        "end": 22,
+        "why": "Kai opens a creepy 7-page love letter with a kiss."
+      }
+    },
+    "InquisitiveOpenDoveFUNgineer-5wwSZcfRKs77U4M0": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 3,
+        "end": 30,
+        "why": "Streamer reads warning note on explosive gift right before it explodes."
+      }
+    },
+    "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V": {
+      "w0": 0.0,
+      "d": {
+        "funny": 8,
+        "standalone": 9,
+        "start": 24,
+        "end": 42,
+        "why": "Streamer reads an unhinged, wild note from a viewer"
+      }
     }
   },
   "uploads": [
@@ -3019,9 +3191,15 @@
       "id": "PzzaSnIelvk",
       "who": "kaicenat",
       "at": "2026-12-31T11:25:58.038922+00:00"
+    },
+    {
+      "id": "GwWtRXV9too",
+      "who": "kaicenat",
+      "at": "2026-12-31T19:22:56.509281+00:00"
     }
   ],
   "title_picks": [
-    9
+    9,
+    3
   ]
 }
