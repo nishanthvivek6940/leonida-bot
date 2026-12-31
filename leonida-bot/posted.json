@@ -193,11 +193,11 @@
     "MistyJazzyFlyMcaT-41BdnPA509dXf3rG",
     "ShortJoyousFriesMoreCowbell--C0wiQW35dzdBUUT",
     "ConcernedObeseAyeayeDuDudu-UoqGcaWFn6afTGhe",
-    "InspiringOnerousHeronCeilingCat--Ze5R4wHXoJl_57O"
+    "InspiringOnerousHeronCeilingCat--Ze5R4wHXoJl_57O",
+    "CrazyConsiderateCobraOSsloth-8klYrITs1eULDmKt"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T12:29:05.685894+00:00",
     "2026-12-08T21:18:36.739926+00:00",
     "2026-12-08T23:22:41.135283+00:00",
     "2026-12-09T02:37:44.613218+00:00",
@@ -256,15 +256,16 @@
     "2026-12-29T11:11:49.748867+00:00",
     "2026-12-30T08:16:06.240897+00:00",
     "2026-12-30T16:44:02.593438+00:00",
-    "2026-12-31T03:11:12.289851+00:00"
+    "2026-12-31T03:11:12.289851+00:00",
+    "2026-12-31T11:25:58.038943+00:00"
   ],
   "ai_calls": [
-    "2026-12-30T08:15:48.685356+00:00",
     "2026-12-30T16:33:27.070273+00:00",
     "2026-12-30T16:36:35.334986+00:00",
     "2026-12-30T16:39:22.030654+00:00",
     "2026-12-30T16:42:00.804201+00:00",
-    "2026-12-31T03:10:18.288804+00:00"
+    "2026-12-31T03:10:18.288804+00:00",
+    "2026-12-31T11:25:35.023708+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -695,16 +696,19 @@
     "BoxyPiliableShrewTinyFace-NJ_qqG-94JwqfhB0",
     "SavoryBoredDadDxCat-M7hwfqh7k4xEs5VN",
     "SingleSpoopyWebCharlieBitMe-58ei729CDY_Wgbbu",
-    "VainWonderfulGazelleCharlietheUnicorn-AB36Kwpp2k39tVqu"
+    "VainWonderfulGazelleCharlietheUnicorn-AB36Kwpp2k39tVqu",
+    "GenerousBitterHorseradishBleedPurple-x3LhI45-pBOT7eJ8",
+    "SeductiveSassyWeaselHumbleLife-mpiGuFpfoByMAu4i",
+    "CoySassyPidgeonKappa-f_VNttPHmdOG9Z6_",
+    "OddSmoothBaconTBTacoRight-mtSQh4LdTAR-oZj7",
+    "AbnegateToughKathyTheThing-Tia7jmDHfvd0uVAH",
+    "EnergeticWealthyDogeGivePLZ-hNEu6zkUUFTDr9Wu",
+    "DeliciousCrepuscularBeeTebowing-IJJ31PkIAoDkV5HI",
+    "AgreeableThirstyHamsterRickroll-2FLvV0xh2_7re9pb",
+    "FunnyLaconicEggnogDerp-VIHw1HPzFmCIpS1d",
+    "ExpensiveThoughtfulSalamanderJebaited-cWA3Pm0Zq9cil6vQ"
   ],
   "gemini_calls": [
-    "2026-12-30T08:00:27.308277+00:00",
-    "2026-12-30T08:03:11.427506+00:00",
-    "2026-12-30T08:05:42.761159+00:00",
-    "2026-12-30T08:08:02.222690+00:00",
-    "2026-12-30T08:10:48.536108+00:00",
-    "2026-12-30T08:13:30.755007+00:00",
-    "2026-12-30T08:15:02.201653+00:00",
     "2026-12-30T16:12:53.791601+00:00",
     "2026-12-30T16:15:00.908019+00:00",
     "2026-12-30T16:19:29.604886+00:00",
@@ -740,7 +744,18 @@
     "2026-12-31T03:03:28.685309+00:00",
     "2026-12-31T03:06:50.820465+00:00",
     "2026-12-31T03:08:22.565055+00:00",
-    "2026-12-31T03:09:52.430482+00:00"
+    "2026-12-31T03:09:52.430482+00:00",
+    "2026-12-31T11:05:15.835323+00:00",
+    "2026-12-31T11:08:06.207304+00:00",
+    "2026-12-31T11:09:48.508065+00:00",
+    "2026-12-31T11:11:08.755494+00:00",
+    "2026-12-31T11:12:26.232168+00:00",
+    "2026-12-31T11:14:16.253926+00:00",
+    "2026-12-31T11:16:36.778449+00:00",
+    "2026-12-31T11:19:14.609056+00:00",
+    "2026-12-31T11:21:32.775383+00:00",
+    "2026-12-31T11:23:20.468713+00:00",
+    "2026-12-31T11:24:59.725864+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -794,7 +809,8 @@
     "2970871707:383",
     "2972785726:339",
     "2971825540:453",
-    "2972785726:397"
+    "2972785726:397",
+    "2967878539:309"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -2806,6 +2822,116 @@
         "end": 13,
         "why": "Streamer talks to a talking horse in a house"
       }
+    },
+    "CoySassyPidgeonKappa-f_VNttPHmdOG9Z6_": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 32,
+        "end": 44,
+        "why": "Just talks to chat about tiktok advice, no joke or punchline."
+      }
+    },
+    "GenerousBitterHorseradishBleedPurple-x3LhI45-pBOT7eJ8": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 4,
+        "start": 29,
+        "end": 40,
+        "why": "Streamer accidentally leaks major streamer group roster change live on stream"
+      }
+    },
+    "SeductiveSassyWeaselHumbleLife-mpiGuFpfoByMAu4i": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 5,
+        "why": "Streamer randomly rambling about being gay with zero context."
+      }
+    },
+    "OddSmoothBaconTBTacoRight-mtSQh4LdTAR-oZj7": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 32,
+        "end": 44,
+        "why": "Streamer watches own embarrassing chess blunder video and freaks out."
+      }
+    },
+    "EnergeticWealthyDogeGivePLZ-hNEu6zkUUFTDr9Wu": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 38,
+        "why": "Nothing happens, just a paused game menu for 38 seconds."
+      }
+    },
+    "AbnegateToughKathyTheThing-Tia7jmDHfvd0uVAH": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 16,
+        "end": 21,
+        "why": "Long boring cooking simulator gameplay, streamer complaining about making pizza."
+      }
+    },
+    "AgreeableThirstyHamsterRickroll-2FLvV0xh2_7re9pb": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 7,
+        "start": 13,
+        "end": 20,
+        "why": "Streamer gets startled by a loud car backfiring outside"
+      }
+    },
+    "DeliciousCrepuscularBeeTebowing-IJJ31PkIAoDkV5HI": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 9,
+        "start": 7,
+        "end": 18,
+        "why": "Prop gun violently backfires and scares streamer, mild shock value."
+      }
+    },
+    "FunnyLaconicEggnogDerp-VIHw1HPzFmCIpS1d": {
+      "w0": 0.0,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 8,
+        "end": 30,
+        "why": "Streamer equates real life to GTA 6, pretty mild."
+      }
+    },
+    "CrazyConsiderateCobraOSsloth-8klYrITs1eULDmKt": {
+      "w0": 0.0,
+      "d": {
+        "funny": 6,
+        "standalone": 9,
+        "start": 3.0,
+        "end": 18.0,
+        "why": "Kai unboxes a surprise package containing thong underwear."
+      }
+    },
+    "ExpensiveThoughtfulSalamanderJebaited-cWA3Pm0Zq9cil6vQ": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 38,
+        "why": "Unfunny scripted roleplay with zero standalone context or comedic punchline."
+      }
     }
   },
   "uploads": [
@@ -2888,6 +3014,11 @@
       "id": "SP_TEWRJb2A",
       "who": "caseoh_",
       "at": "2026-12-31T03:11:12.289832+00:00"
+    },
+    {
+      "id": "PzzaSnIelvk",
+      "who": "kaicenat",
+      "at": "2026-12-31T11:25:58.038922+00:00"
     }
   ],
   "title_picks": [
