@@ -198,11 +198,11 @@
     "InquisitiveOpenDoveFUNgineer-5wwSZcfRKs77U4M0",
     "DifficultOptimisticScallionTheRinger-SYiJ2mI0fpv22ECy",
     "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V",
-    "SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM"
+    "SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM",
+    "FunnyWimpyTireEleGiggle-sFTJ7YTJSCEp0E3b"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-09T02:37:44.613218+00:00",
     "2026-12-09T05:05:35.762566+00:00",
     "2026-12-09T12:00:07.518113+00:00",
     "2026-12-09T14:06:12.340178+00:00",
@@ -261,11 +261,12 @@
     "2026-12-31T03:11:12.289851+00:00",
     "2026-12-31T11:25:58.038943+00:00",
     "2026-12-31T19:22:56.509259+00:00",
-    "2027-01-01T08:42:03.758446+00:00"
+    "2027-01-01T08:42:03.758446+00:00",
+    "2027-01-01T23:59:56.252802+00:00"
   ],
   "ai_calls": [
-    "2026-12-31T11:25:35.023708+00:00",
-    "2027-01-01T08:41:37.658481+00:00"
+    "2027-01-01T08:41:37.658481+00:00",
+    "2027-01-01T23:59:43.754906+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -732,24 +733,18 @@
     "JoyousRoughCarrotGrammarKing-UBMbPJh6nFxqPUBj",
     "PlausibleGoodSowFrankerZ-O6WpMQthwczDc2Pr",
     "SoftEnthusiasticArmadilloFutureMan-bF8EkulCi0LbfZY_",
-    "HappyShortCaterpillarKappa-l66wyjrk1hN4Qxn5"
+    "HappyShortCaterpillarKappa-l66wyjrk1hN4Qxn5",
+    "EntertainingTrappedStingrayBleedPurple-JOM7VIblNqNUazQQ",
+    "BloodyCarelessVultureTF2John-bh69_QjpYY0BLmQb",
+    "YummyClumsyOkapiDoubleRainbow-xD5QH6iUeHdvSU0a",
+    "TsunderePatientBaconVoteNay-252QYktOKE7N9NQ6",
+    "GentleLaconicDragonflyAllenHuhu-HLNSzpXTn19ShUFQ",
+    "UninterestedSmallLaptopMikeHogu-pb1ZSSdUerlhSxnp",
+    "TiredHumbleGrasshopperKappaRoss-y3Y0ks_Yj48PuuaI",
+    "HardTransparentTigerYee-vtcfQ8KotmqbFwtI",
+    "HotSaltyCroquetteDBstyle-BPvvKB6KWmqQUTQl"
   ],
   "gemini_calls": [
-    "2026-12-31T18:52:35.138304+00:00",
-    "2026-12-31T18:55:21.651127+00:00",
-    "2026-12-31T18:57:06.254218+00:00",
-    "2026-12-31T18:58:55.395320+00:00",
-    "2026-12-31T19:00:07.752459+00:00",
-    "2026-12-31T19:02:50.812270+00:00",
-    "2026-12-31T19:03:58.294654+00:00",
-    "2026-12-31T19:05:27.074035+00:00",
-    "2026-12-31T19:06:25.530961+00:00",
-    "2026-12-31T19:07:54.379501+00:00",
-    "2026-12-31T19:09:30.108111+00:00",
-    "2026-12-31T19:11:36.378679+00:00",
-    "2026-12-31T19:14:26.050833+00:00",
-    "2026-12-31T19:16:55.263729+00:00",
-    "2026-12-31T19:19:41.349599+00:00",
     "2027-01-01T08:30:18.721430+00:00",
     "2027-01-01T08:34:55.248786+00:00",
     "2027-01-01T08:39:01.265415+00:00",
@@ -764,7 +759,17 @@
     "2027-01-01T17:49:15.390362+00:00",
     "2027-01-01T17:51:49.956315+00:00",
     "2027-01-01T17:53:11.770157+00:00",
-    "2027-01-01T17:54:15.892839+00:00"
+    "2027-01-01T17:54:15.892839+00:00",
+    "2027-01-01T23:46:45.421952+00:00",
+    "2027-01-01T23:47:56.001641+00:00",
+    "2027-01-01T23:49:42.917644+00:00",
+    "2027-01-01T23:50:55.771269+00:00",
+    "2027-01-01T23:52:12.311831+00:00",
+    "2027-01-01T23:55:14.265695+00:00",
+    "2027-01-01T23:56:05.878259+00:00",
+    "2027-01-01T23:57:20.469447+00:00",
+    "2027-01-01T23:58:27.740934+00:00",
+    "2027-01-01T23:59:29.612457+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -823,7 +828,8 @@
     "2967878539:273",
     "2967878539:271",
     "2967878539:306",
-    "2954217358:851"
+    "2954217358:851",
+    "2972459424:89"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -3245,6 +3251,106 @@
         "end": 40,
         "why": "Boring chess gameplay with repetitive rambling, no punchline or funny moment."
       }
+    },
+    "EntertainingTrappedStingrayBleedPurple-JOM7VIblNqNUazQQ": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 8,
+        "start": 15.5,
+        "end": 44.5,
+        "why": "Staging a fake workout clip so he doesn't have to exercise"
+      }
+    },
+    "BloodyCarelessVultureTF2John-bh69_QjpYY0BLmQb": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 10.5,
+        "end": 27.5,
+        "why": "Streamer reaction to viewer count after white room challenge lacks punchline."
+      }
+    },
+    "YummyClumsyOkapiDoubleRainbow-xD5QH6iUeHdvSU0a": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 3.0,
+        "end": 28.5,
+        "why": "Streamer eats a burger while claiming he'll glow up by 2027."
+      }
+    },
+    "TsunderePatientBaconVoteNay-252QYktOKE7N9NQ6": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 4,
+        "start": 38.0,
+        "end": 44.5,
+        "why": "Just a streamer arguing with chat about throwing food outside."
+      }
+    },
+    "GentleLaconicDragonflyAllenHuhu-HLNSzpXTn19ShUFQ": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 12,
+        "why": "Streamer dances and leaves; lacks humor for a meme clip."
+      }
+    },
+    "HotSaltyCroquetteDBstyle-BPvvKB6KWmqQUTQl": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 40,
+        "why": "Boring gameplay with streamer just watching, nothing funny happens."
+      }
+    },
+    "TiredHumbleGrasshopperKappaRoss-y3Y0ks_Yj48PuuaI": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 1,
+        "end": 25,
+        "why": "Streamer realizes he missed checkmate in chess"
+      }
+    },
+    "FunnyWimpyTireEleGiggle-sFTJ7YTJSCEp0E3b": {
+      "w0": 2,
+      "d": {
+        "funny": 6,
+        "standalone": 7,
+        "start": 0,
+        "end": 22,
+        "why": "Jynxzi ranting about the eggplant emoji and word association."
+      }
+    },
+    "HardTransparentTigerYee-vtcfQ8KotmqbFwtI": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 35,
+        "why": "Streamer loses badly at chess and complains about it"
+      }
+    },
+    "UninterestedSmallLaptopMikeHogu-pb1ZSSdUerlhSxnp": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 26,
+        "end": 42,
+        "why": "Jynxzi screams in pure agony after hanging his queen."
+      }
     }
   },
   "uploads": [
@@ -3342,6 +3448,11 @@
       "id": "pVCk0U0x5gg",
       "who": "kaicenat",
       "at": "2027-01-01T08:42:03.758422+00:00"
+    },
+    {
+      "id": "WZRi1uEYmhE",
+      "who": "jynxzi",
+      "at": "2027-01-01T23:59:56.252780+00:00"
     }
   ],
   "title_picks": [
