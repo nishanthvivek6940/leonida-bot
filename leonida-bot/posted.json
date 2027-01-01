@@ -197,11 +197,11 @@
     "CrazyConsiderateCobraOSsloth-8klYrITs1eULDmKt",
     "InquisitiveOpenDoveFUNgineer-5wwSZcfRKs77U4M0",
     "DifficultOptimisticScallionTheRinger-SYiJ2mI0fpv22ECy",
-    "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V"
+    "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V",
+    "SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-08T23:22:41.135283+00:00",
     "2026-12-09T02:37:44.613218+00:00",
     "2026-12-09T05:05:35.762566+00:00",
     "2026-12-09T12:00:07.518113+00:00",
@@ -260,15 +260,12 @@
     "2026-12-30T16:44:02.593438+00:00",
     "2026-12-31T03:11:12.289851+00:00",
     "2026-12-31T11:25:58.038943+00:00",
-    "2026-12-31T19:22:56.509259+00:00"
+    "2026-12-31T19:22:56.509259+00:00",
+    "2027-01-01T08:42:03.758446+00:00"
   ],
   "ai_calls": [
-    "2026-12-30T16:33:27.070273+00:00",
-    "2026-12-30T16:36:35.334986+00:00",
-    "2026-12-30T16:39:22.030654+00:00",
-    "2026-12-30T16:42:00.804201+00:00",
-    "2026-12-31T03:10:18.288804+00:00",
-    "2026-12-31T11:25:35.023708+00:00"
+    "2026-12-31T11:25:35.023708+00:00",
+    "2027-01-01T08:41:37.658481+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -721,34 +718,11 @@
     "AbrasiveLazyLampKappaWealth-fwVJGTGI4W3NhEnB",
     "EmpathicJollySalmonKreygasm-zaKjqSTw2bRctNHk",
     "TenaciousIcyMuleKeepo-0hsi55HwkCWUuSs3",
-    "EndearingStupidJamDoubleRainbow-iEglJGZoQt42vIQz"
+    "EndearingStupidJamDoubleRainbow-iEglJGZoQt42vIQz",
+    "FreezingSmoothElkBlargNaut-1aJTlk0pdEmMCp6w",
+    "FrailBenevolentOkapiWOOP-JwAOE7rOAM_0yVP7"
   ],
   "gemini_calls": [
-    "2026-12-30T22:11:56.631024+00:00",
-    "2026-12-30T22:16:52.210652+00:00",
-    "2026-12-30T22:20:31.534345+00:00",
-    "2026-12-30T22:21:49.833675+00:00",
-    "2026-12-30T22:22:59.144142+00:00",
-    "2026-12-30T22:24:23.200361+00:00",
-    "2026-12-30T22:26:02.246965+00:00",
-    "2026-12-30T22:27:38.992548+00:00",
-    "2026-12-30T22:29:38.989664+00:00",
-    "2026-12-30T22:30:41.969513+00:00",
-    "2026-12-30T22:32:13.777866+00:00",
-    "2026-12-30T22:33:52.840783+00:00",
-    "2026-12-30T22:35:43.868201+00:00",
-    "2026-12-30T22:37:46.551580+00:00",
-    "2026-12-30T22:39:47.530690+00:00",
-    "2026-12-30T22:42:47.575228+00:00",
-    "2026-12-31T02:48:30.807938+00:00",
-    "2026-12-31T02:50:18.048170+00:00",
-    "2026-12-31T02:54:19.038036+00:00",
-    "2026-12-31T02:57:30.109906+00:00",
-    "2026-12-31T03:01:23.427345+00:00",
-    "2026-12-31T03:03:28.685309+00:00",
-    "2026-12-31T03:06:50.820465+00:00",
-    "2026-12-31T03:08:22.565055+00:00",
-    "2026-12-31T03:09:52.430482+00:00",
     "2026-12-31T11:05:15.835323+00:00",
     "2026-12-31T11:08:06.207304+00:00",
     "2026-12-31T11:09:48.508065+00:00",
@@ -774,7 +748,10 @@
     "2026-12-31T19:11:36.378679+00:00",
     "2026-12-31T19:14:26.050833+00:00",
     "2026-12-31T19:16:55.263729+00:00",
-    "2026-12-31T19:19:41.349599+00:00"
+    "2026-12-31T19:19:41.349599+00:00",
+    "2027-01-01T08:30:18.721430+00:00",
+    "2027-01-01T08:34:55.248786+00:00",
+    "2027-01-01T08:39:01.265415+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -832,7 +809,8 @@
     "2967878539:309",
     "2967878539:273",
     "2967878539:271",
-    "2967878539:306"
+    "2967878539:306",
+    "2954217358:851"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -3104,6 +3082,36 @@
         "end": 42,
         "why": "Streamer reads an unhinged, wild note from a viewer"
       }
+    },
+    "SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 49.5,
+        "end": 59.8,
+        "why": "Marvel officially lists Kai's height as 5'4 on his ID card"
+      }
+    },
+    "FreezingSmoothElkBlargNaut-1aJTlk0pdEmMCp6w": {
+      "w0": 0.0,
+      "d": {
+        "funny": 4,
+        "standalone": 8,
+        "start": 0.0,
+        "end": 10.5,
+        "why": "Jokes about wanting to rob a jewelry store after playing GTA."
+      }
+    },
+    "FrailBenevolentOkapiWOOP-JwAOE7rOAM_0yVP7": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 48,
+        "end": 60,
+        "why": "Unboxing generic merchandise with low comedic value."
+      }
     }
   },
   "uploads": [
@@ -3196,6 +3204,11 @@
       "id": "GwWtRXV9too",
       "who": "kaicenat",
       "at": "2026-12-31T19:22:56.509281+00:00"
+    },
+    {
+      "id": "pVCk0U0x5gg",
+      "who": "kaicenat",
+      "at": "2027-01-01T08:42:03.758422+00:00"
     }
   ],
   "title_picks": [
