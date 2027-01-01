@@ -720,20 +720,21 @@
     "TenaciousIcyMuleKeepo-0hsi55HwkCWUuSs3",
     "EndearingStupidJamDoubleRainbow-iEglJGZoQt42vIQz",
     "FreezingSmoothElkBlargNaut-1aJTlk0pdEmMCp6w",
-    "FrailBenevolentOkapiWOOP-JwAOE7rOAM_0yVP7"
+    "FrailBenevolentOkapiWOOP-JwAOE7rOAM_0yVP7",
+    "ConsiderateWrongPotTBTacoLeft-yckScAHZgjyvrv3W",
+    "ExquisiteSpeedySwanDendiFace-VUzSreCS3-ZBMNE0",
+    "ArborealWrongLasagnaUWot-DcFgirbfbIQ7cPFH",
+    "ExuberantFitBaconDancingBanana-WRJZ6xiE2sOoiYwD",
+    "LovelyStrangeWolverineMoreCowbell-ak6_jkxA38DqQ9ns",
+    "TrappedAmusedGullShadyLulu-RSJ8ebr1Sp_ku4y3",
+    "TenuousOriginalMartenBCWarrior--ngct6zyS9QTcZ6Q",
+    "DarlingRockyPandaSoonerLater-vV9N6k7cOuVedjE4",
+    "JoyousRoughCarrotGrammarKing-UBMbPJh6nFxqPUBj",
+    "PlausibleGoodSowFrankerZ-O6WpMQthwczDc2Pr",
+    "SoftEnthusiasticArmadilloFutureMan-bF8EkulCi0LbfZY_",
+    "HappyShortCaterpillarKappa-l66wyjrk1hN4Qxn5"
   ],
   "gemini_calls": [
-    "2026-12-31T11:05:15.835323+00:00",
-    "2026-12-31T11:08:06.207304+00:00",
-    "2026-12-31T11:09:48.508065+00:00",
-    "2026-12-31T11:11:08.755494+00:00",
-    "2026-12-31T11:12:26.232168+00:00",
-    "2026-12-31T11:14:16.253926+00:00",
-    "2026-12-31T11:16:36.778449+00:00",
-    "2026-12-31T11:19:14.609056+00:00",
-    "2026-12-31T11:21:32.775383+00:00",
-    "2026-12-31T11:23:20.468713+00:00",
-    "2026-12-31T11:24:59.725864+00:00",
     "2026-12-31T18:52:35.138304+00:00",
     "2026-12-31T18:55:21.651127+00:00",
     "2026-12-31T18:57:06.254218+00:00",
@@ -751,7 +752,19 @@
     "2026-12-31T19:19:41.349599+00:00",
     "2027-01-01T08:30:18.721430+00:00",
     "2027-01-01T08:34:55.248786+00:00",
-    "2027-01-01T08:39:01.265415+00:00"
+    "2027-01-01T08:39:01.265415+00:00",
+    "2027-01-01T17:30:48.270117+00:00",
+    "2027-01-01T17:32:36.469878+00:00",
+    "2027-01-01T17:34:45.185235+00:00",
+    "2027-01-01T17:36:59.794933+00:00",
+    "2027-01-01T17:39:19.008638+00:00",
+    "2027-01-01T17:41:05.843955+00:00",
+    "2027-01-01T17:43:32.032137+00:00",
+    "2027-01-01T17:47:19.951283+00:00",
+    "2027-01-01T17:49:15.390362+00:00",
+    "2027-01-01T17:51:49.956315+00:00",
+    "2027-01-01T17:53:11.770157+00:00",
+    "2027-01-01T17:54:15.892839+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -3111,6 +3124,126 @@
         "start": 48,
         "end": 60,
         "why": "Unboxing generic merchandise with low comedic value."
+      }
+    },
+    "ExquisiteSpeedySwanDendiFace-VUzSreCS3-ZBMNE0": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 30.0,
+        "why": "Just Kai Cenat shopping for jewelry in a store, no comedic moment."
+      }
+    },
+    "ConsiderateWrongPotTBTacoLeft-yckScAHZgjyvrv3W": {
+      "w0": 0.0,
+      "d": {
+        "funny": 2,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 29.0,
+        "why": "Just opening a fan-made wooden cutout gift with no punchline."
+      }
+    },
+    "TrappedAmusedGullShadyLulu-RSJ8ebr1Sp_ku4y3": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 20.0,
+        "why": "Just arguing with chat in a car without any real punchline."
+      }
+    },
+    "TenuousOriginalMartenBCWarrior--ngct6zyS9QTcZ6Q": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0.0,
+        "end": 33.0,
+        "why": "Streamer just reacts to football stats with no comedy"
+      }
+    },
+    "ExuberantFitBaconDancingBanana-WRJZ6xiE2sOoiYwD": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 36.0,
+        "end": 45.0,
+        "why": "Just streamer screaming over TikTok view stats"
+      }
+    },
+    "ArborealWrongLasagnaUWot-DcFgirbfbIQ7cPFH": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 9,
+        "start": 30.0,
+        "end": 43.5,
+        "why": "Serious motivational speech ruined by absurdly claiming a Nobel Peace Prize"
+      }
+    },
+    "LovelyStrangeWolverineMoreCowbell-ak6_jkxA38DqQ9ns": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0.0,
+        "end": 26.5,
+        "why": "Streamer just wanders around the house reading chat and eating fries."
+      }
+    },
+    "DarlingRockyPandaSoonerLater-vV9N6k7cOuVedjE4": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 5,
+        "start": 12.0,
+        "end": 38.5,
+        "why": "Standard Jynxzi rage scream trying to understand British song lyrics."
+      }
+    },
+    "JoyousRoughCarrotGrammarKing-UBMbPJh6nFxqPUBj": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 14,
+        "end": 22,
+        "why": "Jynxzi yells because someone interrupted him mid sentence, very weak meme."
+      }
+    },
+    "PlausibleGoodSowFrankerZ-O6WpMQthwczDc2Pr": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 6,
+        "start": 14,
+        "end": 27,
+        "why": "Streamer tries to sound smart playing chess but babbles gibberish"
+      }
+    },
+    "HappyShortCaterpillarKappa-l66wyjrk1hN4Qxn5": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 26,
+        "end": 52,
+        "why": "Streamer plays word typing game, fails and rages."
+      }
+    },
+    "SoftEnthusiasticArmadilloFutureMan-bF8EkulCi0LbfZY_": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 40,
+        "why": "Boring chess gameplay with repetitive rambling, no punchline or funny moment."
       }
     }
   },
