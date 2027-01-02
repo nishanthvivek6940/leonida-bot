@@ -200,11 +200,11 @@
     "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V",
     "SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM",
     "FunnyWimpyTireEleGiggle-sFTJ7YTJSCEp0E3b",
-    "CooperativeAverageEmuPeteZaroll-BKot3ZFIGQbSV_gl"
+    "CooperativeAverageEmuPeteZaroll-BKot3ZFIGQbSV_gl",
+    "SmallTameEmuPoooound-Pf6WZMiFFLvaE3F9"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-09T12:00:07.518113+00:00",
     "2026-12-09T14:06:12.340178+00:00",
     "2026-12-09T16:01:46.930976+00:00",
     "2026-12-10T02:05:28.189120+00:00",
@@ -263,12 +263,13 @@
     "2026-12-31T19:22:56.509259+00:00",
     "2027-01-01T08:42:03.758446+00:00",
     "2027-01-01T23:59:56.252802+00:00",
-    "2027-01-02T06:58:48.468899+00:00"
+    "2027-01-02T06:58:48.468899+00:00",
+    "2027-01-02T14:40:30.470595+00:00"
   ],
   "ai_calls": [
-    "2027-01-01T08:41:37.658481+00:00",
     "2027-01-01T23:59:43.754906+00:00",
-    "2027-01-02T06:57:03.830954+00:00"
+    "2027-01-02T06:57:03.830954+00:00",
+    "2027-01-02T14:39:59.515714+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -754,12 +755,11 @@
     "AgreeableHomelySnoodRlyTho-LmGEHWIwEmrvwQjl",
     "PrettyDiligentMarrowSoonerLater-26gsxN96R1LV-xSg",
     "AffluentAliveSwallowKippa-vK8i_xkVlwn1lVf7",
-    "ExquisiteAwkwardGaurTooSpicy-87G4ee_WsZGCGGsA"
+    "ExquisiteAwkwardGaurTooSpicy-87G4ee_WsZGCGGsA",
+    "AuspiciousSpikyCiderDendiFace-3iJUHGTFJ1yDm5aR",
+    "BloodyGleamingPancakePrimeMe-X5iYPdb1-3nma43y"
   ],
   "gemini_calls": [
-    "2027-01-01T08:30:18.721430+00:00",
-    "2027-01-01T08:34:55.248786+00:00",
-    "2027-01-01T08:39:01.265415+00:00",
     "2027-01-01T17:30:48.270117+00:00",
     "2027-01-01T17:32:36.469878+00:00",
     "2027-01-01T17:34:45.185235+00:00",
@@ -792,7 +792,10 @@
     "2027-01-02T06:51:17.422242+00:00",
     "2027-01-02T06:52:52.271000+00:00",
     "2027-01-02T06:54:54.841604+00:00",
-    "2027-01-02T06:56:53.146276+00:00"
+    "2027-01-02T06:56:53.146276+00:00",
+    "2027-01-02T14:36:47.398738+00:00",
+    "2027-01-02T14:37:48.704990+00:00",
+    "2027-01-02T14:39:14.593470+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -853,7 +856,8 @@
     "2967878539:306",
     "2954217358:851",
     "2972459424:89",
-    "2975169735:39"
+    "2975169735:39",
+    "2962301983:62"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -3485,6 +3489,36 @@
         "end": 5,
         "why": "Loud, unhinged screaming after losing a chess match."
       }
+    },
+    "AuspiciousSpikyCiderDendiFace-3iJUHGTFJ1yDm5aR": {
+      "w0": 2,
+      "d": {
+        "funny": 4,
+        "standalone": 6,
+        "start": 46.0,
+        "end": 58.5,
+        "why": "Ray casually admits he rents his expensive designer backpack instead of buying."
+      }
+    },
+    "BloodyGleamingPancakePrimeMe-X5iYPdb1-3nma43y": {
+      "w0": 0.0,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 0.0,
+        "end": 30.0,
+        "why": "Streamer is just watching a movie trailer with barely any reaction."
+      }
+    },
+    "SmallTameEmuPoooound-Pf6WZMiFFLvaE3F9": {
+      "w0": 0.0,
+      "d": {
+        "funny": 7,
+        "standalone": 9,
+        "start": 0.0,
+        "end": 24.5,
+        "why": "He jumps in the pool for gifted subs but forgets his mic."
+      }
     }
   },
   "uploads": [
@@ -3592,6 +3626,11 @@
       "id": "QeTILfPZpe0",
       "who": "jynxzi",
       "at": "2027-01-02T06:58:48.468879+00:00"
+    },
+    {
+      "id": "GkVM1mOP9rM",
+      "who": "kaicenat",
+      "at": "2027-01-02T14:40:30.470558+00:00"
     }
   ],
   "title_picks": [
