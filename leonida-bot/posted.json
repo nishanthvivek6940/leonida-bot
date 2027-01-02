@@ -199,11 +199,11 @@
     "DifficultOptimisticScallionTheRinger-SYiJ2mI0fpv22ECy",
     "GiftedMushySowPrimeMe-cZFKU6Mi5GBHD73V",
     "SoftDeadCaterpillarCmonBruh-o-tLs-GRtUY0mekM",
-    "FunnyWimpyTireEleGiggle-sFTJ7YTJSCEp0E3b"
+    "FunnyWimpyTireEleGiggle-sFTJ7YTJSCEp0E3b",
+    "CooperativeAverageEmuPeteZaroll-BKot3ZFIGQbSV_gl"
   ],
   "yt_cooldown_until": "2026-11-20T20:39:21.362986+00:00",
   "upload_times": [
-    "2026-12-09T05:05:35.762566+00:00",
     "2026-12-09T12:00:07.518113+00:00",
     "2026-12-09T14:06:12.340178+00:00",
     "2026-12-09T16:01:46.930976+00:00",
@@ -262,11 +262,13 @@
     "2026-12-31T11:25:58.038943+00:00",
     "2026-12-31T19:22:56.509259+00:00",
     "2027-01-01T08:42:03.758446+00:00",
-    "2027-01-01T23:59:56.252802+00:00"
+    "2027-01-01T23:59:56.252802+00:00",
+    "2027-01-02T06:58:48.468899+00:00"
   ],
   "ai_calls": [
     "2027-01-01T08:41:37.658481+00:00",
-    "2027-01-01T23:59:43.754906+00:00"
+    "2027-01-01T23:59:43.754906+00:00",
+    "2027-01-02T06:57:03.830954+00:00"
   ],
   "pending": {
     "SilkyPolishedBurritoEagleEye-3APAKPB4unblpRTL": {
@@ -742,7 +744,17 @@
     "UninterestedSmallLaptopMikeHogu-pb1ZSSdUerlhSxnp",
     "TiredHumbleGrasshopperKappaRoss-y3Y0ks_Yj48PuuaI",
     "HardTransparentTigerYee-vtcfQ8KotmqbFwtI",
-    "HotSaltyCroquetteDBstyle-BPvvKB6KWmqQUTQl"
+    "HotSaltyCroquetteDBstyle-BPvvKB6KWmqQUTQl",
+    "RefinedCulturedHareBCWarrior-Pe8tipWh2VOmUIxp",
+    "IgnorantOnerousRaisinKreygasm-NOQbozPyozPmMytj",
+    "EasyBelovedGarageTwitchRaid-7hVsSwrBTUyUxVYS",
+    "AnnoyingLuckyClintBCouch-r2ckLxQE_yJLx2Oj",
+    "PricklyApatheticLocustTebowing-gT2fmKxXG4Ah6XGQ",
+    "BlushingAwkwardSnailSuperVinlin-7-4tuX8ou93PSGgr",
+    "AgreeableHomelySnoodRlyTho-LmGEHWIwEmrvwQjl",
+    "PrettyDiligentMarrowSoonerLater-26gsxN96R1LV-xSg",
+    "AffluentAliveSwallowKippa-vK8i_xkVlwn1lVf7",
+    "ExquisiteAwkwardGaurTooSpicy-87G4ee_WsZGCGGsA"
   ],
   "gemini_calls": [
     "2027-01-01T08:30:18.721430+00:00",
@@ -769,7 +781,18 @@
     "2027-01-01T23:56:05.878259+00:00",
     "2027-01-01T23:57:20.469447+00:00",
     "2027-01-01T23:58:27.740934+00:00",
-    "2027-01-01T23:59:29.612457+00:00"
+    "2027-01-01T23:59:29.612457+00:00",
+    "2027-01-02T06:32:01.530781+00:00",
+    "2027-01-02T06:37:06.935064+00:00",
+    "2027-01-02T06:40:06.257840+00:00",
+    "2027-01-02T06:42:22.465567+00:00",
+    "2027-01-02T06:45:52.177940+00:00",
+    "2027-01-02T06:48:29.629706+00:00",
+    "2027-01-02T06:50:05.364326+00:00",
+    "2027-01-02T06:51:17.422242+00:00",
+    "2027-01-02T06:52:52.271000+00:00",
+    "2027-01-02T06:54:54.841604+00:00",
+    "2027-01-02T06:56:53.146276+00:00"
   ],
   "gemini_pause_until": 1798652007.0701175,
   "focus_turn": 0,
@@ -829,7 +852,8 @@
     "2967878539:271",
     "2967878539:306",
     "2954217358:851",
-    "2972459424:89"
+    "2972459424:89",
+    "2975169735:39"
   ],
   "judged": {
     "VainSpeedyStapleKeepo-lm2V0JZkHJerg7pH": {
@@ -3351,6 +3375,116 @@
         "end": 42,
         "why": "Jynxzi screams in pure agony after hanging his queen."
       }
+    },
+    "AgreeableHomelySnoodRlyTho-LmGEHWIwEmrvwQjl": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 5,
+        "start": 0,
+        "end": 57,
+        "why": "just pause menu with no action or humor"
+      }
+    },
+    "RefinedCulturedHareBCWarrior-Pe8tipWh2VOmUIxp": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 6,
+        "start": 14,
+        "end": 47,
+        "why": "CaseOh recalls being called biscuit and getting revenge on the field."
+      }
+    },
+    "IgnorantOnerousRaisinKreygasm-NOQbozPyozPmMytj": {
+      "w0": 2,
+      "d": {
+        "funny": 5,
+        "standalone": 7,
+        "start": 0,
+        "end": 12,
+        "why": "Pizza dough randomly gets stuck to the ceiling, streamer is confused."
+      }
+    },
+    "BlushingAwkwardSnailSuperVinlin-7-4tuX8ou93PSGgr": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 12,
+        "end": 17,
+        "why": "Streamer shares a childhood story about his grandpa calling him fart."
+      }
+    },
+    "AnnoyingLuckyClintBCouch-r2ckLxQE_yJLx2Oj": {
+      "w0": 2,
+      "d": {
+        "funny": 2,
+        "standalone": 3,
+        "start": 0,
+        "end": 15,
+        "why": "Normal gameplay with no real punchline or funny moment."
+      }
+    },
+    "PricklyApatheticLocustTebowing-gT2fmKxXG4Ah6XGQ": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 5,
+        "start": 41,
+        "end": 56,
+        "why": "CaseOh rants about a bad song he searched up."
+      }
+    },
+    "EasyBelovedGarageTwitchRaid-7hVsSwrBTUyUxVYS": {
+      "w0": 2,
+      "d": {
+        "funny": 3,
+        "standalone": 4,
+        "start": 0,
+        "end": 35,
+        "why": "CaseOh reacting to Until Dawn dialogue lacks a strong standalone punchline"
+      }
+    },
+    "CooperativeAverageEmuPeteZaroll-BKot3ZFIGQbSV_gl": {
+      "w0": 2,
+      "d": {
+        "funny": 7,
+        "standalone": 8,
+        "start": 3,
+        "end": 24,
+        "why": "Streamer reading an unhinged viewer chat message in disbelief."
+      }
+    },
+    "AffluentAliveSwallowKippa-vK8i_xkVlwn1lVf7": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 0,
+        "end": 17,
+        "why": "annoying loud filter, zero punchline or humor"
+      }
+    },
+    "ExquisiteAwkwardGaurTooSpicy-87G4ee_WsZGCGGsA": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 2,
+        "start": 0,
+        "end": 42,
+        "why": "Long narrative gameplay sequence with no clear standalone punchline."
+      }
+    },
+    "PrettyDiligentMarrowSoonerLater-26gsxN96R1LV-xSg": {
+      "w0": 2,
+      "d": {
+        "funny": 1,
+        "standalone": 4,
+        "start": 0,
+        "end": 5,
+        "why": "Loud, unhinged screaming after losing a chess match."
+      }
     }
   },
   "uploads": [
@@ -3453,6 +3587,11 @@
       "id": "WZRi1uEYmhE",
       "who": "jynxzi",
       "at": "2027-01-01T23:59:56.252780+00:00"
+    },
+    {
+      "id": "QeTILfPZpe0",
+      "who": "jynxzi",
+      "at": "2027-01-02T06:58:48.468879+00:00"
     }
   ],
   "title_picks": [
